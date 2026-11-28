@@ -1,0 +1,280 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manufacturing Documentation - DMT-HW-PDNM-MF-V100</title><style>body{font:14px/1.5 Arial,sans-serif;color:#172d40;max-width:1080px;margin:32px auto;padding:0 24px}
+        h1,h2,h3{color:#005293;break-after:avoid}table{width:100%;border-collapse:collapse;margin:16px 0;font-size:12px}
+        th,td{border:1px solid #a6b5c2;padding:7px;text-align:left;overflow-wrap:anywhere}th{background:#edf3f7}
+        thead{display:table-header-group}tr{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.stack-columns{display:grid;grid-template-columns:50% 50%;align-items:start}
+        .stack-columns>div{padding-right:4mm}.stack-columns img{width:100%;justify-self:end}figure{margin:12px;text-align:center}
+        .stack-columns+table{clear:both;margin-top:24px}.cover{min-height:240mm;padding-top:88mm;text-align:left;box-sizing:border-box}
+        .cover h1{font-size:26pt;line-height:1.25;margin:0}.cover-fields{margin-top:32px}.cover-fields p{margin:10px 0}
+        .pcb-preview{max-width:90%;max-height:32vh;object-fit:contain}figcaption{font-weight:bold}.page-break{border-top:2px dashed #c5d0dc;margin:40px 0}
+        @page{size:A4;margin:15mm}@media print{body{margin:0;padding:0;font-size:9pt}.page-break{break-before:page;border:0;margin:0}
+        .pcb-preview{max-height:78mm}table{font-size:8pt}h1{font-size:22pt}}.running-header{text-align:right;border-bottom:1px solid #a6b5c2;padding-bottom:8px;font-size:12px}@media print{.running-header{position:fixed;top:-10mm;left:0;right:0}}</style><body><header class="running-header">Manufacturing Documentation - DMT-HW-PDNM-MF-V100</header><section class="cover"><h1>Manufacturing Documentation</h1><div class="cover-fields">
+<p><strong>Document Number:</strong> DMT-HW-PDNM-MF-V100</p>
+<p><strong>Project Name:</strong> PDNode</p>
+<p><strong>Document Status:</strong> Released</p>
+<p><strong>Author:</strong> David Sipos</p>
+<p><strong>Date:</strong> 2026-11-28</p>
+</div></section>
+<div class="page-break"></div>
+<h2>2. Document References and Revision History</h2>
+<h3>2.1 Applicable Documents</h3>
+<table><thead><tr><th>Name</th><th>ID</th><th>Date</th><th>Description</th></tr></thead><tbody>
+<tr><td>PDNode-Mini Schematic</td><td>DMT-HW-PDNM-SCH-V100</td><td>06-11-2026</td><td>Schematic design</td></tr>
+<tr><td>PDNode-Mini PCB</td><td>DMT-HW-PDNM-PCB-V100</td><td>06-11-2026</td><td>Layout file</td></tr>
+</tbody></table>
+<div style="height:1cm"></div>
+<h3>2.2 Revision History</h3>
+<table><thead><tr><th>Revision ID</th><th>Date</th><th>Modifier</th><th>Changes</th></tr></thead><tbody>
+<tr><td>1.0.0</td><td>06-11-2026</td><td>David Sipos</td><td>Initial design</td></tr>
+</tbody></table>
+<div class="page-break"></div>
+<h2>3. PCB Stackup and Manufacturing Information</h2>
+<h3>3.1 PCB Information</h3>
+<table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody>
+<tr><td>PCB Size</td><td>188.0 x 151.5 mm</td></tr>
+<tr><td>Layer Count</td><td>6</td></tr>
+<tr><td>PCB Color</td><td>Green</td></tr>
+<tr><td>Design Board Thickness (mm)</td><td>1.5784</td></tr>
+</tbody></table>
+<h3>3.2 Stackup Visualization</h3>
+<div class="stack-columns"><div><h4>PCB Manufacturing Options</h4><table><thead><tr><th>Manufacturing Option</th><th>Selected Value</th></tr></thead><tbody><tr><td>PCB Color</td><td>Green</td></tr><tr><td>Surface Finish</td><td>ENIG</td></tr><tr><td>FR-4 Tg Grade</td><td>Tg135</td></tr><tr><td>Electrical Test</td><td>Flying Probe Full Test</td></tr><tr><td>Manufacturer Marking</td><td>No Marking</td></tr><tr><td>Board Outline Tolerance</td><td>+/-0.2 mm (Standard)</td></tr><tr><td>Product Type</td><td>Industrial/Consumer Electronics</td></tr><tr><td>Delivery Format</td><td>Single PCB</td></tr><tr><td>PCB QTY</td><td>5</td></tr><tr><td>ENIG Gold Thickness</td><td>1 uin</td></tr><tr><td>Via Covering</td><td>Epoxy Filled &amp; Capped</td></tr><tr><td>Specified Stackup</td><td>06161H-3313</td></tr><tr><td>Impedance Controlled</td><td>Yes</td></tr></tbody></table></div><img src="assets/stackup.png" alt="Measured PCB stackup"></div>
+<div class="page-break"></div>
+<h4>Physical Stackup</h4>
+<table><thead><tr><th>Layer</th><th>Type</th><th>Material</th><th>Thickness (mm)</th><th>Er</th><th>Loss Tangent</th></tr></thead><tbody>
+<tr style="background-color:#FFFFFF;color:#172d40"><td>F.SilkS</td><td>Top Silk Screen</td><td>Direct Printing</td><td></td><td></td><td></td></tr>
+<tr style="background-color:#C5DEC5;color:#172d40"><td>F.Mask</td><td>Top Solder Mask</td><td>Solder Resist</td><td>0.02</td><td>3.8</td><td>0</td></tr>
+<tr style="background-color:#E4B17F;color:#172d40"><td>L1</td><td>copper</td><td></td><td>0.035</td><td></td><td></td></tr>
+<tr style="background-color:#E7E1A4;color:#172d40"><td>Dielectric 1</td><td>prepreg</td><td>3313 RC57% 4.2mil</td><td>0.0994</td><td>4.1</td><td>0.02</td></tr>
+<tr style="background-color:#E4B17F;color:#172d40"><td>L2</td><td>copper</td><td></td><td>0.0152</td><td></td><td></td></tr>
+<tr style="background-color:#C2B878;color:#172d40"><td>Dielectric 2</td><td>core</td><td>0.55mm H/Hwithout copper</td><td>0.55</td><td>4.41</td><td>0.02</td></tr>
+<tr style="background-color:#E4B17F;color:#172d40"><td>L3</td><td>copper</td><td></td><td>0.0152</td><td></td><td></td></tr>
+<tr style="background-color:#E7E1A4;color:#172d40"><td>Dielectric 3</td><td>prepreg</td><td>2116 RC54% 4.9mil</td><td>0.1088</td><td>4.16</td><td>0.02</td></tr>
+<tr style="background-color:#E4B17F;color:#172d40"><td>L4</td><td>copper</td><td></td><td>0.0152</td><td></td><td></td></tr>
+<tr style="background-color:#C2B878;color:#172d40"><td>Dielectric 4</td><td>core</td><td>0.55mm H/Hwithout copper</td><td>0.55</td><td>4.41</td><td>0.02</td></tr>
+<tr style="background-color:#E4B17F;color:#172d40"><td>L5</td><td>copper</td><td></td><td>0.0152</td><td></td><td></td></tr>
+<tr style="background-color:#E7E1A4;color:#172d40"><td>Dielectric 5</td><td>prepreg</td><td>3313 RC57% 4.2mil</td><td>0.0994</td><td>4.1</td><td>0.02</td></tr>
+<tr style="background-color:#E4B17F;color:#172d40"><td>L6</td><td>copper</td><td></td><td>0.035</td><td></td><td></td></tr>
+<tr style="background-color:#C5DEC5;color:#172d40"><td>B.Mask</td><td>Bottom Solder Mask</td><td>Solder Resist</td><td>0.02</td><td>3.8</td><td>0</td></tr>
+<tr style="background-color:#FFFFFF;color:#172d40"><td>B.SilkS</td><td>Bottom Silk Screen</td><td>Direct Printing</td><td></td><td></td><td></td></tr>
+</tbody></table>
+<h3>3.3 Controlled Impedance</h3>
+<h4>Single-Ended Tracks</h4>
+<table><thead><tr><th>Netclass</th><th>Impedance (Ohm)</th><th>Clearance (mm)</th><th>Track Width (mm)</th></tr></thead><tbody>
+<tr><td>50R_SE_NonCoplanar</td><td>50</td><td>0.1502</td><td>0.1509</td></tr>
+</tbody></table>
+<h4>Differential Pairs</h4>
+<table><thead><tr><th>Netclass</th><th>Impedance (Ohm)</th><th>Clearance (mm)</th><th>Track Width (mm)</th><th>Differential Pair Gap (mm)</th></tr></thead><tbody>
+<tr><td>100R_DP_NonCoplanar</td><td>100</td><td>0.1502</td><td>0.1041</td><td>0.1502</td></tr>
+<tr><td>50R_DP_NonCoplanar</td><td>50</td><td>0.1502</td><td>0.4298</td><td>0.1502</td></tr>
+<tr><td>90R_DP_NonCoplanar</td><td>90</td><td>0.1502</td><td>0.1356</td><td>0.1502</td></tr>
+</tbody></table>
+<h4>Profile 100R_DP - 100R_DP_NonCoplanar</h4>
+<table><thead><tr><th>Layer</th><th>Clearance (mm)</th><th>Track Width (mm)</th><th>Differential Pair Gap (mm)</th></tr></thead><tbody>
+<tr><td>L1</td><td>0.1502</td><td>0.1041</td><td>0</td></tr>
+<tr><td>L6</td><td>0.1502</td><td>0.1041</td><td>0</td></tr>
+</tbody></table>
+<table><thead><tr><th>Signal Layer</th><th>Top Reference</th><th>Bottom Reference</th></tr></thead><tbody>
+<tr><td>L1</td><td>None</td><td>L2</td></tr>
+<tr><td>L6</td><td>L5</td><td>None</td></tr>
+</tbody></table>
+<h4>Profile 50R_DP - 50R_DP_NonCoplanar</h4>
+<table><thead><tr><th>Layer</th><th>Clearance (mm)</th><th>Track Width (mm)</th><th>Differential Pair Gap (mm)</th></tr></thead><tbody>
+<tr><td>L1</td><td>0.1502</td><td>0.4204</td><td>0</td></tr>
+<tr><td>L6</td><td>0.1502</td><td>0.4204</td><td>0</td></tr>
+</tbody></table>
+<table><thead><tr><th>Signal Layer</th><th>Top Reference</th><th>Bottom Reference</th></tr></thead><tbody>
+<tr><td>L1</td><td>None</td><td>L2</td></tr>
+<tr><td>L6</td><td>L5</td><td>None</td></tr>
+</tbody></table>
+<h4>Profile 90R_DP - 90R_DP_NonCoplanar</h4>
+<table><thead><tr><th>Layer</th><th>Clearance (mm)</th><th>Track Width (mm)</th><th>Differential Pair Gap (mm)</th></tr></thead><tbody>
+<tr><td>L1</td><td>0.1502</td><td>0.1356</td><td>0</td></tr>
+<tr><td>L6</td><td>0.1502</td><td>0.1356</td><td>0</td></tr>
+</tbody></table>
+<table><thead><tr><th>Signal Layer</th><th>Top Reference</th><th>Bottom Reference</th></tr></thead><tbody>
+<tr><td>L1</td><td>None</td><td>L2</td></tr>
+<tr><td>L6</td><td>L5</td><td>None</td></tr>
+</tbody></table>
+<h3>3.4 Additional Requirements</h3>
+<table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody>
+<tr><td>Gold Fingers</td><td>No</td></tr>
+<tr><td>Castellated Holes</td><td>No</td></tr>
+<tr><td>Press-Fit Holes</td><td>No</td></tr>
+<tr><td>Edge Plating</td><td>No</td></tr>
+<tr><td>Blind Slots</td><td>No</td></tr>
+<tr><td>Countersink Holes</td><td>No</td></tr>
+<tr><td>Backdrilling</td><td>No</td></tr>
+<tr><td>Deburring / Edge Rounding</td><td>No</td></tr>
+<tr><td>4-Wire Kelvin Test</td><td>No</td></tr>
+<tr><td>Production File Approval</td><td>No</td></tr>
+<tr><td>Inspection Report</td><td>No</td></tr>
+<tr><td>Impedance Test Report</td><td>No</td></tr>
+<tr><td>UL Marking</td><td>No</td></tr>
+<tr><td>Protective Paper Between PCBs</td><td>No</td></tr>
+</tbody></table>
+<h4>Remarks</h4>
+<p>FABRICATION NOTES: None</p>
+<p>ASSEMBLY NOTES: None</p>
+<div class="page-break"></div>
+<h2>4. Assembly</h2>
+<h3>4.1 Assembly Requirements</h3>
+<table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody>
+<tr><td>Assembly</td><td>Yes</td></tr>
+<tr><td>Single Sided Assembly</td><td>No</td></tr>
+<tr><td>Both Sides Assembly</td><td>Yes</td></tr>
+<tr><td>Assembled QTY</td><td>5</td></tr>
+</tbody></table>
+<h3>4.2 Assembly Options</h3>
+<table><thead><tr><th>Assembly Option</th><th>Selected Value</th></tr></thead><tbody>
+<tr><td>Bake Components</td><td>No</td></tr>
+<tr><td>Board Cleaning</td><td>No</td></tr>
+<tr><td>Packaging</td><td>ESD + Cardboard</td></tr>
+<tr><td>Depanel Boards and Edge Rail</td><td>No</td></tr>
+<tr><td>Flying Probe Test</td><td>No</td></tr>
+<tr><td>Function Test</td><td>No</td></tr>
+<tr><td>Photo Confirmation</td><td>No</td></tr>
+<tr><td>Conformal Coating</td><td>No</td></tr>
+<tr><td>Solder Paste</td><td>High Temperature</td></tr>
+<tr><td>Nitrogen Reflow Soldering</td><td>No</td></tr>
+<tr><td>Assembly Remark</td><td>No</td></tr>
+</tbody></table>
+<h3>4.3 Component List</h3>
+<h4>Top Side (413 components)</h4>
+<table><thead><tr><th>Designator</th><th>MPN</th><th>MFR</th><th>Value</th><th>Quantity</th></tr></thead><tbody>
+<tr><td>C1, C4, C5, C6, C7, C8, C10, C11, C14, C16, C18, C32, C33, C36, C40, C41, C44, C46, C47, C48, C54, C55, C56, C58, C63, C64, C79, C80, C81, C83, C88, C89, C104, C105, C106, C108, C113, C114, C129, C130, C131, C133, C138, C139, C149, C150, C151, C154, C155, C172, C174, C185, C191, C193</td><td>CL05B104KB54PNC</td><td>YAGEO</td><td>100nF 50V</td><td>54</td></tr>
+<tr><td>C2, C42, C68, C93, C118, C143</td><td>0402B102K500NT</td><td>FH</td><td>1nF 50V</td><td>6</td></tr>
+<tr><td>C3, C43, C168, C182</td><td>CL05A475MP5NRNC</td><td>Samsung Electro-Mechanics</td><td>4.7uF 10V</td><td>4</td></tr>
+<tr><td>C9, C19</td><td>CL05A225MQ5NSNC</td><td>Samsung Electro-Mechanics</td><td>2.2uF 6.3V</td><td>2</td></tr>
+<tr><td>C12</td><td>CL21A226MAQNNNE</td><td>Samsung Electro-Mechanics</td><td>22uF 25V</td><td>1</td></tr>
+<tr><td>C13, C15</td><td>0402CG120J500NT</td><td>FH</td><td>12pF 50V</td><td>2</td></tr>
+<tr><td>C25, C27, C160, C161, C162, C163</td><td>CL31A476MPHNNNE</td><td>Samsung Electro-Mechanics</td><td>47uF 10V</td><td>6</td></tr>
+<tr><td>C26, C28, C45, C72, C97, C122, C147</td><td>CL05A105KA5NQNC</td><td>Samsung Electro-Mechanics</td><td>1uF 25V</td><td>7</td></tr>
+<tr><td>C29, C31, C152, C153, C156, C157, C166, C167, C177, C178, C180, C189</td><td>CL31A106KBHNNNE</td><td>Samsung Electro-Mechanics</td><td>10uF 50V</td><td>12</td></tr>
+<tr><td>C49, C69, C74, C94, C99, C119, C124, C144, C170, C171, C173, C175</td><td>EEE1HA101UAP</td><td>PANASONIC</td><td>100uF 50V</td><td>12</td></tr>
+<tr><td>C52, C53, C77, C78, C102, C103, C127, C128</td><td>1206B475K500NT</td><td>FH</td><td>4.7uF 50V</td><td>8</td></tr>
+<tr><td>C57, C82, C107, C132</td><td>CL10A225KO8NNNC</td><td>Samsung Electro-Mechanics</td><td>2.2uF 25V</td><td>4</td></tr>
+<tr><td>C62, C66, C87, C91, C112, C116, C137, C141</td><td>GRM21BR61H106KE43L</td><td>MURATA</td><td>10uF 50V</td><td>8</td></tr>
+<tr><td>C73, C98, C123, C148, C190</td><td>1206B102K202NT</td><td>FH</td><td>1nF 2kV</td><td>5</td></tr>
+<tr><td>C158, C159, C169, C183, C192</td><td>CL05B103KB5NNNC</td><td>Samsung Electro-Mechanics</td><td>10nF 50V</td><td>5</td></tr>
+<tr><td>C176, C187</td><td>TAJB107K006RNJ</td><td>KYOCERA AVX</td><td>100uF 6.3V</td><td>2</td></tr>
+<tr><td>D1, D17</td><td>KT-0805G</td><td>Hubei KENTO Elec</td><td>Green</td><td>2</td></tr>
+<tr><td>D2</td><td>NCD0805R1</td><td>Foshan NationStar Optoelectronics</td><td>Red</td><td>1</td></tr>
+<tr><td>D3, D4, D6, D9, D11, D13, D15</td><td>TPD4EUSB30DQAR</td><td>Texas Instruments</td><td>TPD4EUSB30DQAR</td><td>7</td></tr>
+<tr><td>IC1</td><td>W25Q128JVPIQ</td><td>Winbond Electronics</td><td>W25Q128JVPIQ</td><td>1</td></tr>
+<tr><td>IC2, IC4</td><td>STM6719SFWB6F</td><td>STMicroelectronics</td><td>STM6719SFWB6F</td><td>2</td></tr>
+<tr><td>IC3</td><td>AT24C256C-XHL-T</td><td>Microchip</td><td>AT24C256C-XHL-T</td><td>1</td></tr>
+<tr><td>IC5</td><td>KSZ8081RNACA-TR</td><td>Microchip Technology</td><td>KSZ8081RNACA-TR</td><td>1</td></tr>
+<tr><td>IC6, IC20, IC21</td><td>AP22653W6-7</td><td>Diodes Incorporated</td><td>AP22653W6-7</td><td>3</td></tr>
+<tr><td>IC7</td><td>FSUSB42MUX</td><td>onsemi</td><td>FSUSB42MUX</td><td>1</td></tr>
+<tr><td>IC8</td><td>TCAN1044AVDRBRQ1</td><td>Texas Instruments</td><td>TCAN1044AVDRBRQ1</td><td>1</td></tr>
+<tr><td>IC9</td><td>CPC1019N</td><td>IXYS Integrated Circuits Division</td><td>CPC1019N</td><td>1</td></tr>
+<tr><td>IC10</td><td>LMP7701MF/NOPB</td><td>Texas Instruments</td><td>LMP7701MF/NOPB</td><td>1</td></tr>
+<tr><td>IC11</td><td>TCA9548ARGER</td><td>Texas Instruments</td><td>TCA9548ARGER</td><td>1</td></tr>
+<tr><td>IC12</td><td>CD74HC4067QRGYRQ1</td><td>Texas Instruments</td><td>CD74HC4067QRGYRQ1</td><td>1</td></tr>
+<tr><td>IC13</td><td>MCP23017T-E/ML</td><td>Microchip Technology</td><td>MCP23017T-E/ML</td><td>1</td></tr>
+<tr><td>IC14, IC15, IC24</td><td>74AUP1G97GW,125</td><td>Nexperia USA Inc.</td><td>74AUP1G97GW,125</td><td>3</td></tr>
+<tr><td>IC16, IC17, IC18, IC19</td><td>SC87580Q</td><td>Southchip</td><td>SC87580Q</td><td>4</td></tr>
+<tr><td>IC22</td><td>PAC1720-1-AIA-TR</td><td>Microchip Technology</td><td>PAC1720-1-AIA-TR</td><td>1</td></tr>
+<tr><td>IC23, IC28</td><td>AOZ1268AQI</td><td>Alpha &amp; Omega Semiconductor Inc.</td><td>AOZ1268AQI</td><td>2</td></tr>
+<tr><td>IC29</td><td>INA190A1IDCK</td><td>Texas Instruments</td><td>INA190A1IDCK</td><td>1</td></tr>
+<tr><td>IC30</td><td>STM32C5A3VGT6</td><td>STMicroelectronics</td><td>STM32C5A3VGT6</td><td>1</td></tr>
+<tr><td>J1</td><td>FTSH-105-01-L-DV-K</td><td>Samtec Inc.</td><td>FTSH-105-01-L-DV-K</td><td>1</td></tr>
+<tr><td>J2</td><td>ARJM11D7-009-AB-EW2</td><td>Abracon LLC</td><td>ARJM11D7-009-AB-EW2</td><td>1</td></tr>
+<tr><td>J3</td><td>USB4200-03-A</td><td>GCT</td><td>USB4200-03-A</td><td>1</td></tr>
+<tr><td>J5</td><td>0525592052</td><td>Molex</td><td>0525592052</td><td>1</td></tr>
+<tr><td>J6, J7, J8, J9</td><td>UJ20-C-H-G-SMT-1-P16-TR</td><td>Same Sky (Formerly CUI Devices)</td><td>UJ20-C-H-G-SMT-1-P16-TR</td><td>4</td></tr>
+<tr><td>J10</td><td>1720466</td><td>Phoenix Contact</td><td>1720466</td><td>1</td></tr>
+<tr><td>J11</td><td>RJE3A1881411</td><td>Amphenol ICC (Commercial Products)</td><td>RJE3A1881411</td><td>1</td></tr>
+<tr><td>L1</td><td>MPZ1608S601ATA00</td><td>TDK</td><td>600R@100MHz 1A</td><td>1</td></tr>
+<tr><td>L2</td><td>ACT1210D-101-2P-TL00</td><td>TDK Corporation</td><td>100uH CMC</td><td>1</td></tr>
+<tr><td>L3, L4, L5, L6</td><td>7443551470</td><td>Würth Elektronik</td><td>4.7uH 13A</td><td>4</td></tr>
+<tr><td>L7, L8</td><td>IHLP4040EDER1R0M5A</td><td>Vishay Dale</td><td>1uH 20A</td><td>2</td></tr>
+<tr><td>R1, R2, R3, R6, R7, R8, R25, R27, R37, R38, R49, R51, R58, R61, R75, R80, R89, R101, R111, R123, R133, R145, R155, R167, R171, R172, R173, R177, R178, R192, R212, R219, R222</td><td>0402WGF1002TCE</td><td>UNI-ROYAL</td><td>10K 1%</td><td>33</td></tr>
+<tr><td>R4, R47, R70, R71, R72, R73, R74, R76, R77, R78, R231, R232, R233, R234, R235, R236, R237, R238</td><td>0402WGF3301TCE</td><td>UNI-ROYAL(Uniroyal Elec)</td><td>3.3K 1%</td><td>18</td></tr>
+<tr><td>R5, R45, R46, R48</td><td>0402WGF5101TCE</td><td>UNI-ROYAL(Uniroyal Elec)</td><td>5.1K 1%</td><td>4</td></tr>
+<tr><td>R9, R10, R65, R66, R87, R90, R91, R109, R112, R113, R131, R134, R135, R153, R156, R157</td><td>0402WGF0000TCE</td><td>UNI-ROYAL</td><td>0R 1%</td><td>16</td></tr>
+<tr><td>R13, R14, R15, R28, R29, R30, R31, R67, R68, R95, R96, R97, R98, R117, R118, R119, R120, R139, R140, R141, R142, R161, R162, R163, R164, R169, R170</td><td>0402WGF330JTCE</td><td>UNI-ROYAL(Uniroyal Elec)</td><td>33R 1%</td><td>27</td></tr>
+<tr><td>R16, R17</td><td>0402WGF2201TCE</td><td>UNI-ROYAL(Uniroyal Elec)</td><td>2.2K 1%</td><td>2</td></tr>
+<tr><td>R20, R32, R39, R79, R100, R122, R144, R166, R187, R194, R203, R213, R217, R221</td><td>0402WGF1003TCE</td><td>UNI-ROYAL</td><td>100K 1%</td><td>14</td></tr>
+<tr><td>R21, R22, R24, R56, R57, R86, R108, R130, R152, R198, R199, R225</td><td>CRCW04021K00FKED</td><td>VISHAY</td><td>1K 1%</td><td>12</td></tr>
+<tr><td>R26, R52, R53, R81, R83, R84, R103, R105, R106, R125, R127, R128, R147, R149, R150, R188, R204, R209, R227, R228, R229, R230</td><td>0402WGF2002TCE</td><td>UNI-ROYAL(Uniroyal Elec)</td><td>20K 1%</td><td>22</td></tr>
+<tr><td>R35, R69</td><td>0402WGF4701TCE</td><td>UNI-ROYAL(Uniroyal Elec)</td><td>4.7K 1%</td><td>2</td></tr>
+<tr><td>R36</td><td>RC0402FR-076K49L</td><td>YAGEO</td><td>6.49K 1%</td><td>1</td></tr>
+<tr><td>R41, R42, R62, R218</td><td>0402WGF4700TCE</td><td>UNI-ROYAL(Uniroyal Elec)</td><td>470R 1%</td><td>4</td></tr>
+<tr><td>R43, R102, R124, R146, R168, R216</td><td>1206W4F1004T5E</td><td>UNI-ROYAL</td><td>1M 1%</td><td>6</td></tr>
+<tr><td>R50</td><td>0402WGF2000TCE</td><td>UNI-ROYAL(Uniroyal Elec)</td><td>200R 1%</td><td>1</td></tr>
+<tr><td>R63, R64</td><td>CRCW040260R4FKEDHP</td><td>VISHAY</td><td>60.4R 1%</td><td>2</td></tr>
+<tr><td>R82, R104, R126, R148</td><td>NTCG104LH104JT1S</td><td>TDK</td><td>NTCG104LH104JT1S</td><td>4</td></tr>
+<tr><td>R92, R94, R99, R114, R116, R121, R136, R138, R143, R158, R160, R165</td><td>0603WAF100KT5E</td><td>UNI-ROYAL(Uniroyal Elec)</td><td>1R 1%</td><td>12</td></tr>
+<tr><td>R93, R115, R137, R159, R226</td><td>Not specified</td><td>UNI-ROYAL</td><td>0.010R 1%</td><td>5</td></tr>
+<tr><td>R174, R179, R180, R181, R182</td><td>0402WGF1000TCE</td><td>UNI-ROYAL</td><td>100R 1%</td><td>5</td></tr>
+<tr><td>R175, R176</td><td>0402WGF3302TCE</td><td>UNI-ROYAL(Uniroyal Elec)</td><td>33K 1%</td><td>2</td></tr>
+<tr><td>R183, R184</td><td>WSL1206R0200FEA18</td><td>Vishay</td><td>0.02R 1% 0.5W</td><td>2</td></tr>
+<tr><td>R189, R207, R208</td><td>0402WGF2003TCE</td><td>UNI-ROYAL(Uniroyal Elec)</td><td>200K 1%</td><td>3</td></tr>
+<tr><td>R190, R220</td><td>0402WGF5102TCE</td><td>UNI-ROYAL(Uniroyal Elec)</td><td>51K 1%</td><td>2</td></tr>
+<tr><td>R191</td><td>AC0402FR-0722KL</td><td>YAGEO</td><td>22K 1%</td><td>1</td></tr>
+<tr><td>R195</td><td>0402WGF2202TCE</td><td>UNI-ROYAL(Uniroyal Elec)</td><td>22K 1%</td><td>1</td></tr>
+<tr><td>R223, R224</td><td>CRCW04021R00FKEDC</td><td>Vishay Dale</td><td>1R 1%</td><td>2</td></tr>
+<tr><td>SW1</td><td>TPS645-5NC60</td><td>ROCPU</td><td>TPS645-5NC60</td><td>1</td></tr>
+<tr><td>T1, T2, T3, T4, T5, T10, T12</td><td>BSS138LT1G</td><td>onsemi</td><td>BSS138LT1G</td><td>7</td></tr>
+<tr><td>T6, T7, T8, T9</td><td>DMN4008LFG-7</td><td>Diodes Incorporated</td><td>DMN4008LFG-7</td><td>4</td></tr>
+<tr><td>T11</td><td>DMPH6050SPD-13</td><td>Diodes Incorporated</td><td>DMPH6050SPD-13</td><td>1</td></tr>
+<tr><td>USB1, USB2, USB3</td><td>614004134726</td><td>Würth Elektronik</td><td>614004134726</td><td>3</td></tr>
+<tr><td>X1</td><td>ABM8AIG-25.000MHZ-12-2Z-T3</td><td>ABRACON</td><td>25MHz 12pF</td><td>1</td></tr>
+</tbody></table>
+<h4>Bottom Side (78 components)</h4>
+<table><thead><tr><th>Designator</th><th>MPN</th><th>MFR</th><th>Value</th><th>Quantity</th></tr></thead><tbody>
+<tr><td>C17, C20, C21, C30, C35, C179, C181, C186, C188</td><td>CL05B104KB54PNC</td><td>YAGEO</td><td>100nF 50V</td><td>9</td></tr>
+<tr><td>C22, C23, C24, C34, C164, C165</td><td>1206B102K202NT</td><td>FH</td><td>1nF 2kV</td><td>6</td></tr>
+<tr><td>C50, C51, C75, C76, C100, C101, C125, C126</td><td>1206B475K500NT</td><td>FH</td><td>4.7uF 50V</td><td>8</td></tr>
+<tr><td>C61, C86, C111, C136</td><td>GRM21BR61H106KE43L</td><td>MURATA</td><td>10uF 50V</td><td>4</td></tr>
+<tr><td>C65, C67, C90, C92, C115, C117, C140, C142</td><td>0402B221K500NT</td><td>FH</td><td>220pF 50V</td><td>8</td></tr>
+<tr><td>C70, C71, C95, C96, C120, C121, C145, C146</td><td>0402B102K500NT</td><td>FH</td><td>1nF 50V</td><td>8</td></tr>
+<tr><td>C184</td><td>CL05B103KB5NNNC</td><td>Samsung Electro-Mechanics</td><td>10nF 50V</td><td>1</td></tr>
+<tr><td>D5, D8, D10, D12, D14</td><td>KT-0805G</td><td>Hubei KENTO Elec</td><td>Green</td><td>5</td></tr>
+<tr><td>D7</td><td>PESD2CANFD24V-UX</td><td>Nexperia USA Inc.</td><td>PESD2CANFD24V-UX</td><td>1</td></tr>
+<tr><td>F1</td><td>0456025.ER</td><td>Littelfuse Inc.</td><td>0456025.ER</td><td>1</td></tr>
+<tr><td>IC25</td><td>LM4050AEM3-2.5/NOPB</td><td>Texas Instruments</td><td>LM4050AEM3-2.5/NOPB</td><td>1</td></tr>
+<tr><td>IC26</td><td>INA190A1IDCK</td><td>Texas Instruments</td><td>INA190A1IDCK</td><td>1</td></tr>
+<tr><td>IC27</td><td>LMP7701MF/NOPB</td><td>Texas Instruments</td><td>LMP7701MF/NOPB</td><td>1</td></tr>
+<tr><td>R18, R19</td><td>0402WGF2201TCE</td><td>UNI-ROYAL(Uniroyal Elec)</td><td>2.2K 1%</td><td>2</td></tr>
+<tr><td>R33, R34, R205, R206, R214</td><td>0402WGF1002TCE</td><td>UNI-ROYAL</td><td>10K 1%</td><td>5</td></tr>
+<tr><td>R40, R44, R185, R186</td><td>1206W4F1004T5E</td><td>UNI-ROYAL</td><td>1M 1%</td><td>4</td></tr>
+<tr><td>R54</td><td>CRCW12061M00FKEA</td><td>Uniohm</td><td>1M 1%</td><td>1</td></tr>
+<tr><td>R85, R107, R129, R151</td><td>NTCG104LH104JT1S</td><td>TDK</td><td>NTCG104LH104JT1S</td><td>4</td></tr>
+<tr><td>R196, R197</td><td>ULR2-R002FT2</td><td>TT ELECTRONICS / WELWYN</td><td>0.002R 1%</td><td>2</td></tr>
+<tr><td>R200, R210</td><td>CRCW04021K00FKED</td><td>VISHAY</td><td>1K 1%</td><td>2</td></tr>
+<tr><td>R201, R202</td><td>CRCW04021R00FKEDC</td><td>Vishay Dale</td><td>1R 1%</td><td>2</td></tr>
+<tr><td>R211</td><td>0402WGF1003TCE</td><td>UNI-ROYAL</td><td>100K 1%</td><td>1</td></tr>
+<tr><td>R215</td><td>0402WGF1502TCE</td><td>UNI-ROYAL(Uniroyal Elec)</td><td>15K 1%</td><td>1</td></tr>
+</tbody></table>
+<div class="page-break"></div>
+<h4>Manufacturing Files</h4>
+<table><thead><tr><th>Generated File</th></tr></thead><tbody>
+<tr><td>BOM-DMT-HW-PDNM-PBOM-V100.csv</td></tr>
+<tr><td>CPL-DMT-HW-PDNM-PBOM-V100.csv</td></tr>
+<tr><td>GERBER-DMT-HW-PDNM-PBOM-V100.zip</td></tr>
+<tr><td>PDNode_DMT-HW-PDNM-MF-V100.html</td></tr>
+<tr><td>PDNode_DMT-HW-PDNM-MF-V100.md</td></tr>
+<tr><td>PDNode_DMT-HW-PDNM-MF-V100.pdf</td></tr>
+<tr><td>assets/bottom.png</td></tr>
+<tr><td>assets/stackup.png</td></tr>
+<tr><td>assets/top.png</td></tr>
+<tr><td>gerber/PDNode-Mini_100-B_Mask.gbs</td></tr>
+<tr><td>gerber/PDNode-Mini_100-B_Silkscreen.gbo</td></tr>
+<tr><td>gerber/PDNode-Mini_100-Edge_Cuts.gm1</td></tr>
+<tr><td>gerber/PDNode-Mini_100-F_Mask.gts</td></tr>
+<tr><td>gerber/PDNode-Mini_100-F_Silkscreen.gto</td></tr>
+<tr><td>gerber/PDNode-Mini_100-L1 (SIG).gtl</td></tr>
+<tr><td>gerber/PDNode-Mini_100-L2 (GND).g1</td></tr>
+<tr><td>gerber/PDNode-Mini_100-L3 (SIG-PWR).g2</td></tr>
+<tr><td>gerber/PDNode-Mini_100-L4 (SIG-PWR).g3</td></tr>
+<tr><td>gerber/PDNode-Mini_100-L5 (GND).g4</td></tr>
+<tr><td>gerber/PDNode-Mini_100-L6 (SIG).gbl</td></tr>
+<tr><td>gerber/PDNode-Mini_100-NPTH.drl</td></tr>
+<tr><td>gerber/PDNode-Mini_100-PTH.drl</td></tr>
+<tr><td>gerber/PDNode-Mini_100-job.gbrjob</td></tr>
+</tbody></table>
+<div class="page-break"></div>
+<h2>3D PCB Preview</h2>
+<figure><figcaption>TOP</figcaption><img class="pcb-preview" src="assets/top.png" alt="TOP"></figure>
+<figure><figcaption>BOTTOM</figcaption><img class="pcb-preview" src="assets/bottom.png" alt="BOTTOM"></figure></body></html>

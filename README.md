@@ -1,17 +1,184 @@
-# PDNode-600 Pro  
-## High-Performance USB PD Power Distribution Unit – 10" Rackmount
+# PDNode
 
-![Hardware Development Status](https://img.shields.io/badge/status-Ongoing-orange)
+## Managed USB-C PD power distribution for compact 10-inch racks
 
-## Description  
-[ENERGIS](https://github.com/DvidMakesThings/HW_10-In-Rack_PDU) is the 230V managed PDU project. PDNode-600 Pro is the modular DC/USB-C sibling for setups
-where mains switching is not desired, but controllable, rack-friendly power output is still needed.
+![Hardware Development Status](https://img.shields.io/badge/hardware-Prototype%20pending-orange)
+![Firmware Development Status](https://img.shields.io/badge/firmware-Early%20development-orange)
+![Validation Status](https://img.shields.io/badge/validation-Planned-blue)
 
-The PDNode-600 is a professional-grade, 600W USB Power Delivery Unit designed specifically for compact 10-inch rack systems, targeting embedded developers, homelab enthusiasts, test benches, and smart infrastructure. It delivers regulated, high-current power across 8x independent USB-C PD outputs and 4x fixed 5V USB-A outputs.
+## Project update
 
-At the core of the PDNode platform is a centralized industrial-grade 24V/25A power supply, distributing regulated DC to dedicated per-port buck or buck-boost converters. Each USB-C port is managed by an MPQ4242-AEC1 PD controller, enabling clean, autonomous negotiation of power profiles up to 20V @ 3A or 5A with eMarker cable support. All power conversion, protection, and monitoring are designed to meet high reliability and safety standards.
+**The original PDNode-600 Pro specifications cannot be carried forward.** Prototyping showed that a suitable power supply could not fit within the available space in the 10-inch enclosure. I'm sorry for the change of plans; these physical constraints required a revised design.
 
-The PDNode-600 Pro, by contrast, is built for remote-managed racks and headless environments, featuring Ethernet connectivity, a clean web-based UI, SNMP integration, and firmware updates via USB-C. Doing this by using [BladeCore-M54E](https://github.com/DvidMakesThings/HW_BladeCore-M54E)
+The PDU is now being developed in two forms:
+
+- **PDNode-Mini:** the headless version, designed for remote control and monitoring without a local display. Mini is the design currently being implemented.
+- **PDNode-Pro:** a planned version with an integrated display and capacitive touch control. It will follow revised specifications rather than the original Pro specification.
+
+**PDNode-Mini integrates all control, power conversion, monitoring, and interfaces on one PCB.** It combines four USB-C PD outputs rated up to 100 W each with auxiliary USB-A power, Ethernet, and CAN connectivity. Planned remote management includes an HTML web interface, CAN, SNMP, and Prometheus metrics.
+
+The **schematic and PCB layout are complete**. The first prototype is expected to arrive at the **end of November 2026**. Firmware is in early development; hardware bring-up, functional testing, and load and thermal validation follow prototype arrival.
+
+## Connections and power
+
+### Back panel
+
+| Connection | Capability |
+|---|---|
+| 4 x USB-C PD outputs | Up to 100 W per port, with individual power stages and port enable control |
+| 2 x USB-A power outputs | 5 V, 500 mA per port, with individual switching and power monitoring |
+| RJ45 CAN | CAN interface with switchable termination, switchable 24 V V_CAN power, and power monitoring |
+
+The rear RJ45 is the CAN connection. The separate front RJ45 is Ethernet.
+
+### Front panel
+
+| Connection | Capability |
+|---|---|
+| Ethernet | 100 Mbps network interface for management and monitoring |
+| USB-C FS | USB 2.0 Full Speed device connection |
+| USB-A FS | USB 2.0 Full Speed host connection for firmware updates from a USB flash drive; also a third 5 V, 500 mA USB-A power source when USB-C is disconnected |
+
+The two front USB connectors **share one USB data pair**. USB-C attachment controls the data multiplexer and the USB-A power switch:
+
+- **USB-C connected:** data is routed to USB-C and the unit operates in device mode. Front USB-A host power is disabled.
+- **USB-C disconnected:** data is routed to USB-A and the unit operates in host mode. USB-A data use is intended only for firmware updates from a USB flash drive. The port can also power a 5 V, 500 mA device.
+
+USB host/device handling and flash-drive firmware updates are part of the firmware work still to be implemented and validated.
+
+### Power distribution
+
+The board takes **24 V DC** through a fused input. Four onboard SC87580Q buck-boost PD stages supply the rear USB-C ports. Separate regulators generate the local 5 V and 3.3 V supplies. Input-current sensing, bus-voltage sensing, power-good signals, and reset supervision support system monitoring and bring-up.
+
+**Total system power tops out at approximately 450 W.** The four USB-C PD outputs are rated up to **100 W per port** (400 W combined). The total system budget also covers auxiliary loads and conversion losses; usable output limits will be confirmed through load and thermal testing.
+
+## Integrated hardware
+
+The Rev. 1.0.0 manufacturing documentation specifies a **188.0 x 151.5 mm, six-layer PCB** with controlled impedance and assembly on both sides.
+
+| Function | Implementation |
+|---|---|
+| Main controller | STM32C5A3VGT6; the firmware target is configured for a Cortex-M33 at 144 MHz |
+| Storage | W25Q128JVPIQ external flash and AT24C256C I2C EEPROM |
+| USB-C PD | Four SC87580Q power stages with individual enable control, VBUS sensing, current-sense shunts, and NTC temperature-sensing networks |
+| Port management | TCA9548A I2C switch and MCP23017 GPIO expander |
+| Analog monitoring | CD74HC4067 multiplexer and buffer for PD-output and 24 V bus-voltage measurements |
+| Rear USB-A | AP22653 current-limited power switches and PAC1720 dual-channel monitoring |
+| Ethernet | KSZ8081 RMII PHY and RJ45 connector |
+| Front USB | FSUSB42 data multiplexer, USB-C attachment detection, and switched USB-A host power |
+| CAN | TCAN1044A CAN-FD-capable transceiver, switchable termination, and switched 24 V V_CAN output with INA190 current sensing |
+| Local power | AOZ1268-based 5 V and 3.3 V regulators, input-current measurement, and power-good logic |
+| Debug and recovery | SWD connector, reset button, reset supervision, and status indicators |
+
+<img src="src/HardwareDesign/PDNode_Mini/1.0.0/Images/PDNode-Mini_100%20_TOP.png" alt="PDNode-Mini Rev. 1.0.0 integrated PCB, top view" width="800">
+
+## Development roadmap
+
+Status legend: ✅ Completed / 🟠 Ongoing / 🔵 Planned
+
+Statuses below describe the design files and current implementation. Completed design work does not imply completed prototype validation. Dates beyond the first prototype arrival remain to be determined after bring-up.
+
+### Hardware and mechanical work
+
+| Milestone | Status | Scope / next step |
+|---|---|---|
+| Integrated schematic | ✅ Completed | PDNode-Mini Rev. 1.0.0 |
+| PCB layout | ✅ Completed | Six-layer integrated board |
+| Manufacturing package | ✅ Completed | Gerbers, BOM, placement files, and released manufacturing documentation are present |
+| Mechanical documentation | ✅ Completed | PCB STEP model and top enclosure, bottom enclosure, and heatsink drawings are present; physical fit remains to be tested |
+| Test-point access list | ✅ Completed | 83 documented access entries for bring-up and diagnostics; physical access still needs verification |
+| First prototype | 🟠 Ongoing | Expected at the end of November 2026 |
+| Hardware bring-up | 🔵 Planned | Assembly inspection, rails, references, reset behavior, MCU, and interfaces |
+| Enclosure and heatsink integration | 🔵 Planned | Connector alignment, mounting, clearances, thermal contact, and cooling |
+| Hardware revisions and production optimization | 🔵 Planned | Resolve findings from prototype testing |
+| Final documentation and release package | 🔵 Planned | Record validated ratings, test results, firmware, and operating instructions |
+
+## Firmware: planned development and functionality
+
+### Current implementation
+
+The [Mini firmware project](src/Software/PDnode-Mini/PDnode-Mini_cmake/) contains STM32CubeMX-generated initialization, STM32 HAL drivers, CMSIS, and FreeRTOS configuration. The build files use CMake and Ninja with an Arm GCC configuration and the `debug_GCC_STM32C5A3VGT6` preset.
+
+Peripheral initialization is present for Ethernet, FDCAN, I2C/SMBus, USB FS host and device, XSPI, ADCs, GPIO, and timers. The application entry point currently calls system initialization and enters an empty loop; the generated FreeRTOS application hook does not yet create application tasks. This is the starting point for the Mini firmware, not a completed management application.
+
+### Planned functionality
+
+The following features are planned for the firmware. They describe the intended behavior of the remotely managed Mini; implementation and validation are still pending.
+
+| Feature | Planned functionality |
+|---|---|
+| HTML web interface | Browser-based remote control, configuration, live status, and monitoring |
+| CAN integration | Remote control and status exchange over CAN, including termination and V_CAN power control |
+| SNMP integration | Integration with network management and monitoring systems |
+| Prometheus metrics | A metrics endpoint exposing power, temperature, operating status, and fault information for Prometheus collection |
+| Power monitoring | Voltage, current, and consumption monitoring using the board's available sensing paths, with calibration and limit checking |
+| Thermal monitoring | Temperature monitoring using the onboard sensing networks, with thermal status and limit checking |
+| Safety and shutdown modes | Individual-output and system-wide output shutdown modes for excessive consumption, overtemperature, or detected thermal runaway, with fault reporting and controlled recovery |
+| DHCP and mDNS | Automatic IP address assignment through DHCP and local discovery at `pdnode.local` through mDNS; the HTML interface is intended to be reachable at `http://pdnode.local/` |
+
+Protection thresholds, shutdown timing, and recovery conditions will be defined and validated during firmware development and load and thermal testing.
+
+### Planned development
+
+| Workstream | Status | Scope / next step |
+|---|---|---|
+| Firmware foundation | 🟠 Ongoing | Generated MCU configuration, peripheral initialization, build configuration, and FreeRTOS integration; build and board bring-up validation remain |
+| Application tasks and system supervision | 🔵 Planned | Startup sequencing, task structure, heartbeat, health checks, fault handling, and recovery |
+| I2C port management | 🔵 Planned | TCA9548A channel selection, MCP23017 control, bus recovery, and per-port enable handling |
+| PD controller integration | 🔵 Planned | SC87580Q communication, port state, configuration, and fault handling |
+| Measurement and calibration | 🔵 Planned | ADC and analog-mux acquisition, input and CAN current sensing, PAC1720 readings, scaling, and calibration |
+| Persistent configuration | 🔵 Planned | External flash and EEPROM drivers, settings storage, and recovery from invalid data |
+| Ethernet management | 🔵 Planned | PHY/link handling, DHCP, mDNS discovery at `pdnode.local`, HTML remote control, and telemetry/status reporting |
+| SNMP integration | 🔵 Planned | Management and monitoring integration; not implemented in the Mini application |
+| Prometheus integration | 🔵 Planned | Metrics endpoint, measurement and status export, and validation with a Prometheus collector |
+| Thermal monitoring | 🔵 Planned | Temperature acquisition, calibration, thermal limits, and detection of unsafe temperature rise |
+| Safety and shutdown modes | 🔵 Planned | Consumption limits, thermal-runaway handling, individual-output and system-wide output shutdown, fault reporting, and controlled recovery |
+| CAN communication | 🔵 Planned | Message handling, termination control, V_CAN switching and monitoring, and bus-error recovery |
+| USB-C device mode | 🔵 Planned | Device enumeration and management/service behavior |
+| USB-A firmware updates | 🔵 Planned | Host-mode flash-drive access, update validation, programming, and recovery from interrupted updates |
+| USB role switching | 🔵 Planned | Coordinate host/device software with attachment detection, data routing, and host-power switching |
+| Integration and release | 🔵 Planned | Connect control, telemetry, persistence, updates, and user interfaces; regression testing and release documentation |
+
+The interactive playground below remains a UI concept. Its presence does not mean the Mini firmware already implements the displayed functions.
+
+## Testing and validation
+
+The [test-point access document](docs/Reports/PDNode-Mini_Required_Test_Points.md) identifies probing locations and their purposes across power, reset, storage, Ethernet, USB, CAN, I2C, PD, and auxiliary outputs. It is a bring-up access list, not a record of passed tests. Completed Mini hardware or system test reports are not yet included in the repository.
+
+The following validation work is planned around those interfaces and the intended operating modes:
+
+| Test area | Status | Planned coverage |
+|---|---|---|
+| Assembly and first power-up | 🔵 Planned | Visual inspection, polarity, shorts, input fuse path, controlled startup, and idle consumption |
+| Rails, references, and reset | 🔵 Planned | 24 V, 5 V, 3.3 V, PHY supply, measurement references, power-good sequencing, reset assertion and release, and power cycling |
+| MCU, storage, and control buses | 🔵 Planned | SWD access, clocks, flash/EEPROM read-write, I2C channel isolation, GPIO control, and recovery after bus faults |
+| PD negotiation and port control | 🔵 Planned | Each of the four ports, supported negotiated profiles, suitable cables, attach/detach, enable/disable, and renegotiation |
+| Output regulation and load response | 🔵 Planned | Per-port load sweeps, ripple, load steps, shared input loading, conversion losses, and simultaneous operation |
+| USB-A outputs and protection | 🔵 Planned | 5 V operation at the specified 500 mA load, output switching, current limiting, fault signals, and recovery |
+| Measurement accuracy | 🔵 Planned | Input and V_CAN current, bus and PD output voltage, PAC1720 readings, offsets, scaling, and calibration against instruments |
+| Front USB behavior | 🔵 Planned | USB-C device enumeration, USB-A host enumeration, attachment priority, data switching, and USB-A power disable when USB-C is connected |
+| Firmware update and recovery | 🔵 Planned | Flash-drive compatibility, valid and invalid update files, interrupted updates, and restart/recovery behavior |
+| Ethernet and management | 🔵 Planned | Link negotiation, DHCP address assignment and renewal, mDNS resolution of `pdnode.local`, HTML control, SNMP, Prometheus metrics collection, reconnects, and concurrent traffic |
+| CAN and V_CAN power | 🔵 Planned | Transmit/receive, termination switching, bus-error recovery, 24 V switching, load behavior, and monitoring |
+| Fault handling | 🔵 Planned | Consumption-limit and short-circuit response, individual-output and system-wide output shutdown, supply dips, disconnects, fault reporting, and controlled recovery |
+| Thermal and mechanical | 🔵 Planned | Temperature-sensor calibration, power-stage and connector temperatures, overtemperature and thermal-runaway detection and shutdown, heatsink contact, enclosure fit, cooling, and sustained combined loads |
+| Endurance and regression | 🔵 Planned | Extended operation, repeated power cycles and USB attachments, configuration persistence, combined interface activity, and repeat testing after changes |
+
+Results from these tests will determine the validated power budget, operating limits, and release readiness.
+
+## Documentation and source files
+
+| Resource | Contents |
+|---|---|
+| [Schematic PDF](src/PDF/PDNode-Mini_100_Schematic.pdf) | Controller, interfaces, four PD channels, USB-A power, and supply circuitry |
+| [PCB PDF](src/PDF/PDNode-Mini_100_Board.pdf) | Board documentation |
+| [KiCad project](src/HardwareDesign/PDNode_Mini/1.0.0/) | Editable schematic and PCB design |
+| [Manufacturing documentation](src/HardwareDesign/PDNode_Mini/1.0.0/Fabrication/PDNode_DMT-HW-PDNM-MF-V100.pdf) | Stackup, fabrication requirements, assembly details, and component list |
+| [Manufacturing outputs](src/HardwareDesign/PDNode_Mini/1.0.0/Fabrication/) | Gerbers, BOM, and component placement files |
+| [Test-point access list](docs/Reports/PDNode-Mini_Required_Test_Points.md) | 83 individual bring-up and diagnostic access entries |
+| [PCB STEP model](src/HardwareDesign/PDNode_Mini/1.0.0/Doc/PDNode_Mini.step) | Board mechanical model |
+| [Enclosure and heatsink drawings](src/Enclosure/) | Top and bottom enclosure drawings, engraving files, and heatsink drawing |
+| [Firmware sources](src/Software/PDnode-Mini/) | STM32CubeMX configuration and CMake firmware project |
 
 ## Web UI sneak peek
 
@@ -19,164 +186,6 @@ Interactive playground (dummy UI):
 - https://dvidmakesthings.github.io/HW_PDNode-600-Pro/playground/
 
 <img src="images/UI_dummy.png" alt="Try out the UI" width="700">
-
-
-## Project timeline estimation
-
-Status legend: ✅ Completed · 🟠 Ongoing · 🔵 Planned
-
-| #  | Milestone                                      | Planned Start | Planned End | Status       | Notes |
-|:--:|------------------------------------------------|---------------|-------------|--------------|-------|
-| 1  | Architecture definition                        | 12-2025       | 01-2026     | ✅ Completed |       |
-| 2  | Baseboard PCB design                           | 15-02-2026    | TBD         | ✅ Completed |       |
-| 3  | PD card PCB design                             | 25-02-2026    | TBD         | ✅ Completed |       |
-| 4  | Documentation                                  | 12-2025       | 2026.12     | 🟠 Ongoing   |       |
-| 5  | PCB ordering                                   | 01-03-2026    | 31-03-2026  | ✅ Completed | Waiting for arrival |
-| 6  | Prototyping and hardware bring-up              | 03-2026       | 30-04-2026  | 🟠 Ongoing   |       |
-| 7  | Firmware bring-up (slot scan, mux, PD iface)   | 06-2026       | 11-2026     | 🔵 Planned   |       |
-| 8  | Telemetry and status reporting                 | 06-2026       | 11-2026     | 🔵 Planned   |       |
-| 9  | Validation (load, thermal, long-run)           | 06-2026       | 11-2026     | 🔵 Planned   |       |
-| 10 | Integration and polishing                      | 06-2026       | 11-2026     | 🔵 Planned   |       |
-| 11 | Release package and final docs                 | 11-2026       | 12-2026     | 🔵 Planned   |       |
-
-
-## Specifications 
-
-### Input
-- **Input voltage:** 230 VAC, max 4A 
-- **System topology:** 24V distribution on the baseboard, per-slot conversion on PD cards
-
-### Output (per PD card / per slot)
-- **8x independent USB-C PD source**:
-  - 5V 3A (5A only with 5A e-marked cable)
-  - 9V 3A (5A only with 5A e-marked cable)
-  - 12V 3A (5A only with 5A e-marked cable)
-  - 15V 3A (5A only with 5A e-marked cable)
-  - 20V 3A (5A only with 5A e-marked cable)
-  - (Total power output cannot exceed 600W)
-- **4x USB-A source** up to **5V / 1A** per port (depending on configuration and limits)
-
----
-
-## Features
-- **8x independent USB-C PD source ports** (modular PD cards, one port per slot)
-- **Per-port PD profiles**
-- **Total system capability: up to 600W** (shared input power budget)
-- **4x USB-A auxiliary outputs** (5V, 1A per port) for low-power devices
-- **Ethernet connectivity** for control / monitoring
-- **USB service interface** (debug, configuration, firmware update, or log access depending on implementation)
-- **Per-port power monitoring** (current/voltage telemetry via onboard sensing)
-- **Per-port status reporting** (PGOOD / fault indication, and software-readable status)
-- **Hot-swappable slot concept** (cards can be replaced without redesigning the baseboard)
-
----
-
-## Hardware architecture
-
-### Baseboard
-- 24V DC input from industrial power supply
-- Power distribution to all slots (high-current bus)
-- Slot connectors + slot management (card detect, enable, status aggregation)
-- I2C fanout per slot (mux) for monitoring and controlling devices
-- Ethernet interface for user interaction
-- USB/service interface for debug/config/updates
-- 4x USB-A outputs
-- 8x USB-C PD outputs
-
-### [BladeCore-M54E](https://github.com/DvidMakesThings/HW_BladeCore-M54E)
-- RP2354B microcontroller
-- External QSPI flash memory
-- External I²C EEPROM
-- 100BASE Ethernet via W5500
-- Dual‑path USB connectivity with automatic source selection
-- Onboard power regulation and defined power‑up sequencing
-- Compact M.2 M-key form factor
-
-### PD Card
-- 1x USB-C PD source port (one card = one port)
-- Local power conversion to generate VBUS from the 24V bus
-- PD controller + USB-C port control signals (enable, reset, IRQ)
-- Per-port current/voltage measurement
-- Per-port power good / fault status output
-- Optional ID EEPROM footprint (DNI) for traceability/calibration
-
-
-<img src="images/PDNode-600%20Pro_in-Enclosure.png" alt="PDNode-600 Pro in Enclosure" width="700">
-<img src="images/PDNode-600%20Pro_in-Enclosure2.png" alt="PDNode-600 Pro in Enclosure" width="700">
-
-
-## Schematics
-The full schematics are available:
-- **[Baseboard Schematics](src/PDF/SCH_PDNode_Baseboard_100.pdf)** 
-- **[PDCard-4242 Schematics](src/PDF/SCH_PDCard-4242_100.pdf)**
-- **[BladeCore-M54E Schematics](src/PDF/SCH_BladeCore-M54_100.pdf)**
-
-PCB Documentation:
-- **[Baseboard PCB](src/PDF/PCB_PDNode_Baseboard_100.pdf)** 
-- **[PDCard-4242 PCB](src/PDF/PCB_PDCard-4242_100.pdf)**
- **[]()**
-
----
-
-## Development Phases (Hardware + Firmware)
-
-| Hardware Phase                          | Status          | Firmware Phase                         | Status         |
-| --------------------------------------- | --------------- | -------------------------------------- | -------------- |
-| Architecture definition                 | ✅ Completed    | Slot scan concept (TCA9548A)           | 🔵 Planned     |
-| Baseboard PCB Design                    | ✅ Completed    | I2C driver + mux control               | 🔵 Planned     |
-| PD Card PCB Design                      | ✅ Completed    | INA219 monitoring                      | 🔵 Planned     |
-| Documentation                           | 🟠 Ongoing      | PD controller interface (SPI + GPIO)   | 🔵 Planned     |
-| PCB ordering                            | ✅ Completed    | Telemetry + status reporting           | 🔵 Planned     |
-| Prototyping and Hardware Bring-up       | 🟠 Ongoing      | Bring-up scripts / debug tooling       | 🔵 Planned     |
-| Validation (load, thermal, long-run)    | 🔵 Planned      | Error handling + fault reporting       | 🔵 Planned     |
-| Production optimization                 | 🔵 Planned      | Integration and polishing              | 🔵 Planned     |
-
----
-
-## Changelog 
-#### Rev0.1.0:
-- Initial design
-- STUSB4710 controller + TPS552882
-
-#### Rev1.0.0:
-- Full redesign. STUSB4710 became EOL, need to use different PD controller
-- New concept: modular Baseboard + PDCard architecture
-- PDCard power stage (MPQ4242-AEC1)
-- Baseboard: Per-slot I2C muxing (TCA9548A)
-- Optional per-card EEPROM (not used, but capable)
-
-<table>
-  <tr>
-    <td align="center">
-      <img src="images/1.0.0/PDNode-PDCard-4242_TOP.png" alt="PDCard 3D Top View" style="width: 100%; min-width: 200px; border-radius: 6px;">
-      <br><b>PDCard Top</b>
-    </td>
-    <td align="center">
-      <img src="images/1.0.0/PDNode-PDCard-4242_BOTTOM.png" alt="PDCard 3D Bottom View" style="width: 100%; min-width: 200px; border-radius: 6px;">
-      <br><b>PDCard Bottom</b>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="images/1.0.0/BladeCore-M54E_Top_rotR90.png" alt="BladeCore-M54E Top View" style="width: 100%; max-width: 520px; height: auto; border-radius: 6px; display: block; margin: 0 auto;">
-      <br><b>BladeCore-M54E Top</b>
-    </td>
-    <td align="center" width="50%">
-      <img src="images/1.0.0/BladeCore-M54E_Bottom_rotR90.png" alt="BladeCore-M54E Bottom View" style="width: 100%; max-width: 520px; height: auto; border-radius: 6px; display: block; margin: 0 auto;">
-      <br><b>BladeCore-M54E Bottom</b>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="images/1.0.0/PDNode_Baseboard-Top.png" alt="BaseBoard 3D Top View" style="width: 100%; min-width: 200px; border-radius: 6px;">
-      <br><b>BladeCore-M54E Top</b>
-    </td>
-    <td align="center">
-      <img src="images/1.0.0/PDNode_Baseboard-Bottom.png" alt="BaseBoard 3D Bottom View" style="width: 100%; min-width: 200px; border-radius: 6px;">
-      <br><b>BladeCore-M54E Bottom</b>
-    </td>
-  </tr>
-</table>
 
 
 ## License

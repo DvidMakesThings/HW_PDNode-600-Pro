@@ -1,0 +1,220 @@
+{
+  "Header": {
+    "GenerationSoftware": {
+      "Vendor": "KiCad",
+      "Application": "Pcbnew",
+      "Version": "10.0.8"
+    },
+    "CreationDate": "2026-11-28T13:29:39+01:00"
+  },
+  "GeneralSpecs": {
+    "ProjectId": {
+      "Name": "PDNode-Mini_100",
+      "GUID": "50444e6f-6465-42d4-9d69-6e695f313030",
+      "Revision": "rev?"
+    },
+    "Size": {
+      "X": 188.1,
+      "Y": 151.6
+    },
+    "LayerNumber": 6,
+    "BoardThickness": 1.5784,
+    "Finish": "ENIG",
+    "ImpedanceControlled": true
+  },
+  "DesignRules": [
+    {
+      "Layers": "Outer",
+      "PadToPad": 0.15,
+      "PadToTrack": 0.15,
+      "TrackToTrack": -0.0,
+      "MinLineWidth": 0.1041,
+      "TrackToRegion": 0.1502,
+      "RegionToRegion": 0.1502
+    },
+    {
+      "Layers": "Inner",
+      "PadToPad": 0.0,
+      "PadToTrack": 0.0,
+      "TrackToTrack": -0.0,
+      "MinLineWidth": 0.1509,
+      "TrackToRegion": 0.2032,
+      "RegionToRegion": 0.2032
+    }
+  ],
+  "FilesAttributes": [
+    {
+      "Path": "PDNode-Mini_100-L1 (SIG).gtl",
+      "FileFunction": "Copper,L1,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "PDNode-Mini_100-L2 (GND).g1",
+      "FileFunction": "Copper,L2,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "PDNode-Mini_100-L3 (SIG-PWR).g2",
+      "FileFunction": "Copper,L3,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "PDNode-Mini_100-L4 (SIG-PWR).g3",
+      "FileFunction": "Copper,L4,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "PDNode-Mini_100-L5 (GND).g4",
+      "FileFunction": "Copper,L5,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "PDNode-Mini_100-L6 (SIG).gbl",
+      "FileFunction": "Copper,L6,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "PDNode-Mini_100-F_Silkscreen.gto",
+      "FileFunction": "Legend,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "PDNode-Mini_100-B_Silkscreen.gbo",
+      "FileFunction": "Legend,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "PDNode-Mini_100-F_Mask.gts",
+      "FileFunction": "SolderMask,Top",
+      "FilePolarity": "Negative"
+    },
+    {
+      "Path": "PDNode-Mini_100-B_Mask.gbs",
+      "FileFunction": "SolderMask,Bot",
+      "FilePolarity": "Negative"
+    },
+    {
+      "Path": "PDNode-Mini_100-Edge_Cuts.gm1",
+      "FileFunction": "Profile",
+      "FilePolarity": "Positive"
+    }
+  ],
+  "MaterialStackup": [
+    {
+      "Type": "Legend",
+      "Color": "White",
+      "Material": "Direct Printing",
+      "Name": "Top Silk Screen"
+    },
+    {
+      "Type": "SolderPaste",
+      "Name": "Top Solder Paste"
+    },
+    {
+      "Type": "SolderMask",
+      "Color": "Green",
+      "Thickness": 0.02,
+      "Material": "Solder Resist",
+      "DielectricConstant": "3.8",
+      "Name": "Top Solder Mask"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.035,
+      "Name": "L1 (SIG)"
+    },
+    {
+      "Type": "Dielectric",
+      "Color": "R109G116B75",
+      "Thickness": 0.0994,
+      "Material": "3313 RC57% 4.2mil",
+      "DielectricConstant": "4.1",
+      "LossTangent": "0.02",
+      "Name": "L1 (SIG)/L2 (GND)",
+      "Notes": "Type: dielectric layer 1 (from L1 (SIG) to L2 (GND))"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0152,
+      "Name": "L2 (GND)"
+    },
+    {
+      "Type": "Dielectric",
+      "Color": "R109G116B75",
+      "Thickness": 0.55,
+      "Material": "0.55mm H/Hwithout copper",
+      "DielectricConstant": "4.41",
+      "LossTangent": "0.02",
+      "Name": "L2 (GND)/L3 (SIG-PWR)",
+      "Notes": "Type: dielectric layer 2 (from L2 (GND) to L3 (SIG-PWR))"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0152,
+      "Name": "L3 (SIG-PWR)"
+    },
+    {
+      "Type": "Dielectric",
+      "Color": "R109G116B75",
+      "Thickness": 0.1088,
+      "Material": "2116 RC54% 4.9mil",
+      "DielectricConstant": "4.16",
+      "LossTangent": "0.02",
+      "Name": "L3 (SIG-PWR)/L4 (SIG-PWR)",
+      "Notes": "Type: dielectric layer 3 (from L3 (SIG-PWR) to L4 (SIG-PWR))"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0152,
+      "Name": "L4 (SIG-PWR)"
+    },
+    {
+      "Type": "Dielectric",
+      "Color": "R109G116B75",
+      "Thickness": 0.55,
+      "Material": "0.55mm H/Hwithout copper",
+      "DielectricConstant": "4.41",
+      "LossTangent": "0.02",
+      "Name": "L4 (SIG-PWR)/L5 (GND)",
+      "Notes": "Type: dielectric layer 4 (from L4 (SIG-PWR) to L5 (GND))"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0152,
+      "Name": "L5 (GND)"
+    },
+    {
+      "Type": "Dielectric",
+      "Color": "R109G116B75",
+      "Thickness": 0.0994,
+      "Material": "3313 RC57% 4.2mil",
+      "DielectricConstant": "4.1",
+      "LossTangent": "0.02",
+      "Name": "L5 (GND)/L6 (SIG)",
+      "Notes": "Type: dielectric layer 5 (from L5 (GND) to L6 (SIG))"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.035,
+      "Name": "L6 (SIG)"
+    },
+    {
+      "Type": "SolderMask",
+      "Color": "Green",
+      "Thickness": 0.02,
+      "Material": "Solder Resist",
+      "DielectricConstant": "3.8",
+      "Name": "Bottom Solder Mask"
+    },
+    {
+      "Type": "SolderPaste",
+      "Name": "Bottom Solder Paste"
+    },
+    {
+      "Type": "Legend",
+      "Color": "White",
+      "Material": "Direct Printing",
+      "Name": "Bottom Silk Screen"
+    }
+  ]
+}
