@@ -10,7 +10,7 @@
 
 static char   s_report[CFG_REPORT_BUFFER_SIZE];
 static size_t s_report_len;
-static char   s_extra[1024];
+static char   s_extra[CFG_REPORT_EXTRA_BUFFER_SIZE];
 static size_t s_extra_len;
 static bool   s_capturing;
 

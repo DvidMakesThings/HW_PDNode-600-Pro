@@ -52,7 +52,8 @@
 #define CFG_CDC_TX_BUFFER_SIZE          2048U       /* must be a power of 2 */
 #define CFG_CDC_RX_BUFFER_SIZE          256U        /* must be a power of 2 */
 #define CFG_CDC_WRITE_TIMEOUT_MS        200U
-#define CFG_REPORT_BUFFER_SIZE          6144U       /* captured test report text */
+#define CFG_REPORT_BUFFER_SIZE          16384U      /* includes all mux channels and PHY diagnostics */
+#define CFG_REPORT_EXTRA_BUFFER_SIZE    8192U       /* maximum diagnostics for one test */
 #define CFG_CONSOLE_RERUN_KEY           'r'         /* re-run tests from terminal */
 
 /* Status input: low when a host is attached to the USB-C management port. */
@@ -113,6 +114,7 @@
 #define CFG_TCA9548A_RST_PORT           HAL_GPIOC   /* TCA_RST */
 #define CFG_TCA9548A_RST_PIN            HAL_GPIO_PIN_13
 #define CFG_TCA9548A_RST_ACTIVE_LEVEL   0           /* MCU level that holds the TCA in reset */
+#define CFG_TCA9548A_SCAN_ALL_CHANNELS  1
 #define CFG_RESET_PULSE_MS              2U
 #define CFG_RESET_RECOVERY_MS           5U
 
@@ -168,7 +170,12 @@
 #define CFG_ETH_RST_PIN                 HAL_GPIO_PIN_0
 #define CFG_ETH_RST_ACTIVE_LEVEL        1
 #define CFG_ETH_RST_PULSE_MS            10U
-#define CFG_ETH_RST_RECOVERY_MS         150U        /* STM6719 tREC + PHY reset */
+#define CFG_ETH_RST_RECOVERY_MS         350U        /* standard STM6719 tREC max 280 ms + PHY margin */
+#define CFG_ETH_MDC_PORT                HAL_GPIOC
+#define CFG_ETH_MDC_PIN                 HAL_GPIO_PIN_1
+#define CFG_ETH_MDIO_PORT               HAL_GPIOA
+#define CFG_ETH_MDIO_PIN                HAL_GPIO_PIN_2
+#define CFG_ETH_MDIO_HALF_PERIOD_US     5U          /* GPIO diagnostic: at most 100 kHz MDC */
 
 /* ============================================================================
  * 11. CAN transceiver TCAN1044AVDRBRQ1 on FDCAN1 (PB8 RX / PB9 TX, AF9)

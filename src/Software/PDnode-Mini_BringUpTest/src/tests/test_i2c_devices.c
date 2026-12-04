@@ -48,6 +48,83 @@ static void scan_bus(i2c_bus_id_t bus)
   report_printf("%s\r\n", (found == 0U) ? " no devices" : "");
 }
 
+/* Probe each branch separately. Devices before the mux remain visible on every
+ * branch; '+' means an ACK absent from the all-channels-off baseline. A shared
+ * address cannot reveal whether another device exists behind the mux. */
+static bool scan_mux_channels(void)
+{
+  bool upstream[128] = { false };
+  bool ok = true;
+  uint8_t ctrl = 0xFFU;
+
+  if ((i2c_write_byte(I2C_BUS_LOCAL, CFG_TCA9548A_I2C_ADDR, 0U) != HAL_OK) ||
+      (i2c_read_byte(I2C_BUS_LOCAL, CFG_TCA9548A_I2C_ADDR, &ctrl) != HAL_OK) || ctrl != 0U)
+  {
+    report_printf(REPORT_INDENT "MUX scan: cannot establish channels-off baseline\r\n");
+    return false;
+  }
+  report_printf(REPORT_INDENT "MUX off:");
+  for (uint8_t a = 0x08U; a < 0x78U; a++)
+  {
+    upstream[a] = (i2c_probe(I2C_BUS_LOCAL, a) == HAL_OK);
+    if (upstream[a])
+    {
+      report_printf(" 0x%02X", a);
+    }
+  }
+  report_printf("\r\n" REPORT_INDENT "Scan 0x08..0x77; '+' = new ACK behind selected channel\r\n");
+  for (uint8_t ch = 0U; ch < 8U; ch++)
+  {
+    uint8_t mask = (uint8_t)(1U << ch);
+    bool selected = (i2c_write_byte(I2C_BUS_LOCAL, CFG_TCA9548A_I2C_ADDR, mask) == HAL_OK) &&
+                    (i2c_read_byte(I2C_BUS_LOCAL, CFG_TCA9548A_I2C_ADDR, &ctrl) == HAL_OK) && (ctrl == mask);
+    if (!selected)
+    {
+      report_printf(REPORT_INDENT "MUX ch%u: selection/readback failed\r\n", ch);
+      ok = false;
+    }
+    else
+    {
+      uint32_t count = 0U;
+      uint32_t added = 0U;
+      report_printf(REPORT_INDENT "MUX ch%u CTRL=0x%02X:", ch, ctrl);
+      for (uint8_t a = 0x08U; a < 0x78U; a++)
+      {
+        /* Stop a stuck branch early; release it with the independent reset pin. */
+        if ((HAL_GPIO_ReadPin(CFG_I2C1_SCL_PORT, CFG_I2C1_SCL_PIN) == HAL_GPIO_PIN_RESET) ||
+            (HAL_GPIO_ReadPin(CFG_I2C1_SDA_PORT, CFG_I2C1_SDA_PIN) == HAL_GPIO_PIN_RESET))
+        {
+          report_printf(" BUS STUCK LOW at 0x%02X", a);
+          ok = false;
+          break;
+        }
+        if (i2c_probe(I2C_BUS_LOCAL, a) == HAL_OK)
+        {
+          count++;
+          added += upstream[a] ? 0U : 1U;
+          report_printf(" 0x%02X%s", a, upstream[a] ? "" : "+");
+        }
+      }
+      report_printf(" (%lu ACK, %lu new)\r\n", count, added);
+    }
+    if (i2c_write_byte(I2C_BUS_LOCAL, CFG_TCA9548A_I2C_ADDR, 0U) != HAL_OK)
+    {
+      board_reset_pulse(CFG_TCA9548A_RST_PORT, CFG_TCA9548A_RST_PIN,
+                        CFG_TCA9548A_RST_ACTIVE_LEVEL, CFG_RESET_PULSE_MS, CFG_RESET_RECOVERY_MS);
+      i2c_bus_deinit(I2C_BUS_LOCAL);
+      if (!i2c_bus_init(I2C_BUS_LOCAL))
+      {
+        report_printf(REPORT_INDENT "MUX scan: I2C recovery failed\r\n");
+        return false;
+      }
+      ok = false;
+    }
+  }
+  bool off = (i2c_read_byte(I2C_BUS_LOCAL, CFG_TCA9548A_I2C_ADDR, &ctrl) == HAL_OK) && (ctrl == 0U);
+  report_printf(REPORT_INDENT "MUX restored all channels off: %s\r\n", off ? "OK" : "FAIL");
+  return ok && off;
+}
+
 /* Hold the device in reset (must NACK), release it (must ACK). */
 static bool reset_line_check(hal_gpio_t port, uint32_t pin, uint32_t active, uint8_t addr7, bool *nack_in_reset)
 {
@@ -153,6 +230,14 @@ test_status_t test_tca9548a(char *detail, size_t len)
   fmt_snprintf(detail, len, "ACK at 0x%02X, CTRL rst=0x%02X wr/rd=0x%02X clr=0x%02X, TCA_RST %s",
                CFG_TCA9548A_I2C_ADDR, ctrl_reset, ctrl_set, ctrl_clr, nack_in_reset ? "OK" : "NO EFFECT");
   s_tca_ok = regs_ok;
+#if CFG_TCA9548A_SCAN_ALL_CHANNELS
+  if (regs_ok && !scan_mux_channels())
+  {
+    s_tca_ok = false;
+    fmt_snprintf(detail, len, "control/reset tested, but full channel scan or restore failed");
+    return TEST_FAIL;
+  }
+#endif
   return (regs_ok && nack_in_reset) ? TEST_PASS : TEST_FAIL;
 }
 
@@ -161,6 +246,7 @@ test_status_t test_pd_ctrl(char *detail, size_t len)
   uint8_t       mfr = 0U;
   uint8_t       dev = 0U;
   uint8_t       reg0 = 0U;
+  uint8_t       mux_ctrl = 0U;
   test_status_t result = TEST_FAIL;
 
   if (!s_tca_ok)
@@ -174,19 +260,31 @@ test_status_t test_pd_ctrl(char *detail, size_t len)
   }
 
   /* With every mux channel off the PD controller must not be visible on the main bus. */
-  (void)i2c_write_byte(I2C_BUS_LOCAL, CFG_TCA9548A_I2C_ADDR, 0x00U);
+  if ((i2c_write_byte(I2C_BUS_LOCAL, CFG_TCA9548A_I2C_ADDR, 0x00U) != HAL_OK) ||
+      (i2c_read_byte(I2C_BUS_LOCAL, CFG_TCA9548A_I2C_ADDR, &mux_ctrl) != HAL_OK) || (mux_ctrl != 0U))
+  {
+    fmt_snprintf(detail, len, "cannot confirm all TCA9548A channels off");
+    return TEST_FAIL;
+  }
   bool visible_unmuxed = (i2c_probe(I2C_BUS_LOCAL, CFG_PD_I2C_ADDR) == HAL_OK);
 
-  if (i2c_write_byte(I2C_BUS_LOCAL, CFG_TCA9548A_I2C_ADDR, (uint8_t)(1U << CFG_PD_TCA_CHANNEL)) != HAL_OK)
+  if ((i2c_write_byte(I2C_BUS_LOCAL, CFG_TCA9548A_I2C_ADDR, (uint8_t)(1U << CFG_PD_TCA_CHANNEL)) != HAL_OK) ||
+      (i2c_read_byte(I2C_BUS_LOCAL, CFG_TCA9548A_I2C_ADDR, &mux_ctrl) != HAL_OK) ||
+      (mux_ctrl != (uint8_t)(1U << CFG_PD_TCA_CHANNEL)))
   {
+    (void)i2c_write_byte(I2C_BUS_LOCAL, CFG_TCA9548A_I2C_ADDR, 0x00U);
     fmt_snprintf(detail, len, "cannot select TCA9548A channel %u", CFG_PD_TCA_CHANNEL);
     return TEST_FAIL;
   }
+  report_printf(REPORT_INDENT "TCA ch%u selected, CTRL=0x%02X verified\r\n", CFG_PD_TCA_CHANNEL, mux_ctrl);
 
   if (i2c_probe(I2C_BUS_LOCAL, CFG_PD_I2C_ADDR) != HAL_OK)
   {
     fmt_snprintf(detail, len, "no ACK at 0x%02X on TCA ch%u (needs +24V VIN, EN high)", CFG_PD_I2C_ADDR,
                  CFG_PD_TCA_CHANNEL);
+    report_printf(REPORT_INDENT "Visible addresses with TCA ch%u enabled (includes upstream devices):\r\n",
+                  CFG_PD_TCA_CHANNEL);
+    scan_bus(I2C_BUS_LOCAL);
   }
   else if (i2c_read_reg8(I2C_BUS_LOCAL, CFG_PD_I2C_ADDR, 0x00U, &reg0, 1U) != HAL_OK)
   {

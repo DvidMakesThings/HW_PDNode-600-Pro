@@ -1,27 +1,32 @@
 cmake_minimum_required(VERSION 3.22)
 
-if(NOT CMAKE_TOOLCHAIN_FILE)
-  set(CMAKE_TOOLCHAIN_FILE ${CMAKE_CURRENT_LIST_DIR}/cmake/arm-none-eabi.cmake)
+if(NOT CMAKE_TOOLCHAIN_FILE AND NOT DEFINED ENV{CMAKE_TOOLCHAIN_FILE})
+  set(CMAKE_TOOLCHAIN_FILE "${CMAKE_CURRENT_LIST_DIR}/cmake/arm-none-eabi.cmake")
 endif()
 
 project(PDnode-Mini_BringUpTest C ASM)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-if(NOT CMAKE_BUILD_TYPE)
-  set(CMAKE_BUILD_TYPE Debug)
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build configuration" FORCE)
 endif()
 
 # STM32C5 HAL2 drivers, DFP and CMSIS are used read-only from the main firmware project.
 set(PDNM_DIR "${CMAKE_CURRENT_LIST_DIR}/../PDnode-Mini/PDnode-Mini_cmake" CACHE PATH
     "Path to the PDnode-Mini CubeMX2 project providing HAL/DFP/CMSIS sources")
-get_filename_component(PDNM_DIR "${PDNM_DIR}" ABSOLUTE)
+get_filename_component(PDNM_DIR "${PDNM_DIR}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_LIST_DIR}")
 if(NOT EXISTS "${PDNM_DIR}/stm32c5xx_drivers/hal/stm32c5xx_hal.c")
   message(FATAL_ERROR "HAL sources not found under PDNM_DIR=${PDNM_DIR}")
 endif()
 
-set(HAL_DIR ${PDNM_DIR}/stm32c5xx_drivers)
-set(DFP_DIR ${PDNM_DIR}/stm32c5xx_dfp)
-set(CMSIS_DIR ${PDNM_DIR}/arch/cmsis/CMSIS/Core/Include)
+set(HAL_DIR "${PDNM_DIR}/stm32c5xx_drivers")
+set(DFP_DIR "${PDNM_DIR}/stm32c5xx_dfp")
+set(CMSIS_DIR "${PDNM_DIR}/arch/cmsis/CMSIS/Core/Include")
+foreach(_required IN ITEMS "${DFP_DIR}/Include/stm32c5a3xx.h" "${CMSIS_DIR}/core_cm33.h")
+  if(NOT EXISTS "${_required}")
+    message(FATAL_ERROR "Missing dependency: ${_required}. Set PDNM_DIR to the complete CubeMX2 project.")
+  endif()
+endforeach()
 
 set(APP_SOURCES
   src/main.c
@@ -70,12 +75,13 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 )
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE STM32C5A3xx)
+set_target_properties(${PROJECT_NAME} PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED YES C_EXTENSIONS YES SUFFIX ".elf")
 
 set(CPU_FLAGS -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb)
 
 target_compile_options(${PROJECT_NAME} PRIVATE
   ${CPU_FLAGS}
-  -std=gnu11 -g3 -Og
+  $<$<CONFIG:Debug>:-g3;-Og>
   -ffunction-sections -fdata-sections
   -Werror=implicit-function-declaration
 )
@@ -83,17 +89,18 @@ set_source_files_properties(${APP_SOURCES} PROPERTIES COMPILE_OPTIONS "-Wall;-We
 
 target_link_options(${PROJECT_NAME} PRIVATE
   ${CPU_FLAGS}
-  -T${CMAKE_CURRENT_LIST_DIR}/linker/stm32c5a3xg_flash.ld
+  "-T${CMAKE_CURRENT_LIST_DIR}/linker/stm32c5a3xg_flash.ld"
   --specs=nano.specs --specs=nosys.specs
   -Wl,--gc-sections
-  -Wl,-Map=${PROJECT_NAME}.map
+  "-Wl,-Map=$<TARGET_FILE_DIR:${PROJECT_NAME}>/${PROJECT_NAME}.map"
   -Wl,--print-memory-usage
 )
 set_target_properties(${PROJECT_NAME} PROPERTIES LINK_DEPENDS
-  ${CMAKE_CURRENT_LIST_DIR}/linker/stm32c5a3xg_flash.ld)
+  "${CMAKE_CURRENT_LIST_DIR}/linker/stm32c5a3xg_flash.ld")
 
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-  COMMAND ${CMAKE_OBJCOPY} -O ihex $<TARGET_FILE:${PROJECT_NAME}> ${PROJECT_NAME}.hex
-  COMMAND ${CMAKE_OBJCOPY} -O binary $<TARGET_FILE:${PROJECT_NAME}> ${PROJECT_NAME}.bin
-  COMMAND ${CMAKE_SIZE} $<TARGET_FILE:${PROJECT_NAME}>
+  COMMAND "${CMAKE_OBJCOPY}" -O ihex "$<TARGET_FILE:${PROJECT_NAME}>" "$<TARGET_FILE_DIR:${PROJECT_NAME}>/${PROJECT_NAME}.hex"
+  COMMAND "${CMAKE_OBJCOPY}" -O binary "$<TARGET_FILE:${PROJECT_NAME}>" "$<TARGET_FILE_DIR:${PROJECT_NAME}>/${PROJECT_NAME}.bin"
+  COMMAND "${CMAKE_SIZE}" "$<TARGET_FILE:${PROJECT_NAME}>"
+  VERBATIM
 )

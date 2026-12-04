@@ -1,18 +1,21 @@
-# Minimal GNU Arm Embedded toolchain file. arm-none-eabi-* must be on PATH
-# (or pass -DARM_TOOLCHAIN_DIR=<dir containing the binaries>).
+# GNU Arm Embedded: PATH, -DARM_TOOLCHAIN_DIR, or ARM_TOOLCHAIN_DIR environment.
+# The override accepts either an installation root or its bin directory.
 set(CMAKE_SYSTEM_NAME      Generic)
 set(CMAKE_SYSTEM_PROCESSOR arm)
 
-if(DEFINED ARM_TOOLCHAIN_DIR)
-  set(_tc_prefix "${ARM_TOOLCHAIN_DIR}/arm-none-eabi-")
+set(ARM_TOOLCHAIN_DIR "$ENV{ARM_TOOLCHAIN_DIR}" CACHE PATH "GNU Arm installation root or bin directory")
+list(APPEND CMAKE_TRY_COMPILE_PLATFORM_VARIABLES ARM_TOOLCHAIN_DIR)
+if(ARM_TOOLCHAIN_DIR)
+  find_program(CMAKE_C_COMPILER NAMES arm-none-eabi-gcc
+    PATHS "${ARM_TOOLCHAIN_DIR}/bin" "${ARM_TOOLCHAIN_DIR}" NO_DEFAULT_PATH REQUIRED)
 else()
-  set(_tc_prefix "arm-none-eabi-")
+  find_program(CMAKE_C_COMPILER NAMES arm-none-eabi-gcc REQUIRED)
 endif()
-
-set(CMAKE_C_COMPILER   ${_tc_prefix}gcc)
-set(CMAKE_ASM_COMPILER ${_tc_prefix}gcc)
-set(CMAKE_OBJCOPY      ${_tc_prefix}objcopy)
-set(CMAKE_SIZE         ${_tc_prefix}size)
+# Keep binary utilities from the same installation as the compiler.
+get_filename_component(_arm_bin "${CMAKE_C_COMPILER}" DIRECTORY)
+set(CMAKE_ASM_COMPILER "${CMAKE_C_COMPILER}")
+find_program(CMAKE_OBJCOPY NAMES arm-none-eabi-objcopy PATHS "${_arm_bin}" NO_DEFAULT_PATH REQUIRED)
+find_program(CMAKE_SIZE NAMES arm-none-eabi-size PATHS "${_arm_bin}" NO_DEFAULT_PATH REQUIRED)
 
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 set(CMAKE_EXECUTABLE_SUFFIX_C   ".elf")

@@ -3,6 +3,8 @@
 * @file    stm32c5a3xg_flash.ld
 * @note    Copied from PDnode-Mini_cmake. Changes: STACK_SIZE 0x400 -> 0x2000,
 *          /DISCARD/ of libc/libm/libgcc removed (memset/memcpy are needed).
+*          Omit READONLY section type for compatibility with older GNU ld;
+*          these sections remain explicitly placed in ROM.
 * @brief   Linker File
 ******************************************************************************
 * @attention
@@ -30,6 +32,13 @@ MEMORY
   RAM (xrw) : org = 0x20000000, len = 0x40000
 }
 
+/* Explicit load segment permissions also work with pre-READONLY GNU ld. */
+PHDRS
+{
+  flash PT_LOAD FLAGS(5); /* read + execute */
+  ram PT_LOAD FLAGS(6);   /* read + write */
+}
+
 SECTIONS
 {
   .vectors :
@@ -37,7 +46,7 @@ SECTIONS
     . = ALIGN(8);
     KEEP(*(.vectors));
     . = ALIGN(8);
-  } > ROM
+  } > ROM :flash
 
   .text :
   {
@@ -61,14 +70,14 @@ SECTIONS
     . = ALIGN(8);
   } > ROM
 
-  .ARM.extab (READONLY) :
+  .ARM.extab :
   {
     . = ALIGN(8);
     *(.ARM.extab* .gnu.linkonce.armextab.*)
     . = ALIGN(8);
   } > ROM
 
-  .ARM (READONLY) :
+  .ARM :
   {
     . = ALIGN(8);
     __exidx_start = .;
@@ -77,7 +86,7 @@ SECTIONS
     . = ALIGN(8);
   } > ROM
 
-  .preinit_array (READONLY) :
+  .preinit_array :
   {
     . = ALIGN(8);
     PROVIDE_HIDDEN (__preinit_array_start = .);
@@ -86,7 +95,7 @@ SECTIONS
     . = ALIGN(8);
   } > ROM
 
-  .init_array (READONLY) :
+  .init_array :
   {
     . = ALIGN(8);
     PROVIDE_HIDDEN (__init_array_start = .);
@@ -96,7 +105,7 @@ SECTIONS
     . = ALIGN(8);
   } > ROM
 
-  .fini_array (READONLY) :
+  .fini_array :
   {
     . = ALIGN(8);
     PROVIDE_HIDDEN (__fini_array_start = .);
@@ -106,7 +115,7 @@ SECTIONS
     . = ALIGN(8);
   } > ROM
 
-  .copy.table (READONLY) :
+  .copy.table :
   {
     . = ALIGN(8);
     __copy_table_start__ = .;
@@ -116,7 +125,7 @@ SECTIONS
     __copy_table_end__ = .;
   } > ROM
 
-  .zero.table (READONLY) :
+  .zero.table :
   {
     . = ALIGN(8);
     __zero_table_start__ = .;
@@ -135,7 +144,7 @@ SECTIONS
     *(.data*);
     . = ALIGN(8);
     _edata = .;
-  } > RAM AT> ROM
+  } > RAM AT> ROM :ram
 
   .bss :
   {
