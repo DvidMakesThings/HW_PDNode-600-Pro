@@ -11,6 +11,10 @@ include(cmake/${TOOLCHAIN_FILE})
 project(PDnode-Mini)
 add_executable(PDnode-Mini)
 enable_language(C CXX ASM)
+
+# PDNode-Mini application firmware (sources, include paths, export fixes).
+# Must stay before cmake/components.cmake.
+include(${CMAKE_CURRENT_LIST_DIR}/../firmware/cmake/firmware.cmake)
 include(cmake/files.cmake)
 include(cmake/flags.cmake)
 include(cmake/components.cmake)

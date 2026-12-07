@@ -1,0 +1,17 @@
+{
+  "symbols": {
+    "g_pd_scope_write_status": 536900252,
+    "g_pd_scope_read_status": 536900248,
+    "g_pd_scope_enable": 536900240,
+    "g_pd_scope_mux_ctrl": 536900244,
+    "g_pd_scope_cycles": 536900236
+  },
+  "status": {
+    "g_pd_scope_write_status": "0xF5F5F5F5",
+    "g_pd_scope_read_status": "0xF5F5F5F5",
+    "g_pd_scope_enable": "0x00000001",
+    "g_pd_scope_mux_ctrl": "0x00000001",
+    "g_pd_scope_cycles": "0x00000015"
+  },
+  "traffic": "100ms period: mux0 select/readback, 0x61 write address probes, 0x61 read byte"
+}

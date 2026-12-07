@@ -1,12 +1,14 @@
 /**
  * @file    test_eth_phy.c
- * @brief   Cable-independent PHY detection over GPIO MDIO, plus MAC/RMII diagnostics.
+ * @brief   Cable-independent PHY detection using the ETH1 hardware MDIO controller.
  */
 #include "tests.h"
 
 #include "CONFIG.h"
 #include "board.h"
 #include "stm32_hal.h"
+#include "stm32c5xx_ll_sbs.h"
+#include <string.h>
 
 #define PHY_REG_BMCR    0x00U
 #define PHY_REG_BMSR    0x01U
@@ -22,73 +24,172 @@ typedef struct
 } eth_pin_t;
 
 static hal_eth_handle_t s_eth;
+static uint32_t s_tx_desc[256] __attribute__((aligned(32)));
+static uint32_t s_rx_desc[256] __attribute__((aligned(32)));
+static uint8_t s_rx_buf[4][1536] __attribute__((aligned(32)));
+static uint8_t s_arp[60] __attribute__((aligned(32)));
+static bool s_rx_used[4], s_arp_reply, s_phy_loopback, s_loopback_phase;
+static unsigned s_rx_count, s_tx_count;
+static uint32_t s_rx_errors, s_tx_errors;
+static uint8_t s_local_mac[6], s_peer_mac[6];
+static const uint8_t s_gateway[4] = CFG_ETH_GATEWAY_IPV4;
 
-/* SysTick runs from HCLK. Waiting on its downcounter avoids compiler-dependent
- * busy-loop timing; interrupts can only lengthen an MDC phase. */
-static void mdio_delay(void)
+static void eth_rx_alloc(hal_eth_handle_t *eth, uint32_t channel, uint32_t size, void **buf, void **data)
 {
-  uint32_t previous = SysTick->VAL;
-  uint32_t elapsed = 0U;
-  uint32_t period = SysTick->LOAD + 1U;
-  uint32_t wanted = (SystemCoreClock / 1000000U) * CFG_ETH_MDIO_HALF_PERIOD_US;
-  while (elapsed < wanted)
+  (void)eth; (void)channel;
+  *buf = NULL; *data = NULL;
+  if (size > sizeof(s_rx_buf[0])) return;
+  for (unsigned i = 0; i < 4; i++) if (!s_rx_used[i])
+  { s_rx_used[i] = true; *buf = s_rx_buf[i]; return; }
+}
+
+static hal_status_t eth_rx_done(hal_eth_handle_t *eth, uint32_t channel, void *buf, uint32_t size,
+                                hal_eth_rx_cb_pkt_data_t meta)
+{
+  (void)eth; (void)channel;
+  const uint8_t *p = buf;
+  if (!(meta.status & HAL_ETH_RX_STATUS_INVALID))
   {
-    uint32_t now = SysTick->VAL;
-    elapsed += previous >= now ? previous - now : previous + period - now;
-    previous = now;
+    s_rx_count++;
+    s_rx_errors |= meta.errors;
+    if (s_loopback_phase && !meta.errors && size >= sizeof(s_arp) && !memcmp(p,s_arp,sizeof(s_arp))) s_phy_loopback=true;
+    if ((s_rx_count <= 12U || s_loopback_phase) && size >= 14U)
+    {
+      report_printf(REPORT_INDENT "RX frame %u len=%lu status=%08lX: ",s_rx_count,size,meta.status);
+      for(unsigned j=0;j<size && j<64U;j++) report_printf("%02X",p[j]);
+      report_printf("\r\n");
+    }
+    uint32_t full = HAL_ETH_RX_STATUS_FD | HAL_ETH_RX_STATUS_LD;
+    if (!meta.errors && (meta.status & full) == full && size >= 42U &&
+        !memcmp(p, s_local_mac, 6) && p[12] == 8U && p[13] == 6U &&
+        p[14] == 0U && p[15] == 1U && p[16] == 8U && p[17] == 0U &&
+        p[18] == 6U && p[19] == 4U && p[20] == 0U && p[21] == 2U &&
+        !memcmp(p+28, s_gateway, 4) && !memcmp(p+32, s_local_mac, 6) &&
+        !memcmp(p+6, p+22, 6) && !memcmp(p+38, s_arp+28, 4))
+    { memcpy(s_peer_mac, p+22, 6); s_arp_reply = true; }
   }
+  for (unsigned i = 0; i < 4; i++) if (buf == s_rx_buf[i]) s_rx_used[i] = false;
+  return HAL_OK;
 }
 
-static void mdio_gpio_init(void)
+static hal_status_t eth_tx_done(hal_eth_handle_t *eth, uint32_t channel, void *buf, hal_eth_tx_cb_pkt_data_t meta)
 {
-  hal_gpio_config_t cfg = { 0 };
-  board_gpio_output(CFG_ETH_MDC_PORT, CFG_ETH_MDC_PIN, 0U);
-  cfg.mode = HAL_GPIO_MODE_OUTPUT;
-  cfg.output_type = HAL_GPIO_OUTPUT_OPENDRAIN;
-  cfg.pull = HAL_GPIO_PULL_NO; /* use the board's MDIO pull-up */
-  cfg.speed = HAL_GPIO_SPEED_FREQ_LOW;
-  cfg.init_state = HAL_GPIO_PIN_SET; /* release MDIO, never drive it high */
-  (void)HAL_GPIO_Init(CFG_ETH_MDIO_PORT, CFG_ETH_MDIO_PIN, &cfg);
+  (void)eth; (void)channel; (void)buf;
+  if (!(meta.status & HAL_ETH_TX_STATUS_INVALID)) { s_tx_count++; s_tx_errors |= meta.errors; }
+  return HAL_OK;
 }
 
-static unsigned mdio_bit(unsigned bit)
+static bool eth_gateway_probe(const uint8_t mac[6])
 {
-  board_gpio_write(CFG_ETH_MDIO_PORT, CFG_ETH_MDIO_PIN, bit);
-  mdio_delay();
-  /* PHY output changes AFTER MDC rises (DS00002199F, tMD3). Sample
-   * the current bit before that edge, not the next bit after the high delay. */
-  unsigned value = HAL_GPIO_ReadPin(CFG_ETH_MDIO_PORT, CFG_ETH_MDIO_PIN) == HAL_GPIO_PIN_SET;
-  board_gpio_write(CFG_ETH_MDC_PORT, CFG_ETH_MDC_PIN, 1U);
-  mdio_delay();
-  board_gpio_write(CFG_ETH_MDC_PORT, CFG_ETH_MDC_PIN, 0U);
-  return value;
-}
-
-static void mdio_bits(uint32_t value, unsigned count)
-{
-  while (count > 0U)
+  uint16_t control = 0U;
+  if (HAL_ETH_MDIO_C22ReadData(&s_eth, CFG_ETH_PHY_ADDR, 0x1EU, &control) != HAL_OK) return false;
+  unsigned mode = control & 7U; /* KSZ8081 PHY Control 1 operation-mode indication */
+  if (mode != 1U && mode != 2U && mode != 5U && mode != 6U) return false;
+  hal_eth_link_config_t link = {0};
+  link.speed = (mode & 2U) ? HAL_ETH_MAC_SPEED_100M : HAL_ETH_MAC_SPEED_10M;
+  link.duplex_mode = (mode & 4U) ? HAL_ETH_MAC_FULL_DUPLEX_MODE : HAL_ETH_MAC_HALF_DUPLEX_MODE;
+  if (HAL_ETH_UpdateConfigLink(&s_eth, &link) != HAL_OK) return false;
+  report_printf(REPORT_INDENT "Negotiated %uMbps %s duplex, PHY1E=%04X\r\n", mode&2U?100U:10U, mode&4U?"full":"half",control);
+  hal_eth_tx_channel_config_t tx;
+  hal_eth_rx_channel_config_t rx;
+  HAL_ETH_GetConfigTxChannel(&s_eth, HAL_ETH_TX_CHANNEL_0, &tx);
+  HAL_ETH_GetConfigRxChannel(&s_eth, HAL_ETH_RX_CHANNEL_0, &rx);
+  tx.max_app_buffers_num = 2U;
+  rx.max_app_buffers_num = 4U;
+  tx.req_desc_size_align_byte = rx.req_desc_size_align_byte = 32U;
+  rx.dma_channel_config.rx_buffer_len_byte = sizeof(s_rx_buf[0]);
+  if (HAL_ETH_SetConfigTxChannel(&s_eth, HAL_ETH_TX_CHANNEL_0, &tx) != HAL_OK ||
+      HAL_ETH_SetConfigRxChannel(&s_eth, HAL_ETH_RX_CHANNEL_0, &rx) != HAL_OK ||
+      HAL_ETH_RegisterChannelRxAllocateCallback(&s_eth, HAL_ETH_RX_CHANNEL_0, eth_rx_alloc) != HAL_OK ||
+      HAL_ETH_RegisterChannelRxCptCallback(&s_eth, HAL_ETH_RX_CHANNEL_0, eth_rx_done) != HAL_OK ||
+      HAL_ETH_RegisterChannelTxCptCallback(&s_eth, HAL_ETH_TX_CHANNEL_0, eth_tx_done) != HAL_OK) return false;
+  hal_eth_channel_alloc_needs_t tn, rn;
+  HAL_ETH_GetChannelAllocNeeds(&s_eth, HAL_ETH_TX_CHANNEL_0, &tn);
+  HAL_ETH_GetChannelAllocNeeds(&s_eth, HAL_ETH_RX_CHANNEL_0, &rn);
+  if (tn.mem_size_byte > sizeof(s_tx_desc) || rn.mem_size_byte > sizeof(s_rx_desc) ||
+      tn.mem_addr_align_byte > 32U || rn.mem_addr_align_byte > 32U) return false;
+  memset(s_rx_used,0,sizeof(s_rx_used));
+  s_arp_reply=false; s_phy_loopback=false; s_loopback_phase=false;
+  s_rx_count=0; s_tx_count=0; s_rx_errors=0; s_tx_errors=0;
+  memcpy(s_local_mac,mac,6);
+  if (HAL_ETH_StartChannel(&s_eth,HAL_ETH_RX_CHANNEL_0,s_rx_desc,sizeof(s_rx_desc)) != HAL_OK) return false;
+  if (HAL_ETH_StartChannel(&s_eth,HAL_ETH_TX_CHANNEL_0,s_tx_desc,sizeof(s_tx_desc)) != HAL_OK)
+  { (void)HAL_ETH_StopChannel(&s_eth,HAL_ETH_RX_CHANNEL_0); return false; }
+  memset(s_arp,0,sizeof(s_arp));
+  memset(s_arp,0xFF,6); memcpy(s_arp+6,mac,6);
+  s_arp[12]=8; s_arp[13]=6; s_arp[15]=1; s_arp[16]=8;
+  s_arp[18]=6; s_arp[19]=4; s_arp[21]=1;
+  memcpy(s_arp+22,mac,6); memcpy(s_arp+38,s_gateway,4);
+  report_printf(REPORT_INDENT "TX frame: ");
+  for(unsigned j=0;j<sizeof(s_arp);j++)report_printf("%02X",s_arp[j]);
+  report_printf("\r\n");
+  /* Sender IP 0.0.0.0: an ARP probe, no unallocated local IP is claimed. */
+  hal_eth_buffer_t buffer = {s_arp,sizeof(s_arp)};
+  hal_eth_tx_pkt_config_t packet = {0};
+  packet.attributes = HAL_ETH_TX_PKT_CTRL_CRCPAD;
+  packet.crc_pad_ctrl = HAL_ETH_TX_PKT_CRC_PAD_INSERT;
+  uint32_t start=HAL_GetTick(), next=0U;
+  unsigned requests=0U;
+  while (HAL_GetTick()-start < CFG_ETH_ARP_TIMEOUT_MS && !s_arp_reply)
   {
-    count--;
-    (void)mdio_bit((value >> count) & 1U);
+    uint32_t pending=0U;
+    (void)HAL_ETH_ExecDataHandler(&s_eth,HAL_ETH_RX_CHANNEL_0|HAL_ETH_TX_CHANNEL_0,&pending);
+    if (HAL_GetTick()-start >= next && HAL_ETH_GetChannelBufferInUseCount(&s_eth,HAL_ETH_TX_CHANNEL_0)==0U)
+    {
+      if(HAL_ETH_RequestTx(&s_eth,HAL_ETH_TX_CHANNEL_0,&buffer,1U,&packet)==HAL_OK) requests++;
+      next+=1000U;
+    }
+    HAL_Delay(1U);
   }
-}
-
-static bool gpio_mdio_read(uint8_t phy, uint8_t reg, uint16_t *value)
-{
-  mdio_bits(0xFFFFFFFFU, 32U); /* preamble, no suppression */
-  mdio_bits(0x6U, 4U);        /* ST=01, OP=10 (Clause 22 read) */
-  mdio_bits(phy, 5U);
-  mdio_bits(reg, 5U);
-  (void)mdio_bit(1U);         /* first turnaround bit: both sides release */
-  bool ack = (mdio_bit(1U) == 0U); /* PHY drives second turnaround bit low */
-  uint16_t data = 0U;
-  for (unsigned i = 0U; i < 16U; i++)
+  report_printf(REPORT_INDENT "ARP probe 0.0.0.0 -> %u.%u.%u.%u: requests=%u TX=%u RX=%u TXerr=%08lX RXerr=%08lX reply=%s\r\n",
+                s_gateway[0],s_gateway[1],s_gateway[2],s_gateway[3],requests,s_tx_count,s_rx_count,s_tx_errors,s_rx_errors,s_arp_reply?"YES":"NO");
+  if(s_arp_reply) report_printf(REPORT_INDENT "Gateway MAC=%02X:%02X:%02X:%02X:%02X:%02X; RMII TX/RX exercised\r\n",
+                               s_peer_mac[0],s_peer_mac[1],s_peer_mac[2],s_peer_mac[3],s_peer_mac[4],s_peer_mac[5]);
+  bool gateway_ok=s_arp_reply && s_tx_count && !s_tx_errors && !s_rx_errors;
+  if(!gateway_ok)
   {
-    data = (uint16_t)((data << 1) | mdio_bit(1U));
+    uint16_t bmcr=0U;
+    if(HAL_ETH_MDIO_C22ReadData(&s_eth,CFG_ETH_PHY_ADDR,0U,&bmcr)==HAL_OK &&
+       HAL_ETH_MDIO_C22WriteData(&s_eth,CFG_ETH_PHY_ADDR,0U,0x6100U)==HAL_OK)
+    {
+      s_loopback_phase=true;
+      HAL_Delay(200U);
+      uint32_t pending=0U;
+      (void)HAL_ETH_ExecDataHandler(&s_eth,HAL_ETH_RX_CHANNEL_0|HAL_ETH_TX_CHANNEL_0,&pending);
+      bool sent=HAL_ETH_RequestTx(&s_eth,HAL_ETH_TX_CHANNEL_0,&buffer,1U,&packet)==HAL_OK;
+      start=HAL_GetTick();
+      while(!s_phy_loopback && HAL_GetTick()-start<1000U)
+      {
+        (void)HAL_ETH_ExecDataHandler(&s_eth,HAL_ETH_RX_CHANNEL_0|HAL_ETH_TX_CHANNEL_0,&pending);
+        HAL_Delay(1U);
+      }
+      bool restored=HAL_ETH_MDIO_C22WriteData(&s_eth,CFG_ETH_PHY_ADDR,0U,bmcr)==HAL_OK;
+      s_loopback_phase=false;
+      report_printf(REPORT_INDENT "Diagnostic PHY digital loopback: sent=%u identical RX=%u BMCR restored=%u; MACCR=%08lX\r\n",sent,s_phy_loopback,restored,ETH1->MACCR);
+      if(!restored)gateway_ok=false;
+      if(!s_phy_loopback)
+      {
+        hal_eth_mac_config_t saved, internal;
+        HAL_ETH_MAC_GetConfig(&s_eth,&saved); internal=saved;
+        internal.loopback_mode=HAL_ETH_MAC_LOOPBACK_ENABLE;
+        bool configured=HAL_ETH_MAC_SetConfig(&s_eth,&internal)==HAL_OK;
+        s_loopback_phase=true; s_phy_loopback=false;
+        sent=configured && HAL_ETH_RequestTx(&s_eth,HAL_ETH_TX_CHANNEL_0,&buffer,1U,&packet)==HAL_OK;
+        start=HAL_GetTick();
+        while(!s_phy_loopback && HAL_GetTick()-start<1000U)
+        {
+          (void)HAL_ETH_ExecDataHandler(&s_eth,HAL_ETH_RX_CHANNEL_0|HAL_ETH_TX_CHANNEL_0,&pending);
+          HAL_Delay(1U);
+        }
+        s_loopback_phase=false;
+        restored=HAL_ETH_MAC_SetConfig(&s_eth,&saved)==HAL_OK;
+        report_printf(REPORT_INDENT "Diagnostic MAC internal loopback: sent=%u identical RX=%u config restored=%u\r\n",sent,s_phy_loopback,restored);
+      }
+    }
   }
-  (void)mdio_bit(1U);         /* idle/release */
-  *value = data;
-  return ack;
+  (void)HAL_ETH_StopChannel(&s_eth,HAL_ETH_TX_CHANNEL_0);
+  (void)HAL_ETH_StopChannel(&s_eth,HAL_ETH_RX_CHANNEL_0);
+  return gateway_ok;
 }
 
 static void eth_clock_and_pins(void)
@@ -101,6 +202,11 @@ static void eth_clock_and_pins(void)
   HAL_RCC_ETH1RX_DisableClock();
   HAL_RCC_ETH1_DisableClock();
   HAL_RCC_SBS_EnableClock();
+  LL_SBS_SetCompensationCellCodeSrc(LL_SBS_CCELL_VDDIO, 0U);
+  LL_SBS_EnableVddIOCompensationCell();
+  uint32_t compensation_start=HAL_GetTick();
+  while(!LL_SBS_IsActiveFlag_RDY1() && HAL_GetTick()-compensation_start<10U) { }
+  report_printf(REPORT_INDENT "VDD IO compensation ready=%lu\r\n",LL_SBS_IsActiveFlag_RDY1());
   (void)HAL_RCC_ETH1_SetConfigKernelClk(HAL_RCC_ETH1_CLK_SRC_PSIK, HAL_RCC_ETH1_PRESCALER1);
   (void)HAL_RCC_ETH1REF_SetKernelClkSource(HAL_RCC_ETH1REF_CLK_SRC_RMII);
   report_printf(REPORT_INDENT "ETH clock source readback=%s, RCC_CCIPR3=0x%08lX\r\n",
@@ -127,76 +233,57 @@ static bool phy_id_ok(uint16_t id1, uint16_t id2)
   return (id1 == CFG_ETH_PHY_ID1) && ((id2 & CFG_ETH_PHY_ID2_MASK) == CFG_ETH_PHY_ID2);
 }
 
+/* All transactions below remain on ETH1 AF10, including the pull-up experiment.
+ * HAL_OK means completion, not a valid PHY response: always validate both IDs. */
+static unsigned mdio_id_repeats(const char *label, uint32_t cr, hal_gpio_pull_t pull)
+{
+  if ((ETH1->MACMDIOAR & ETH_MACMDIOAR_MB) != 0U)
+  {
+    report_printf(REPORT_INDENT "%s: controller still busy, skipped\r\n", label);
+    return 0U;
+  }
+  board_gpio_af(CFG_ETH_MDIO_PORT, CFG_ETH_MDIO_PIN, HAL_GPIO_AF_10,
+                HAL_GPIO_OUTPUT_PUSHPULL, pull, HAL_GPIO_SPEED_FREQ_HIGH);
+  STM32_MODIFY_REG(ETH1->MACMDIOAR, ETH_MACMDIOAR_CR, cr);
+  HAL_Delay(1U);
+  report_printf(REPORT_INDENT "%s: CR=%lu PA2_MODER=%lu AFR=%lu PUPDR=%lu\r\n",
+                label, (ETH1->MACMDIOAR & ETH_MACMDIOAR_CR) >> ETH_MACMDIOAR_CR_Pos,
+                (GPIOA->MODER >> 4) & 3U, (GPIOA->AFR[0] >> 8) & 15U, (GPIOA->PUPDR >> 4) & 3U);
+  unsigned good = 0U;
+  uint16_t first1 = 0U, first2 = 0U;
+  for (unsigned i = 0U; i < 8U; i++)
+  {
+    uint16_t id1 = 0xFFFFU, id2 = 0xFFFFU;
+    bool ok1 = mdio_read(CFG_ETH_PHY_ADDR, PHY_REG_ID1, &id1);
+    bool ok2 = mdio_read(CFG_ETH_PHY_ADDR, PHY_REG_ID2, &id2);
+    if (i == 0U) { first1 = id1; first2 = id2; }
+    bool valid = ok1 && ok2 && phy_id_ok(id1, id2) && id1 == first1 && id2 == first2;
+    good += valid ? 1U : 0U;
+    report_printf(REPORT_INDENT "  %u/8 PHY%u HAL=%s/%s ID=%04X:%04X %s AR=%08lX\r\n",
+                  i + 1U, CFG_ETH_PHY_ADDR, ok1 ? "OK" : "ERROR", ok2 ? "OK" : "ERROR",
+                  id1, id2, valid ? "MATCH" : "INVALID", ETH1->MACMDIOAR);
+    HAL_Delay(2U);
+  }
+  report_printf(REPORT_INDENT "%s: %u/8 stable expected IDs\r\n", label, good);
+  return good;
+}
+
+static bool s_phy_ready;
+
 test_status_t test_eth_phy(char *detail, size_t len)
 {
+  s_phy_ready = false;
   hal_eth_config_t cfg = { 0 };
-  uint16_t id1 = 0xFFFFU;
-  uint16_t id2 = 0xFFFFU;
-  uint8_t phy_addr = CFG_ETH_PHY_ADDR;
-  uint32_t matches = 0U;
-  uint32_t responders = 0U;
-
-  mdio_gpio_init();
+  board_gpio_output(CFG_PHY_LINK_LED_PORT, CFG_PHY_LINK_LED_PIN, 0U);
+  eth_clock_and_pins();
   board_reset_pulse(CFG_ETH_RST_PORT, CFG_ETH_RST_PIN, CFG_ETH_RST_ACTIVE_LEVEL, CFG_ETH_RST_PULSE_MS,
                     CFG_ETH_RST_RECOVERY_MS);
-  report_printf(REPORT_INDENT "GPIO MDIO: reset recovery %ums, MDIO idle=%u, scan PHY 0..31\r\n",
-                CFG_ETH_RST_RECOVERY_MS,
-                HAL_GPIO_ReadPin(CFG_ETH_MDIO_PORT, CFG_ETH_MDIO_PIN) == HAL_GPIO_PIN_SET ? 1U : 0U);
-  for (uint8_t a = 0U; a < 32U; a++)
-  {
-    uint16_t a1, a2;
-    bool ack1 = gpio_mdio_read(a, PHY_REG_ID1, &a1);
-    bool ack2 = gpio_mdio_read(a, PHY_REG_ID2, &a2);
-    if (ack1 || ack2)
-    {
-      responders++;
-      report_printf(REPORT_INDENT "GPIO PHY %u: TA=%u/%u ID=%04X:%04X%s\r\n", a,
-                    ack1 ? 1U : 0U, ack2 ? 1U : 0U, a1, a2,
-                    ack1 && ack2 && phy_id_ok(a1, a2) ? " KSZ8081" : " (not confirmed)");
-    }
-    if (ack1 && ack2 && phy_id_ok(a1, a2))
-    {
-      matches++;
-      if (matches == 1U || a == CFG_ETH_PHY_ADDR)
-      {
-        phy_addr = a;
-        id1 = a1;
-        id2 = a2;
-      }
-    }
-  }
-  report_printf(REPORT_INDENT "GPIO scan: %lu turnaround responders, %lu matching PHY IDs\r\n", responders, matches);
-  bool id_ok = matches > 0U;
-  if (id_ok)
-  {
-    uint16_t check1, check2;
-    id_ok = gpio_mdio_read(phy_addr, PHY_REG_ID1, &check1) &&
-            gpio_mdio_read(phy_addr, PHY_REG_ID2, &check2) && check1 == id1 && check2 == id2;
-    report_printf(REPORT_INDENT "PHY %u ID repeat: %s\r\n", phy_addr, id_ok ? "stable" : "FAIL");
-    static const uint8_t regs[] = { PHY_REG_BMCR, PHY_REG_BMSR, 0x17U, 0x1EU, 0x1FU };
-    for (size_t i = 0U; i < sizeof(regs); i++)
-    {
-      uint16_t value = 0U;
-      if (regs[i] == PHY_REG_BMSR)
-      {
-        (void)gpio_mdio_read(phy_addr, regs[i], &value); /* clear latch-low */
-      }
-      bool ack = gpio_mdio_read(phy_addr, regs[i], &value);
-      report_printf(REPORT_INDENT "PHY %u reg 0x%02X = 0x%04X TA=%u", phy_addr, regs[i], value, ack ? 1U : 0U);
-      if (regs[i] == PHY_REG_BMSR && ack)
-      {
-        report_printf(" link=%s (cable not required)", value & PHY_BMSR_LINK ? "up" : "down");
-      }
-      report_printf("\r\n");
-    }
-  }
-
-  /* Restore alternate functions and assess the MAC separately from PHY presence. */
-  eth_clock_and_pins();
+  report_printf(REPORT_INDENT "ETH1 native Clause 22 MDIO only; reset recovery %ums\r\n",
+                CFG_ETH_RST_RECOVERY_MS);
   if (HAL_ETH_Init(&s_eth, HAL_ETH1) != HAL_OK)
   {
-    fmt_snprintf(detail, len, "GPIO PHY %s; ETH1 HAL init failed", id_ok ? "detected" : "not detected");
-    return id_ok ? TEST_PASS : TEST_FAIL;
+    fmt_snprintf(detail, len, "ETH1 HAL init failed");
+    return TEST_FAIL;
   }
 
   /* UID storage requires word accesses. The non-volatile LL getter followed
@@ -213,27 +300,72 @@ test_status_t test_eth_phy(char *detail, size_t len)
   bool mac_ok = (HAL_ETH_SetConfig(&s_eth, &cfg) == HAL_OK);
   report_printf(REPORT_INDENT "MAC/RMII: init=%s DMAMR=0x%08lX; cable/link state is not a pass criterion\r\n",
                 mac_ok ? "OK" : "FAIL (check clocks/reset/interface)", ETH1->DMAMR);
-  if (mac_ok)
+  if (!mac_ok)
   {
-    uint16_t h1 = 0xFFFFU, h2 = 0xFFFFU;
-    bool h_ok = mdio_read(phy_addr, PHY_REG_ID1, &h1) && mdio_read(phy_addr, PHY_REG_ID2, &h2);
-    report_printf(REPORT_INDENT "HAL MDIO PHY %u: status=%s ID=%04X:%04X\r\n",
-                  phy_addr, h_ok ? "OK" : "ERROR", h1, h2);
-  }
-  else
-  {
-    report_printf(REPORT_INDENT "HAL MDIO skipped: MAC not configured; timeout alone does not prove a missing REF_CLK\r\n");
-  }
-  if (id_ok)
-  {
-    fmt_snprintf(detail, len, "GPIO MDIO addr %u ID=%04X:%04X stable, PHY detected%s", phy_addr, id1, id2,
-                 mac_ok ? "" : "; WARN MAC init failed");
-  }
-  else
-  {
-    fmt_snprintf(detail, len, "no stable KSZ8081 ID on GPIO MDIO addresses 0..31 (%lu TA responders)", responders);
+    fmt_snprintf(detail, len, "MAC/RMII configuration failed, native MDIO not tested");
+    (void)HAL_ETH_DeInit(&s_eth);
+    return TEST_FAIL;
   }
 
-  HAL_ETH_DeInit(&s_eth);
-  return id_ok ? TEST_PASS : TEST_FAIL;
+  HAL_ETH_MDIO_SetOpAttributes(&s_eth, 0U); /* full preamble, no back-to-back */
+  const uint32_t original_cr = ETH1->MACMDIOAR & ETH_MACMDIOAR_CR;
+  report_printf(REPORT_INDENT "HCLK=%lu Hz, initial MDIOAR=%08lX; PHY address %u\r\n",
+                HAL_RCC_GetHCLKFreq(), ETH1->MACMDIOAR, CFG_ETH_PHY_ADDR);
+  unsigned baseline = mdio_id_repeats("Baseline HAL divider / no internal pull", original_cr, HAL_GPIO_PULL_NO);
+  if (baseline != 8U)
+  {
+    /* Diagnostics must never turn a failing baseline into a PASS. */
+    (void)mdio_id_repeats("Diagnostic /102 / no internal pull", 4U << ETH_MACMDIOAR_CR_Pos, HAL_GPIO_PULL_NO);
+    (void)mdio_id_repeats("Diagnostic /324 / no internal pull", 7U << ETH_MACMDIOAR_CR_Pos, HAL_GPIO_PULL_NO);
+    (void)mdio_id_repeats("Diagnostic HAL divider / internal pull-up", original_cr, HAL_GPIO_PULL_UP);
+    (void)mdio_id_repeats("Diagnostic /324 / internal pull-up", 7U << ETH_MACMDIOAR_CR_Pos, HAL_GPIO_PULL_UP);
+  }
+  unsigned restored = mdio_id_repeats("Restored baseline", original_cr, HAL_GPIO_PULL_NO);
+  if (baseline == 8U && restored == 8U)
+  {
+    static const uint8_t regs[] = { PHY_REG_BMCR, PHY_REG_BMSR, 0x17U, 0x1EU, 0x1FU };
+    for (size_t i = 0U; i < sizeof(regs); i++)
+    {
+      uint16_t value = 0U;
+      if (regs[i] == PHY_REG_BMSR) { (void)mdio_read(CFG_ETH_PHY_ADDR, regs[i], &value); }
+      bool ok = mdio_read(CFG_ETH_PHY_ADDR, regs[i], &value);
+      report_printf(REPORT_INDENT "Native PHY%u reg %02X=%04X HAL=%s",
+                    CFG_ETH_PHY_ADDR, regs[i], value, ok ? "OK" : "ERROR");
+      if (regs[i] == PHY_REG_BMSR && ok)
+      {
+        report_printf(" link=%s (cable not required)", value & PHY_BMSR_LINK ? "up" : "down");
+      }
+      report_printf("\r\n");
+    }
+  }
+  s_phy_ready = baseline == 8U && restored == 8U;
+  fmt_snprintf(detail, len, "Native MDIO %u/16 expected IDs; network tested separately", baseline + restored);
+  if (!s_phy_ready || !CFG_ETH_REQUIRE_GATEWAY) (void)HAL_ETH_DeInit(&s_eth);
+  return s_phy_ready ? TEST_PASS : TEST_FAIL;
+}
+
+test_status_t test_eth_network(char *detail, size_t len)
+{
+  if (!s_phy_ready) { fmt_snprintf(detail,len,"PHY setup failed"); return TEST_FAIL; }
+  hal_eth_config_t cfg = {0};
+  HAL_ETH_GetConfig(&s_eth, &cfg);
+  uint16_t link_status = 0U;
+  uint32_t link_start = HAL_GetTick();
+  bool link = false;
+  if (s_phy_ready)
+  {
+    do
+    {
+      (void)mdio_read(CFG_ETH_PHY_ADDR, PHY_REG_BMSR, &link_status);
+      if (mdio_read(CFG_ETH_PHY_ADDR, PHY_REG_BMSR, &link_status)) link = (link_status & PHY_BMSR_LINK) != 0U;
+      if (!link) HAL_Delay(100U);
+    } while (!link && HAL_GetTick() - link_start < CFG_ETH_LINK_TIMEOUT_MS);
+  }
+  board_gpio_write(CFG_PHY_LINK_LED_PORT, CFG_PHY_LINK_LED_PIN, link ? CFG_PHY_LINK_LED_ACTIVE_LEVEL : 0U);
+  report_printf(REPORT_INDENT "Cable link=%s BMSR=%04X PHY_LINK_LED PB1=%u\r\n", link ? "UP" : "DOWN", link_status, link ? 1U : 0U);
+  bool gateway = link && eth_gateway_probe(cfg.mac_addr);
+  fmt_snprintf(detail, len, "link=%s gateway ARP=%s; see loopback diagnostics", link?"UP":"DOWN",gateway?"OK":"FAIL");
+  (void)HAL_ETH_DeInit(&s_eth);
+  s_phy_ready = false;
+  return gateway ? TEST_PASS : TEST_FAIL;
 }

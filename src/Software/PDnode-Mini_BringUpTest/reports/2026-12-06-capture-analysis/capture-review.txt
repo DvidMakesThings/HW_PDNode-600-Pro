@@ -1,0 +1,74 @@
+LOGIKAI ANALIZATOR - PD I2C vizsgalat, 2026-12-06
+
+Forras: ../../Capture/MPQ_I2C.csv (valtozatlan)
+SHA256: fbf6e63daa6439f14867f4fda4ab32c5a6d8116714e8bc293847a55dbdf23e20
+5 724 650 minta, 1 us lepes, 5.724649 s idotartam.
+A ket azonos nevu logic oszlop kozul az elso SCL, a masodik SDA
+(a dekodolt forgalombol kovetkeztetve). Trigger vegig 0.
+A felvetel egy teljes scan reszletet tartalmaz, nem a 100 ms-os scope loopot.
+A jelenlegi SWD-allapot szerint a scope valtozok nullak; ez reset utani
+allapottal osszhangban van. Az elemzeshez nem inditottunk uj forgalmat.
+
+EREDMENY
+780 teljes START-ot koveto tranzakcio; a felvetel eleje egy mar folyamatban
+levo tranzakciot vag el, azt nem szamoltuk bele.
+0x61: 9 irasi cimzes, 1 olvasasi cimzes; mind a 10 NACK.
+Az osszes nem fenntartott 7 bites cim (0x08..0x77, 112 cim) szerepel.
+Csak 0x20, 0x50, 0x70 ad cim-ACK-ot.
+0x70-n a vezerloregiszter 0x01 olvasasa latszik (port0 kivalasztva).
+Jellemzo SCL bitperiodus 10..11 us, median 11 us (~91 kHz).
+Pelda tranzakciok:
+  t=0.554850 s: 0x70 R, E1 cimbyte, cim-ACK, adat01.
+  t=0.600149 s: 0x61 W, C2 cimbyte, cim-NACK.
+  t=0.600510 s: 0x61 R, C3 cimbyte, cim-NACK.
+Olvasasnal az utolso adatbyte utani master-NACK normalis; ez nem azonos
+az itt hianyzo slave cim-ACK-kal.
+
+KOVETKEZTETES ES KORLAT
+Ha a felvetel TP707/TP706 pontokon keszult, akkor a helyes cimzes
+es az orajel atjut a muxon a PD-ag meropontjaihoz. Ez nem igazolja az
+IC9/10 lab es a meropont kozti forrasztas/vezetek folytonossagat.
+A digitalis CSV analog feszultseget, felfutasi idot vagy tulcsengest nem tarol.
+Az I2C-n lathato hianyzo cim-ACK a firmware jelenteset megerositi;
+a capture nem donti el, hogy forrasztas, hibas IC/tipus vagy analog jelhiba okozza.
+A meropontokat es a tenyleges IC-feliratot a felhasznaloval egyeztetjuk.
+
+NTC
+TP805=3.5 V es TP806=3.4 V a 4.96 V VCC mellett magasabb az MPQ4242
+NTC vedelmi es visszaallasi kuszobeinel. MPQ4242GVE-AEC1.pdf 30. oldal,
+16. abra cime kulon jelzi: I2C Still Operates during NTC Shutdown.
+Ez pontosabb a korabbi, csak az NTC leirasat vizsgalo ovatos megallapitasnal:
+MPQ4242 eseten NTC shutdown nem magyarazza az I2C cim-ACK hianyat.
+
+Mellekletek: transactions.json (teljes dekodolas), summary.json,
+i2c-ack-comparison.png/.svg (slave cim-ACK vs hianyzo PD cim-ACK),
+scope-state-after-capture.json (SWD-allapot, csak olvasas).
+
+USER CONFIRMATION: capture was at TP707/SCL and TP706/SDA.
+Fitted device: MPQ4242GVE-0001-AEC1-P (user confirmed).
+Do not require direct probing of the inaccessible QFN metal leads.
+
+SAVED PCB REVIEW (read-only CLI exports; no KiCad sources changed)
+IPC-2581 and GenCAD export agree: IC16.9=SDA, IC16.10=SCL.
+Pad numbering and relative placement match the MPQ4242 top-view pin map.
+SDA: IC11.1, R70.2, TP706.1, IC16.9.
+SCL: IC11.2, R71.2, TP707.1, IC16.10.
+DRC found zero unconnected items. PD/SDA/SCL focused DRC findings were
+silkscreen warnings, no electrical connectivity/clearance errors.
+The whole board has 342 reported violations of various kinds; this targeted
+check is not a clean/full-board approval. Board source may not prove solder
+quality or the state of the assembled PCB.
+
+DATASHEET PIN DIFFERENCE - EARLIER FAULT CLASSIFICATION WITHDRAWN
+MPQ4242 pin19 is ICOMP; datasheet page5 prescribes 470pF compensation.
+Schematic/PCB target SC87580Q and leave pin19 NC. The Southchip replacement
+application note explicitly states PCB layout compatibility with MPQ4242.
+The pin-description difference alone does not establish a board fault or
+a mandatory correction. No evidence establishes it as the cause of the
+missing I2C address ACK. No PCB/schematic edit was performed.
+Part suffix 0001 is the factory 45W OTP configuration, per MPS ordering info:
+https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MPQ4242GVE-AEC1/
+
+LATER RESULT: after the user reassembled/reworked the board, the normal-speed
+I2C scan finds 0x61 and reads MPQ IDs 09:58. See ../2026-12-06-after-second-rework/.
+The NACK capture describes the earlier state, not the current successful run.

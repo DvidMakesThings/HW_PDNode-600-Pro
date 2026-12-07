@@ -1,0 +1,43 @@
+{
+  "started_utc": "2026-12-06T13:58:15.994928+00:00",
+  "status": "CAPTURED",
+  "elf_sha256": "819bebf7edf54a37c0a428b65f302b943bfb90adf745abf902c5dbee4bae25ea",
+  "note": "Port1 only; EN_VBUS override, no OTP or protection writes. ADC is 16-sample averaged; VREF+=3400mV.",
+  "request": 0,
+  "sequence": 1,
+  "result": 1,
+  "before_mv": 308,
+  "after_mv": 308,
+  "count": 10,
+  "restore": 1,
+  "pwr_before": 114,
+  "pwr_after": 114,
+  "write_status": 3941264106,
+  "read_status": 3941264106,
+  "forced_readback": 242,
+  "samples_mv": [
+    308,
+    319,
+    308,
+    319,
+    330,
+    297,
+    341,
+    308,
+    308,
+    308
+  ],
+  "samples_status_30_31": [
+    "0400",
+    "0400",
+    "0400",
+    "0400",
+    "0400",
+    "0400",
+    "0400",
+    "0400",
+    "0400",
+    "0400"
+  ],
+  "finished_utc": "2026-12-06T13:58:23.573844+00:00"
+}

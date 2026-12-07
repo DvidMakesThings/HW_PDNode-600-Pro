@@ -10763,13 +10763,12 @@
 		(effects
 			(font
 				(size 1.27 1.27)
-				(thickness 0.1588)
 			)
 			(justify left bottom)
 		)
 		(uuid "4547301c-90bd-4377-832b-8f606ad0e390")
 	)
-	(label "CAN_LINKDET"
+	(label "CAN_LINKDET{slash}PWREN"
 		(at 316.23 172.72 0)
 		(effects
 			(font

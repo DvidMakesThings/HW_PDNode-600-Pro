@@ -52,8 +52,8 @@
 #define CFG_CDC_TX_BUFFER_SIZE          2048U       /* must be a power of 2 */
 #define CFG_CDC_RX_BUFFER_SIZE          256U        /* must be a power of 2 */
 #define CFG_CDC_WRITE_TIMEOUT_MS        200U
-#define CFG_REPORT_BUFFER_SIZE          16384U      /* includes all mux channels and PHY diagnostics */
-#define CFG_REPORT_EXTRA_BUFFER_SIZE    8192U       /* maximum diagnostics for one test */
+#define CFG_REPORT_BUFFER_SIZE          32768U      /* four complete mux scans plus PHY diagnostics */
+#define CFG_REPORT_EXTRA_BUFFER_SIZE    24576U      /* four mux channels, every probed address */
 #define CFG_CONSOLE_RERUN_KEY           'r'         /* re-run tests from terminal */
 
 /* Status input: low when a host is attached to the USB-C management port. */
@@ -114,16 +114,20 @@
 #define CFG_TCA9548A_RST_PORT           HAL_GPIOC   /* TCA_RST */
 #define CFG_TCA9548A_RST_PIN            HAL_GPIO_PIN_13
 #define CFG_TCA9548A_RST_ACTIVE_LEVEL   0           /* MCU level that holds the TCA in reset */
-#define CFG_TCA9548A_SCAN_ALL_CHANNELS  1
+#define CFG_TCA9548A_SCAN_CHANNEL_MASK  0x0FU       /* fitted PD ports: TCA channels 0..3 */
 #define CFG_RESET_PULSE_MS              2U
 #define CFG_RESET_RECOVERY_MS           5U
 
 /* ============================================================================
- * 8. USB-PD controller behind TCA9548A channel 0 (IC16: MPQ4242 or SC87580Q)
- *    Powered from +24V VIN; EN = 24V divider (enabled while MCP23017 GPB0 is hi-Z).
+ * 8. USB-PD controllers behind TCA9548A channels 0..3 (IC16..IC19)
+ *    Powered from +24V VIN. EN is driven by MCP23017 GPB0..3 through 0R.
+ *    R88 (and the other ports' VIN pull-ups) are DNP; 10k pulls EN low at reset.
  * ==========================================================================*/
-#define CFG_PD_TCA_CHANNEL              0U
+#define CFG_PD_TCA_CHANNEL              0U         /* optional scope-loop channel */
+#define CFG_PD_TCA_CHANNEL_MASK         0x0FU       /* all four MPQ4242s now fitted */
 #define CFG_PD_I2C_ADDR                 0x61U       /* default for both parts */
+#define CFG_PD_ENABLE_MASK             0x0FU       /* GPB0..3; expansion pins unchanged */
+#define CFG_PD_STARTUP_MS              500U
 #define CFG_MPQ4242_REG_MFR_ID          0x37U
 #define CFG_MPQ4242_REG_DEV_ID          0x38U
 #define CFG_MPQ4242_MFR_ID              0x09U
@@ -175,7 +179,6 @@
 #define CFG_ETH_MDC_PIN                 HAL_GPIO_PIN_1
 #define CFG_ETH_MDIO_PORT               HAL_GPIOA
 #define CFG_ETH_MDIO_PIN                HAL_GPIO_PIN_2
-#define CFG_ETH_MDIO_HALF_PERIOD_US     5U          /* GPIO diagnostic: at most 100 kHz MDC */
 
 /* ============================================================================
  * 11. CAN transceiver TCAN1044AVDRBRQ1 on FDCAN1 (PB8 RX / PB9 TX, AF9)
@@ -191,5 +194,136 @@
 #define CFG_CAN_TEST_STD_ID             0x7A5U
 #define CFG_CAN_IDLE_SAMPLES            64U         /* RXD samples that must read recessive */
 #define CFG_CAN_TX_TIMEOUT_MS           50U
+
+/* ============================================================================
+ * 12. Analog inputs, STM32 ADC3, VREF+ wired to +3V3
+ * ==========================================================================*/
+#define CFG_TEST_ANALOG_ENABLE          1
+#define CFG_TEST_PDB_MUX_ENABLE         1
+#define CFG_TEST_USB_POWER_ENABLE       1
+#define CFG_TEST_CONTROL_ENABLE         1
+#define CFG_TEST_USB_CDC_ENABLE         1
+#define CFG_ADC_PORT                    HAL_GPIOE
+#define CFG_ADC_VREF_MV                 3400U /* user measured TP1305 on 2026-12-06 */
+#define CFG_ADC_USE_FACTORY_VREFINT      0U /* factory code 1661 contradicts measured rail; diagnostic only */
+#define CFG_ADC_VREFINT_CAL_ADDRESS     0x08FFF810UL /* STM32C5 factory 12-bit calibration, low halfword */
+#define CFG_ADC_VREFINT_CAL_MV          3300U
+#define CFG_ADC_SAMPLES                 16U
+#define CFG_ADC_TIMEOUT_MS              20U
+#define CFG_ADC_CLOCK_PRESCALER          HAL_RCC_ADCDAC_PRESCALER16 /* 9MHz; datasheet valid range 8..36MHz */
+#define CFG_ADC_VREF_IN_PIN              HAL_GPIO_PIN_8  /* +1V25_REF, TP1308/1315 */
+#define CFG_ADC_VREF_IN_CHANNEL          HAL_ADC_CHANNEL_4
+#define CFG_ADC_CURR_IN_PIN              HAL_GPIO_PIN_9  /* TP1314 */
+#define CFG_ADC_CURR_IN_CHANNEL          HAL_ADC_CHANNEL_5
+#define CFG_ADC_VBUS_MGMT_PIN            HAL_GPIO_PIN_13 /* TP502, R47=3k3/R48=5k1 */
+#define CFG_ADC_VBUS_MGMT_CHANNEL        HAL_ADC_CHANNEL_9
+#define CFG_ADC_PDB_PIN                  HAL_GPIO_PIN_14 /* TP723 */
+#define CFG_ADC_PDB_CHANNEL              HAL_ADC_CHANNEL_10
+#define CFG_ADC_CURR_CAN_PIN             HAL_GPIO_PIN_15 /* TP609 */
+#define CFG_ADC_CURR_CAN_CHANNEL         HAL_ADC_CHANNEL_11
+#define CFG_ADC_REF_EXPECTED_MV          1250U
+/* User cross-check: TP1308=1248mV, TP502=3002mV at TP1305=3400mV. */
+#define CFG_ADC_REF_TOLERANCE_MV         100U
+#define CFG_ADC_MGMT_EXPECTED_MV         3036U /* 5V * 5.1/(3.3+5.1) */
+#define CFG_ADC_MGMT_TOLERANCE_MV        200U
+#define CFG_CURRENT_SENSE_GAIN          25U  /* INA190A1 */
+#define CFG_INPUT_SHUNT_UOHM            1000U /* R196 || R197: 2mOhm || 2mOhm */
+#define CFG_CAN_SHUNT_UOHM              10000U /* R226: 10mOhm */
+
+/* CD74HC4067QRGYRQ1 (IC12), controlled by MCP23017 port A.
+ * S0=GPA7, S1=GPA6, S2=GPA5, S3=GPA4, /EN=GPA3. Preserve GPA0..2.
+ * Port1..4 VBUS -> I7,I6,I5,I4; Rtop=100k/Rbottom=10k. I12=24V monitor.
+ * I0..3 are expansion ports 8..5; I8..11 and I13..15 are unconnected. */
+#define CFG_PDB_MUX_CONTROL_MASK         0xF8U
+#define CFG_PDB_MUX_DISABLE_MASK         0x08U
+#define CFG_PDB_MUX_PORT_CHANNELS        { 7U, 6U, 5U, 4U }
+#define CFG_PDB_MUX_VIN_CHANNEL          12U
+#define CFG_PDB_MUX_DIVIDER              11U
+#define CFG_PDB_MUX_SETTLE_MS            30U
+#define CFG_MCP_REG_IODIRA               0x00U
+#define CFG_MCP_REG_IODIRB               0x01U
+#define CFG_MCP_REG_GPIOA                0x12U
+#define CFG_MCP_REG_GPIOB                0x13U
+#define CFG_MCP_REG_OLATA                0x14U
+#define CFG_MCP_REG_OLATB                0x15U
+
+/* ============================================================================
+ * 13. CAN supply, termination and indicator control
+ * ==========================================================================*/
+#define CFG_CAN_POWER_PORT              HAL_GPIOD
+#define CFG_CAN_POWER_PIN               HAL_GPIO_PIN_13 /* V_CAN_ENABLE, TP607 */
+#define CFG_CAN_POWER_ACTIVE_LEVEL      1U /* T12 pulls T11 P-FET gates down */
+#define CFG_CAN_POWER_SETTLE_MS          100U
+#define CFG_CAN_IDLE_OFFSET_TOL_MV       100U
+#define CFG_CAN_TERM_PORT               HAL_GPIOE
+#define CFG_CAN_TERM_PIN                HAL_GPIO_PIN_5 /* TP605; external 10k pull-up */
+#define CFG_CAN_TERM_ACTIVE_LEVEL       1U
+#define CFG_CAN_LINK_PORT               HAL_GPIOD
+#define CFG_CAN_LINK_PIN                HAL_GPIO_PIN_14
+/* User confirms this signal is NOT CONNECTED. Excluded from all tests. */
+#define CFG_CAN_LINK_PHYSICALLY_CONNECTED 0U
+#define CFG_PHY_LINK_LED_PORT           HAL_GPIOB
+#define CFG_PHY_LINK_LED_PIN            HAL_GPIO_PIN_1 /* T3 gate, TP406 */
+#define CFG_PHY_LINK_LED_ACTIVE_LEVEL   1U
+#define CFG_PGOOD_PORT                  HAL_GPIOE
+#define CFG_PGOOD_PIN                   HAL_GPIO_PIN_3 /* TP1311 */
+#define CFG_PGOOD_ACTIVE_LEVEL          1U
+
+/* ============================================================================
+ * 14. USB-A power switches and PAC1720 measurement
+ * ==========================================================================*/
+#define CFG_USB_POWER_PORT              HAL_GPIOD
+#define CFG_USB_A1_ENABLE_PIN           HAL_GPIO_PIN_0 /* IC20 AP22653, TP1201 */
+#define CFG_USB_A2_ENABLE_PIN           HAL_GPIO_PIN_1 /* IC21 AP22653 */
+#define CFG_USB_A_ENABLE_ACTIVE_LEVEL   1U
+#define CFG_USB_A1_FAULT_PIN            HAL_GPIO_PIN_6 /* active low, TP1203 */
+#define CFG_USB_A2_FAULT_PIN            HAL_GPIO_PIN_7 /* active low */
+#define CFG_PAC_ALERT_PIN               HAL_GPIO_PIN_5 /* active low, TP1209 */
+#define CFG_PAC_SHUNT_UOHM              20000U /* R183/R184 four-terminal 20mOhm */
+#define CFG_PAC_SENSE_SERIES_OHM        100U /* R179..182; SENSE+ bias causes approx -0.5A offset */
+#define CFG_PAC_REG_CONFIG              0x00U
+#define CFG_PAC_REG_RATE                0x01U
+#define CFG_PAC_REG_VSOURCE_CONFIG      0x0AU
+#define CFG_PAC_REG_VSENSE1_CONFIG      0x0BU
+#define CFG_PAC_REG_VSENSE2_CONFIG      0x0CU
+#define CFG_PAC_REG_VSENSE1             0x0DU /* high then low */
+#define CFG_PAC_REG_VSENSE2             0x0FU
+#define CFG_PAC_REG_VSOURCE1            0x11U
+#define CFG_PAC_REG_VSOURCE2            0x13U
+#define CFG_USB_A_SETTLE_MS             1000U
+#define CFG_USB_A_MIN_MV                4500U
+#define CFG_USB_A_OFF_MAX_MV            500U
+#define CFG_USB_A_MAX_MV                5500U
+
+/* ============================================================================
+ * 15. Heartbeat: TIM2 CH4 on PA8 AF14, active-high T1 gate, TP306
+ * ==========================================================================*/
+#define CFG_HEARTBEAT_PORT              HAL_GPIOA
+#define CFG_HEARTBEAT_PIN               HAL_GPIO_PIN_8
+#define CFG_HEARTBEAT_AF                HAL_GPIO_AF_14
+#define CFG_HEARTBEAT_PWM_HZ            1000U
+#define CFG_HEARTBEAT_PWM_STEPS         1000U
+#define CFG_HEARTBEAT_FADE_HALF_MS       1500U
+
+/* Ethernet diagnostic peer supplied by user. No static local address claimed. */
+#define CFG_ETH_GATEWAY_IPV4            { 192U, 168U, 0U, 1U }
+#define CFG_ETH_LINK_TIMEOUT_MS         6000U
+#define CFG_ETH_ARP_TIMEOUT_MS          10000U
+#define CFG_ETH_REQUIRE_GATEWAY         1U /* user connected gateway 192.168.0.1 */
+
+/* Explicit SWD one-shot only: Port1 default-VBUS converter diagnostic.
+ * HS_G / T6 is the optional boost bypass, NOT the 24V -> 5V enable.
+ * TP810 is SW1, not the output (TP803). CLK_ON wakes register writes.
+ * MPQ4242GVE-0001 has OTP-enabled VIN OVP: 21.4..23.4V rising (typ22.4V),
+ * 2V hysteresis. It shuts down at the board's measured 24.01V input.
+ * Datasheet pp8/24 explicitly distinguishes -0001 from -0000 (OVP disabled).
+ * This is not a public volatile I2C setting; do not attempt an OTP rewrite.
+ * A diagnostic at 18V is needed to verify operation below OVP. */
+#define CFG_PD_REG_PWR_CTL2             0x19U
+#define CFG_PD_REG_CLK_ON               0x39U /* write-only; wake before register writes without a sink */
+#define CFG_PD_FORCE_VBUS_MASK          0x80U
+#define CFG_PD_POWER_TEST_SAMPLES       10U
+#define CFG_PD_POWER_TEST_INTERVAL_MS   200U
+#define CFG_PD_POWER_TEST_MAX_MV        5600U
 
 #endif /* CONFIG_H */

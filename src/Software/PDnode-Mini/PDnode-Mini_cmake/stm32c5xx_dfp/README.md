@@ -1,6 +1,6 @@
 # STM32C5xx DFP Software Pack
 
-![tag](https://img.shields.io/badge/tag-v2.1.0-brightgreen.svg)
+![tag](https://img.shields.io/badge/tag-v2.2.0-brightgreen.svg)
 [![release note](https://img.shields.io/badge/release_note-view_html-gold.svg)](https://htmlpreview.github.io/?https://github.com/STMicroelectronics/stm32c5xx-dfp/blob/main/Release_Notes.html)
 
 ## Overview

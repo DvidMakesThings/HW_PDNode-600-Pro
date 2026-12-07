@@ -1,0 +1,695 @@
+[
+  {
+    "description": "Silkscreen clipped by solder mask",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 238.65,
+          "y": 85.178
+        },
+        "uuid": "b6aec5be-8675-48b5-bfb4-4302ce3e6134"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 239.5974,
+          "y": 81.4
+        },
+        "uuid": "9ad03874-b8bb-4502-89da-4f46e9215a02"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 239.5974,
+          "y": 85.4
+        },
+        "uuid": "68b5bc44-2645-4201-8277-d7896974fe16"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 240.2036,
+          "y": 85.4
+        },
+        "uuid": "457160b9-7570-47a2-b451-a7c6e528d016"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 240.85685,
+          "y": 81.4
+        },
+        "uuid": "77f0e6e0-4106-4810-86e6-91082bf04730"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 240.9074,
+          "y": 85.4
+        },
+        "uuid": "47fd6522-6249-463a-9e46-72fd5685fd5b"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 241.5974,
+          "y": 85.4
+        },
+        "uuid": "88eedc5d-023d-4d57-9c0a-b6049b9717e6"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 242.2068,
+          "y": 85.4
+        },
+        "uuid": "935d1e13-1677-4616-bc26-5ac6af802abb"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 242.9074,
+          "y": 85.4
+        },
+        "uuid": "c885aa9c-f07c-41aa-8cb6-3f8f0f9771cb"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 242.9137,
+          "y": 81.4
+        },
+        "uuid": "7465ff2f-8c49-4585-92b4-890d713da387"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 243.65,
+          "y": 81.4
+        },
+        "uuid": "439d6ba8-5fa5-4c98-b50d-b68d8d6da521"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 243.65,
+          "y": 85.178
+        },
+        "uuid": "5ed92a1e-d1a6-402a-b0b4-089edb9c8ed1"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask",
+    "items": [
+      {
+        "description": "Circle of TP706 on F.Silkscreen",
+        "pos": {
+          "x": 232.51,
+          "y": 90.27
+        },
+        "uuid": "7fe5dfa4-b929-4adf-8904-a832c08c2046"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask",
+    "items": [
+      {
+        "description": "Circle of TP707 on F.Silkscreen",
+        "pos": {
+          "x": 232.93,
+          "y": 88.42
+        },
+        "uuid": "a2cb7d95-4297-4237-8ed9-4193d81420c2"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.1000 mm)",
+    "items": [
+      {
+        "description": "Segment of R88 on F.Silkscreen",
+        "pos": {
+          "x": 248.97,
+          "y": 83.996359
+        },
+        "uuid": "4256788e-8564-43e9-ae9b-da0e1189f062"
+      },
+      {
+        "description": "Pad 2 [Net-(IC16-EN)] of R88 on L1 (SIG)",
+        "pos": {
+          "x": 249.35,
+          "y": 84.66
+        },
+        "uuid": "b776774d-4b55-4c15-91e4-2620c4431955"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.1000 mm)",
+    "items": [
+      {
+        "description": "Segment of R88 on F.Silkscreen",
+        "pos": {
+          "x": 249.73,
+          "y": 83.996359
+        },
+        "uuid": "9f22f0a9-da4a-4445-902d-ab5287b80889"
+      },
+      {
+        "description": "Pad 2 [Net-(IC16-EN)] of R88 on L1 (SIG)",
+        "pos": {
+          "x": 249.35,
+          "y": 84.66
+        },
+        "uuid": "b776774d-4b55-4c15-91e4-2620c4431955"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.1000 mm)",
+    "items": [
+      {
+        "description": "Segment of R87 on F.Silkscreen",
+        "pos": {
+          "x": 248.63,
+          "y": 84.446359
+        },
+        "uuid": "27ee9573-3f3d-4f65-a29d-910a3876fe01"
+      },
+      {
+        "description": "Pad 2 [Net-(IC16-EN)] of R87 on L1 (SIG)",
+        "pos": {
+          "x": 248.25,
+          "y": 85.11
+        },
+        "uuid": "265e3922-0c19-4c87-9c93-2cb88ac92550"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.1000 mm)",
+    "items": [
+      {
+        "description": "Segment of R89 on F.Silkscreen",
+        "pos": {
+          "x": 248.97,
+          "y": 85.996359
+        },
+        "uuid": "9aecfa5d-33da-4991-84e9-3b76042d8032"
+      },
+      {
+        "description": "Pad 1 [Net-(IC16-EN)] of R89 on L1 (SIG)",
+        "pos": {
+          "x": 249.35,
+          "y": 85.64
+        },
+        "uuid": "72fdee42-2068-45ae-95a0-b70d1231b259"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.1000 mm)",
+    "items": [
+      {
+        "description": "Segment of R89 on F.Silkscreen",
+        "pos": {
+          "x": 249.73,
+          "y": 85.996359
+        },
+        "uuid": "51db676c-d0d4-45a5-afbe-e60784bcf2b8"
+      },
+      {
+        "description": "Pad 1 [Net-(IC16-EN)] of R89 on L1 (SIG)",
+        "pos": {
+          "x": 249.35,
+          "y": 85.64
+        },
+        "uuid": "72fdee42-2068-45ae-95a0-b70d1231b259"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.1000 mm)",
+    "items": [
+      {
+        "description": "Segment of R87 on F.Silkscreen",
+        "pos": {
+          "x": 247.87,
+          "y": 84.446359
+        },
+        "uuid": "ac9eceef-7e4a-4603-8dcd-240be4f0af00"
+      },
+      {
+        "description": "Pad 2 [Net-(IC16-EN)] of R87 on L1 (SIG)",
+        "pos": {
+          "x": 248.25,
+          "y": 85.11
+        },
+        "uuid": "265e3922-0c19-4c87-9c93-2cb88ac92550"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.0265 mm)",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 241.5974,
+          "y": 85.4
+        },
+        "uuid": "88eedc5d-023d-4d57-9c0a-b6049b9717e6"
+      },
+      {
+        "description": "Pad 13 [Net-(IC16-EN)] of IC16 on L1 (SIG)",
+        "pos": {
+          "x": 241.15,
+          "y": 85.05
+        },
+        "uuid": "41ceead5-a3bb-405b-a156-2f7430a8375a"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.0391 mm)",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 241.5974,
+          "y": 85.4
+        },
+        "uuid": "88eedc5d-023d-4d57-9c0a-b6049b9717e6"
+      },
+      {
+        "description": "Pad 14 [/Project Architecture/I2C Port Controller/USB-PD Controller #1/SW1] of IC16 on L1 (SIG)",
+        "pos": {
+          "x": 241.85,
+          "y": 84.65
+        },
+        "uuid": "69c44f20-6b5b-41a9-9a35-b763beeaaa2f"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.0297 mm)",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 242.2068,
+          "y": 85.4
+        },
+        "uuid": "935d1e13-1677-4616-bc26-5ac6af802abb"
+      },
+      {
+        "description": "Pad 14 [/Project Architecture/I2C Port Controller/USB-PD Controller #1/SW1] of IC16 on L1 (SIG)",
+        "pos": {
+          "x": 241.85,
+          "y": 84.65
+        },
+        "uuid": "69c44f20-6b5b-41a9-9a35-b763beeaaa2f"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.0297 mm)",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 242.2068,
+          "y": 85.4
+        },
+        "uuid": "935d1e13-1677-4616-bc26-5ac6af802abb"
+      },
+      {
+        "description": "Pad 15 [Net-(IC16-BT1)] of IC16 on L1 (SIG)",
+        "pos": {
+          "x": 242.45,
+          "y": 85.05
+        },
+        "uuid": "05c824ad-d0a7-4722-9c20-f85eb079c41b"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.0291 mm)",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 242.9074,
+          "y": 85.4
+        },
+        "uuid": "c885aa9c-f07c-41aa-8cb6-3f8f0f9771cb"
+      },
+      {
+        "description": "Pad 16 [/Project Architecture/I2C Port Controller/USB-PD Controller #1/HSG] of IC16 on L1 (SIG)",
+        "pos": {
+          "x": 243.15,
+          "y": 85.2275
+        },
+        "uuid": "6e5357be-2a2c-4676-b5bb-9a11393a91b5"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.0365 mm)",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 242.9074,
+          "y": 85.4
+        },
+        "uuid": "c885aa9c-f07c-41aa-8cb6-3f8f0f9771cb"
+      },
+      {
+        "description": "Pad 15 [Net-(IC16-BT1)] of IC16 on L1 (SIG)",
+        "pos": {
+          "x": 242.45,
+          "y": 85.05
+        },
+        "uuid": "05c824ad-d0a7-4722-9c20-f85eb079c41b"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.0605 mm)",
+    "items": [
+      {
+        "description": "Reference field of IC16",
+        "pos": {
+          "x": 239.73,
+          "y": 87.48
+        },
+        "uuid": "f6ffb73e-04b3-4c2c-9273-24c87ef0c31b"
+      },
+      {
+        "description": "Pad 1 [Net-(IC16-BT2)] of R91 on L1 (SIG)",
+        "pos": {
+          "x": 239.51,
+          "y": 86.85
+        },
+        "uuid": "29460170-2b22-4f8f-b143-9e69240af46c"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.0307 mm)",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 243.65,
+          "y": 85.178
+        },
+        "uuid": "5ed92a1e-d1a6-402a-b0b4-089edb9c8ed1"
+      },
+      {
+        "description": "Pad 16 [/Project Architecture/I2C Port Controller/USB-PD Controller #1/HSG] of IC16 on L1 (SIG)",
+        "pos": {
+          "x": 243.476,
+          "y": 84.93375
+        },
+        "uuid": "0b1816ff-aad3-4b8e-8713-5a53ad960f8c"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.0979 mm)",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 243.65,
+          "y": 85.4
+        },
+        "uuid": "1a1874aa-9975-4716-a46c-03e84816a757"
+      },
+      {
+        "description": "Pad 16 [/Project Architecture/I2C Port Controller/USB-PD Controller #1/HSG] of IC16 on L1 (SIG)",
+        "pos": {
+          "x": 243.15,
+          "y": 85.2275
+        },
+        "uuid": "6e5357be-2a2c-4676-b5bb-9a11393a91b5"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.0176 mm)",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 238.65,
+          "y": 85.178
+        },
+        "uuid": "b6aec5be-8675-48b5-bfb4-4302ce3e6134"
+      },
+      {
+        "description": "Pad 10 [/Project Architecture/I2C Port Controller/I2C_SCL_PORT1] of IC16 on L1 (SIG)",
+        "pos": {
+          "x": 238.825,
+          "y": 84.946875
+        },
+        "uuid": "beee867b-f4f4-49dc-9e96-dccc4dc9d237"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.0725 mm)",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 238.864,
+          "y": 85.4
+        },
+        "uuid": "fe314d86-0dcd-457c-8815-daf7eda444f9"
+      },
+      {
+        "description": "Pad 10 [/Project Architecture/I2C Port Controller/I2C_SCL_PORT1] of IC16 on L1 (SIG)",
+        "pos": {
+          "x": 239.15,
+          "y": 85.25
+        },
+        "uuid": "fef8d45d-bac0-49d9-bf40-a74d132017a4"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.0391 mm)",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 239.5974,
+          "y": 85.4
+        },
+        "uuid": "68b5bc44-2645-4201-8277-d7896974fe16"
+      },
+      {
+        "description": "Pad 11 [Net-(IC16-BT2)] of IC16 on L1 (SIG)",
+        "pos": {
+          "x": 239.85,
+          "y": 85.05
+        },
+        "uuid": "c63c709e-ebf6-4be7-9923-854070bfd040"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.0265 mm)",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 239.5974,
+          "y": 85.4
+        },
+        "uuid": "68b5bc44-2645-4201-8277-d7896974fe16"
+      },
+      {
+        "description": "Pad 10 [/Project Architecture/I2C Port Controller/I2C_SCL_PORT1] of IC16 on L1 (SIG)",
+        "pos": {
+          "x": 239.15,
+          "y": 85.25
+        },
+        "uuid": "fef8d45d-bac0-49d9-bf40-a74d132017a4"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.0265 mm)",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 240.2036,
+          "y": 85.4
+        },
+        "uuid": "457160b9-7570-47a2-b451-a7c6e528d016"
+      },
+      {
+        "description": "Pad 11 [Net-(IC16-BT2)] of IC16 on L1 (SIG)",
+        "pos": {
+          "x": 239.85,
+          "y": 85.05
+        },
+        "uuid": "c63c709e-ebf6-4be7-9923-854070bfd040"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  },
+  {
+    "description": "Silkscreen clipped by solder mask (rule 'Pad to silkscreen' clearance 0.1500 mm; actual 0.0329 mm)",
+    "items": [
+      {
+        "description": "Segment of IC16 on F.Silkscreen",
+        "pos": {
+          "x": 240.2036,
+          "y": 85.4
+        },
+        "uuid": "457160b9-7570-47a2-b451-a7c6e528d016"
+      },
+      {
+        "description": "Pad 12 [/Project Architecture/I2C Port Controller/USB-PD Controller #1/SW2] of IC16 on L1 (SIG)",
+        "pos": {
+          "x": 240.45,
+          "y": 84.65
+        },
+        "uuid": "eb84fb14-8468-4d55-bbeb-d0a4a8be7139"
+      }
+    ],
+    "severity": "warning",
+    "type": "silk_over_copper"
+  }
+]

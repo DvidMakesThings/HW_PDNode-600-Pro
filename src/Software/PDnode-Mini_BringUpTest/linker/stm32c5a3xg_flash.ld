@@ -37,6 +37,7 @@ PHDRS
 {
   flash PT_LOAD FLAGS(5); /* read + execute */
   ram PT_LOAD FLAGS(6);   /* read + write */
+  ram_zero PT_LOAD FLAGS(6); /* zero-initialized RAM, independent DMA alignment */
 }
 
 SECTIONS
@@ -146,7 +147,7 @@ SECTIONS
     _edata = .;
   } > RAM AT> ROM :ram
 
-  .bss :
+  .bss (NOLOAD) :
   {
     . = ALIGN(8);
     _sbss = .;
@@ -157,7 +158,7 @@ SECTIONS
     . = ALIGN(8);
     _ebss = .;
     __bss_end__ = _ebss;
-  } > RAM
+  } > RAM :ram_zero
 
   .heap (NOLOAD) :
   {

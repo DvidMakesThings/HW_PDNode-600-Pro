@@ -1,0 +1,532 @@
+
+==================================================================
+ PDnode-Mini Bring-Up Test v1.0.0  -  PDNode-Mini 1.0.0
+ build Dec  6 2026 14:07:40, run #1, uptime 0 ms, CRS sync pending
+==================================================================
+[PASS] MCU      STM32C5A3VGT6 (SWD)         DEV_ID=0x45A REV=0x1001 Flash=1024KB SYSCLK=144MHz
+         UID=34343235313551170053004C  SWD debugger attached: yes
+[PASS] FLASH    W25Q128JV (XSPI1)           JEDEC=EF 40 18 (W25Q128JV) SR1=0x00 SR2=0x02
+         Unique ID=E464A86407204527
+[PASS] EEPROM   AT24C256C (I2C1)            ACK at 0x50, read 16 B @0x0000 OK
+         data: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+[PASS] GPIOEXP  MCP23017 (I2C1)             ACK at 0x20, IODIRA=0xFF IODIRB=0xFF IOCON=0x00, MCP_RESET OK
+[PASS] I2CMUX   TCA9548A (I2C1)             ACK at 0x70, CTRL rst=0x00 wr/rd=0x01 clr=0x00, TCA_RST OK
+         PD EN mask=0x0F: GPIOB before=0x00 after=0x0F, IODIRB=0xF0 OLATB=0x0F OK
+         MUX off: 0x20 0x50 0x70
+         Scan 0x08..0x77; mask=0x0F; W/R=HAL status; DATA=current-address read
+         MUX ch0 CTRL=0x01 verified; complete address log:
+         0x08 W=ERROR R=ERROR DATA=--
+         0x09 W=ERROR R=ERROR DATA=--
+         0x0A W=ERROR R=ERROR DATA=--
+         0x0B W=ERROR R=ERROR DATA=--
+         0x0C W=ERROR R=ERROR DATA=--
+         0x0D W=ERROR R=ERROR DATA=--
+         0x0E W=ERROR R=ERROR DATA=--
+         0x0F W=ERROR R=ERROR DATA=--
+         0x10 W=ERROR R=ERROR DATA=--
+         0x11 W=ERROR R=ERROR DATA=--
+         0x12 W=ERROR R=ERROR DATA=--
+         0x13 W=ERROR R=ERROR DATA=--
+         0x14 W=ERROR R=ERROR DATA=--
+         0x15 W=ERROR R=ERROR DATA=--
+         0x16 W=ERROR R=ERROR DATA=--
+         0x17 W=ERROR R=ERROR DATA=--
+         0x18 W=ERROR R=ERROR DATA=--
+         0x19 W=ERROR R=ERROR DATA=--
+         0x1A W=ERROR R=ERROR DATA=--
+         0x1B W=ERROR R=ERROR DATA=--
+         0x1C W=ERROR R=ERROR DATA=--
+         0x1D W=ERROR R=ERROR DATA=--
+         0x1E W=ERROR R=ERROR DATA=--
+         0x1F W=ERROR R=ERROR DATA=--
+         0x20 W=OK R=OK DATA=0F upstream
+         0x21 W=ERROR R=ERROR DATA=--
+         0x22 W=ERROR R=ERROR DATA=--
+         0x23 W=ERROR R=ERROR DATA=--
+         0x24 W=ERROR R=ERROR DATA=--
+         0x25 W=ERROR R=ERROR DATA=--
+         0x26 W=ERROR R=ERROR DATA=--
+         0x27 W=ERROR R=ERROR DATA=--
+         0x28 W=ERROR R=ERROR DATA=--
+         0x29 W=ERROR R=ERROR DATA=--
+         0x2A W=ERROR R=ERROR DATA=--
+         0x2B W=ERROR R=ERROR DATA=--
+         0x2C W=ERROR R=ERROR DATA=--
+         0x2D W=ERROR R=ERROR DATA=--
+         0x2E W=ERROR R=ERROR DATA=--
+         0x2F W=ERROR R=ERROR DATA=--
+         0x30 W=ERROR R=ERROR DATA=--
+         0x31 W=ERROR R=ERROR DATA=--
+         0x32 W=ERROR R=ERROR DATA=--
+         0x33 W=ERROR R=ERROR DATA=--
+         0x34 W=ERROR R=ERROR DATA=--
+         0x35 W=ERROR R=ERROR DATA=--
+         0x36 W=ERROR R=ERROR DATA=--
+         0x37 W=ERROR R=ERROR DATA=--
+         0x38 W=ERROR R=ERROR DATA=--
+         0x39 W=ERROR R=ERROR DATA=--
+         0x3A W=ERROR R=ERROR DATA=--
+         0x3B W=ERROR R=ERROR DATA=--
+         0x3C W=ERROR R=ERROR DATA=--
+         0x3D W=ERROR R=ERROR DATA=--
+         0x3E W=ERROR R=ERROR DATA=--
+         0x3F W=ERROR R=ERROR DATA=--
+         0x40 W=ERROR R=ERROR DATA=--
+         0x41 W=ERROR R=ERROR DATA=--
+         0x42 W=ERROR R=ERROR DATA=--
+         0x43 W=ERROR R=ERROR DATA=--
+         0x44 W=ERROR R=ERROR DATA=--
+         0x45 W=ERROR R=ERROR DATA=--
+         0x46 W=ERROR R=ERROR DATA=--
+         0x47 W=ERROR R=ERROR DATA=--
+         0x48 W=ERROR R=ERROR DATA=--
+         0x49 W=ERROR R=ERROR DATA=--
+         0x4A W=ERROR R=ERROR DATA=--
+         0x4B W=ERROR R=ERROR DATA=--
+         0x4C W=ERROR R=ERROR DATA=--
+         0x4D W=ERROR R=ERROR DATA=--
+         0x4E W=ERROR R=ERROR DATA=--
+         0x4F W=ERROR R=ERROR DATA=--
+         0x50 W=OK R=OK DATA=FF upstream
+         0x51 W=ERROR R=ERROR DATA=--
+         0x52 W=ERROR R=ERROR DATA=--
+         0x53 W=ERROR R=ERROR DATA=--
+         0x54 W=ERROR R=ERROR DATA=--
+         0x55 W=ERROR R=ERROR DATA=--
+         0x56 W=ERROR R=ERROR DATA=--
+         0x57 W=ERROR R=ERROR DATA=--
+         0x58 W=ERROR R=ERROR DATA=--
+         0x59 W=ERROR R=ERROR DATA=--
+         0x5A W=ERROR R=ERROR DATA=--
+         0x5B W=ERROR R=ERROR DATA=--
+         0x5C W=ERROR R=ERROR DATA=--
+         0x5D W=ERROR R=ERROR DATA=--
+         0x5E W=ERROR R=ERROR DATA=--
+         0x5F W=ERROR R=ERROR DATA=--
+         0x60 W=ERROR R=ERROR DATA=--
+         0x61 W=OK R=OK DATA=3F NEW
+         0x62 W=ERROR R=ERROR DATA=--
+         0x63 W=ERROR R=ERROR DATA=--
+         0x64 W=ERROR R=ERROR DATA=--
+         0x65 W=ERROR R=ERROR DATA=--
+         0x66 W=ERROR R=ERROR DATA=--
+         0x67 W=ERROR R=ERROR DATA=--
+         0x68 W=ERROR R=ERROR DATA=--
+         0x69 W=ERROR R=ERROR DATA=--
+         0x6A W=ERROR R=ERROR DATA=--
+         0x6B W=ERROR R=ERROR DATA=--
+         0x6C W=ERROR R=ERROR DATA=--
+         0x6D W=ERROR R=ERROR DATA=--
+         0x6E W=ERROR R=ERROR DATA=--
+         0x6F W=ERROR R=ERROR DATA=--
+         0x70 W=OK R=OK DATA=01 upstream
+         0x71 W=ERROR R=ERROR DATA=--
+         0x72 W=ERROR R=ERROR DATA=--
+         0x73 W=ERROR R=ERROR DATA=--
+         0x74 W=ERROR R=ERROR DATA=--
+         0x75 W=ERROR R=ERROR DATA=--
+         0x76 W=ERROR R=ERROR DATA=--
+         0x77 W=ERROR R=ERROR DATA=--
+         MUX ch0: 4 responding addresses, 1 new
+         MUX ch1 CTRL=0x02 verified; complete address log:
+         0x08 W=ERROR R=ERROR DATA=--
+         0x09 W=ERROR R=ERROR DATA=--
+         0x0A W=ERROR R=ERROR DATA=--
+         0x0B W=ERROR R=ERROR DATA=--
+         0x0C W=ERROR R=ERROR DATA=--
+         0x0D W=ERROR R=ERROR DATA=--
+         0x0E W=ERROR R=ERROR DATA=--
+         0x0F W=ERROR R=ERROR DATA=--
+         0x10 W=ERROR R=ERROR DATA=--
+         0x11 W=ERROR R=ERROR DATA=--
+         0x12 W=ERROR R=ERROR DATA=--
+         0x13 W=ERROR R=ERROR DATA=--
+         0x14 W=ERROR R=ERROR DATA=--
+         0x15 W=ERROR R=ERROR DATA=--
+         0x16 W=ERROR R=ERROR DATA=--
+         0x17 W=ERROR R=ERROR DATA=--
+         0x18 W=ERROR R=ERROR DATA=--
+         0x19 W=ERROR R=ERROR DATA=--
+         0x1A W=ERROR R=ERROR DATA=--
+         0x1B W=ERROR R=ERROR DATA=--
+         0x1C W=ERROR R=ERROR DATA=--
+         0x1D W=ERROR R=ERROR DATA=--
+         0x1E W=ERROR R=ERROR DATA=--
+         0x1F W=ERROR R=ERROR DATA=--
+         0x20 W=OK R=OK DATA=FF upstream
+         0x21 W=ERROR R=ERROR DATA=--
+         0x22 W=ERROR R=ERROR DATA=--
+         0x23 W=ERROR R=ERROR DATA=--
+         0x24 W=ERROR R=ERROR DATA=--
+         0x25 W=ERROR R=ERROR DATA=--
+         0x26 W=ERROR R=ERROR DATA=--
+         0x27 W=ERROR R=ERROR DATA=--
+         0x28 W=ERROR R=ERROR DATA=--
+         0x29 W=ERROR R=ERROR DATA=--
+         0x2A W=ERROR R=ERROR DATA=--
+         0x2B W=ERROR R=ERROR DATA=--
+         0x2C W=ERROR R=ERROR DATA=--
+         0x2D W=ERROR R=ERROR DATA=--
+         0x2E W=ERROR R=ERROR DATA=--
+         0x2F W=ERROR R=ERROR DATA=--
+         0x30 W=ERROR R=ERROR DATA=--
+         0x31 W=ERROR R=ERROR DATA=--
+         0x32 W=ERROR R=ERROR DATA=--
+         0x33 W=ERROR R=ERROR DATA=--
+         0x34 W=ERROR R=ERROR DATA=--
+         0x35 W=ERROR R=ERROR DATA=--
+         0x36 W=ERROR R=ERROR DATA=--
+         0x37 W=ERROR R=ERROR DATA=--
+         0x38 W=ERROR R=ERROR DATA=--
+         0x39 W=ERROR R=ERROR DATA=--
+         0x3A W=ERROR R=ERROR DATA=--
+         0x3B W=ERROR R=ERROR DATA=--
+         0x3C W=ERROR R=ERROR DATA=--
+         0x3D W=ERROR R=ERROR DATA=--
+         0x3E W=ERROR R=ERROR DATA=--
+         0x3F W=ERROR R=ERROR DATA=--
+         0x40 W=ERROR R=ERROR DATA=--
+         0x41 W=ERROR R=ERROR DATA=--
+         0x42 W=ERROR R=ERROR DATA=--
+         0x43 W=ERROR R=ERROR DATA=--
+         0x44 W=ERROR R=ERROR DATA=--
+         0x45 W=ERROR R=ERROR DATA=--
+         0x46 W=ERROR R=ERROR DATA=--
+         0x47 W=ERROR R=ERROR DATA=--
+         0x48 W=ERROR R=ERROR DATA=--
+         0x49 W=ERROR R=ERROR DATA=--
+         0x4A W=ERROR R=ERROR DATA=--
+         0x4B W=ERROR R=ERROR DATA=--
+         0x4C W=ERROR R=ERROR DATA=--
+         0x4D W=ERROR R=ERROR DATA=--
+         0x4E W=ERROR R=ERROR DATA=--
+         0x4F W=ERROR R=ERROR DATA=--
+         0x50 W=OK R=OK DATA=FF upstream
+         0x51 W=ERROR R=ERROR DATA=--
+         0x52 W=ERROR R=ERROR DATA=--
+         0x53 W=ERROR R=ERROR DATA=--
+         0x54 W=ERROR R=ERROR DATA=--
+         0x55 W=ERROR R=ERROR DATA=--
+         0x56 W=ERROR R=ERROR DATA=--
+         0x57 W=ERROR R=ERROR DATA=--
+         0x58 W=ERROR R=ERROR DATA=--
+         0x59 W=ERROR R=ERROR DATA=--
+         0x5A W=ERROR R=ERROR DATA=--
+         0x5B W=ERROR R=ERROR DATA=--
+         0x5C W=ERROR R=ERROR DATA=--
+         0x5D W=ERROR R=ERROR DATA=--
+         0x5E W=ERROR R=ERROR DATA=--
+         0x5F W=ERROR R=ERROR DATA=--
+         0x60 W=ERROR R=ERROR DATA=--
+         0x61 W=OK R=OK DATA=3F NEW
+         0x62 W=ERROR R=ERROR DATA=--
+         0x63 W=ERROR R=ERROR DATA=--
+         0x64 W=ERROR R=ERROR DATA=--
+         0x65 W=ERROR R=ERROR DATA=--
+         0x66 W=ERROR R=ERROR DATA=--
+         0x67 W=ERROR R=ERROR DATA=--
+         0x68 W=ERROR R=ERROR DATA=--
+         0x69 W=ERROR R=ERROR DATA=--
+         0x6A W=ERROR R=ERROR DATA=--
+         0x6B W=ERROR R=ERROR DATA=--
+         0x6C W=ERROR R=ERROR DATA=--
+         0x6D W=ERROR R=ERROR DATA=--
+         0x6E W=ERROR R=ERROR DATA=--
+         0x6F W=ERROR R=ERROR DATA=--
+         0x70 W=OK R=OK DATA=02 upstream
+         0x71 W=ERROR R=ERROR DATA=--
+         0x72 W=ERROR R=ERROR DATA=--
+         0x73 W=ERROR R=ERROR DATA=--
+         0x74 W=ERROR R=ERROR DATA=--
+         0x75 W=ERROR R=ERROR DATA=--
+         0x76 W=ERROR R=ERROR DATA=--
+         0x77 W=ERROR R=ERROR DATA=--
+         MUX ch1: 4 responding addresses, 1 new
+         MUX ch2 CTRL=0x04 verified; complete address log:
+         0x08 W=ERROR R=ERROR DATA=--
+         0x09 W=ERROR R=ERROR DATA=--
+         0x0A W=ERROR R=ERROR DATA=--
+         0x0B W=ERROR R=ERROR DATA=--
+         0x0C W=ERROR R=ERROR DATA=--
+         0x0D W=ERROR R=ERROR DATA=--
+         0x0E W=ERROR R=ERROR DATA=--
+         0x0F W=ERROR R=ERROR DATA=--
+         0x10 W=ERROR R=ERROR DATA=--
+         0x11 W=ERROR R=ERROR DATA=--
+         0x12 W=ERROR R=ERROR DATA=--
+         0x13 W=ERROR R=ERROR DATA=--
+         0x14 W=ERROR R=ERROR DATA=--
+         0x15 W=ERROR R=ERROR DATA=--
+         0x16 W=ERROR R=ERROR DATA=--
+         0x17 W=ERROR R=ERROR DATA=--
+         0x18 W=ERROR R=ERROR DATA=--
+         0x19 W=ERROR R=ERROR DATA=--
+         0x1A W=ERROR R=ERROR DATA=--
+         0x1B W=ERROR R=ERROR DATA=--
+         0x1C W=ERROR R=ERROR DATA=--
+         0x1D W=ERROR R=ERROR DATA=--
+         0x1E W=ERROR R=ERROR DATA=--
+         0x1F W=ERROR R=ERROR DATA=--
+         0x20 W=OK R=OK DATA=F0 upstream
+         0x21 W=ERROR R=ERROR DATA=--
+         0x22 W=ERROR R=ERROR DATA=--
+         0x23 W=ERROR R=ERROR DATA=--
+         0x24 W=ERROR R=ERROR DATA=--
+         0x25 W=ERROR R=ERROR DATA=--
+         0x26 W=ERROR R=ERROR DATA=--
+         0x27 W=ERROR R=ERROR DATA=--
+         0x28 W=ERROR R=ERROR DATA=--
+         0x29 W=ERROR R=ERROR DATA=--
+         0x2A W=ERROR R=ERROR DATA=--
+         0x2B W=ERROR R=ERROR DATA=--
+         0x2C W=ERROR R=ERROR DATA=--
+         0x2D W=ERROR R=ERROR DATA=--
+         0x2E W=ERROR R=ERROR DATA=--
+         0x2F W=ERROR R=ERROR DATA=--
+         0x30 W=ERROR R=ERROR DATA=--
+         0x31 W=ERROR R=ERROR DATA=--
+         0x32 W=ERROR R=ERROR DATA=--
+         0x33 W=ERROR R=ERROR DATA=--
+         0x34 W=ERROR R=ERROR DATA=--
+         0x35 W=ERROR R=ERROR DATA=--
+         0x36 W=ERROR R=ERROR DATA=--
+         0x37 W=ERROR R=ERROR DATA=--
+         0x38 W=ERROR R=ERROR DATA=--
+         0x39 W=ERROR R=ERROR DATA=--
+         0x3A W=ERROR R=ERROR DATA=--
+         0x3B W=ERROR R=ERROR DATA=--
+         0x3C W=ERROR R=ERROR DATA=--
+         0x3D W=ERROR R=ERROR DATA=--
+         0x3E W=ERROR R=ERROR DATA=--
+         0x3F W=ERROR R=ERROR DATA=--
+         0x40 W=ERROR R=ERROR DATA=--
+         0x41 W=ERROR R=ERROR DATA=--
+         0x42 W=ERROR R=ERROR DATA=--
+         0x43 W=ERROR R=ERROR DATA=--
+         0x44 W=ERROR R=ERROR DATA=--
+         0x45 W=ERROR R=ERROR DATA=--
+         0x46 W=ERROR R=ERROR DATA=--
+         0x47 W=ERROR R=ERROR DATA=--
+         0x48 W=ERROR R=ERROR DATA=--
+         0x49 W=ERROR R=ERROR DATA=--
+         0x4A W=ERROR R=ERROR DATA=--
+         0x4B W=ERROR R=ERROR DATA=--
+         0x4C W=ERROR R=ERROR DATA=--
+         0x4D W=ERROR R=ERROR DATA=--
+         0x4E W=ERROR R=ERROR DATA=--
+         0x4F W=ERROR R=ERROR DATA=--
+         0x50 W=OK R=OK DATA=FF upstream
+         0x51 W=ERROR R=ERROR DATA=--
+         0x52 W=ERROR R=ERROR DATA=--
+         0x53 W=ERROR R=ERROR DATA=--
+         0x54 W=ERROR R=ERROR DATA=--
+         0x55 W=ERROR R=ERROR DATA=--
+         0x56 W=ERROR R=ERROR DATA=--
+         0x57 W=ERROR R=ERROR DATA=--
+         0x58 W=ERROR R=ERROR DATA=--
+         0x59 W=ERROR R=ERROR DATA=--
+         0x5A W=ERROR R=ERROR DATA=--
+         0x5B W=ERROR R=ERROR DATA=--
+         0x5C W=ERROR R=ERROR DATA=--
+         0x5D W=ERROR R=ERROR DATA=--
+         0x5E W=ERROR R=ERROR DATA=--
+         0x5F W=ERROR R=ERROR DATA=--
+         0x60 W=ERROR R=ERROR DATA=--
+         0x61 W=OK R=OK DATA=3F NEW
+         0x62 W=ERROR R=ERROR DATA=--
+         0x63 W=ERROR R=ERROR DATA=--
+         0x64 W=ERROR R=ERROR DATA=--
+         0x65 W=ERROR R=ERROR DATA=--
+         0x66 W=ERROR R=ERROR DATA=--
+         0x67 W=ERROR R=ERROR DATA=--
+         0x68 W=ERROR R=ERROR DATA=--
+         0x69 W=ERROR R=ERROR DATA=--
+         0x6A W=ERROR R=ERROR DATA=--
+         0x6B W=ERROR R=ERROR DATA=--
+         0x6C W=ERROR R=ERROR DATA=--
+         0x6D W=ERROR R=ERROR DATA=--
+         0x6E W=ERROR R=ERROR DATA=--
+         0x6F W=ERROR R=ERROR DATA=--
+         0x70 W=OK R=OK DATA=04 upstream
+         0x71 W=ERROR R=ERROR DATA=--
+         0x72 W=ERROR R=ERROR DATA=--
+         0x73 W=ERROR R=ERROR DATA=--
+         0x74 W=ERROR R=ERROR DATA=--
+         0x75 W=ERROR R=ERROR DATA=--
+         0x76 W=ERROR R=ERROR DATA=--
+         0x77 W=ERROR R=ERROR DATA=--
+         MUX ch2: 4 responding addresses, 1 new
+         MUX ch3 CTRL=0x08 verified; complete address log:
+         0x08 W=ERROR R=ERROR DATA=--
+         0x09 W=ERROR R=ERROR DATA=--
+         0x0A W=ERROR R=ERROR DATA=--
+         0x0B W=ERROR R=ERROR DATA=--
+         0x0C W=ERROR R=ERROR DATA=--
+         0x0D W=ERROR R=ERROR DATA=--
+         0x0E W=ERROR R=ERROR DATA=--
+         0x0F W=ERROR R=ERROR DATA=--
+         0x10 W=ERROR R=ERROR DATA=--
+         0x11 W=ERROR R=ERROR DATA=--
+         0x12 W=ERROR R=ERROR DATA=--
+         0x13 W=ERROR R=ERROR DATA=--
+         0x14 W=ERROR R=ERROR DATA=--
+         0x15 W=ERROR R=ERROR DATA=--
+         0x16 W=ERROR R=ERROR DATA=--
+         0x17 W=ERROR R=ERROR DATA=--
+         0x18 W=ERROR R=ERROR DATA=--
+         0x19 W=ERROR R=ERROR DATA=--
+         0x1A W=ERROR R=ERROR DATA=--
+         0x1B W=ERROR R=ERROR DATA=--
+         0x1C W=ERROR R=ERROR DATA=--
+         0x1D W=ERROR R=ERROR DATA=--
+         0x1E W=ERROR R=ERROR DATA=--
+         0x1F W=ERROR R=ERROR DATA=--
+         0x20 W=OK R=OK DATA=00 upstream
+         0x21 W=ERROR R=ERROR DATA=--
+         0x22 W=ERROR R=ERROR DATA=--
+         0x23 W=ERROR R=ERROR DATA=--
+         0x24 W=ERROR R=ERROR DATA=--
+         0x25 W=ERROR R=ERROR DATA=--
+         0x26 W=ERROR R=ERROR DATA=--
+         0x27 W=ERROR R=ERROR DATA=--
+         0x28 W=ERROR R=ERROR DATA=--
+         0x29 W=ERROR R=ERROR DATA=--
+         0x2A W=ERROR R=ERROR DATA=--
+         0x2B W=ERROR R=ERROR DATA=--
+         0x2C W=ERROR R=ERROR DATA=--
+         0x2D W=ERROR R=ERROR DATA=--
+         0x2E W=ERROR R=ERROR DATA=--
+         0x2F W=ERROR R=ERROR DATA=--
+         0x30 W=ERROR R=ERROR DATA=--
+         0x31 W=ERROR R=ERROR DATA=--
+         0x32 W=ERROR R=ERROR DATA=--
+         0x33 W=ERROR R=ERROR DATA=--
+         0x34 W=ERROR R=ERROR DATA=--
+         0x35 W=ERROR R=ERROR DATA=--
+         0x36 W=ERROR R=ERROR DATA=--
+         0x37 W=ERROR R=ERROR DATA=--
+         0x38 W=ERROR R=ERROR DATA=--
+         0x39 W=ERROR R=ERROR DATA=--
+         0x3A W=ERROR R=ERROR DATA=--
+         0x3B W=ERROR R=ERROR DATA=--
+         0x3C W=ERROR R=ERROR DATA=--
+         0x3D W=ERROR R=ERROR DATA=--
+         0x3E W=ERROR R=ERROR DATA=--
+         0x3F W=ERROR R=ERROR DATA=--
+         0x40 W=ERROR R=ERROR DATA=--
+         0x41 W=ERROR R=ERROR DATA=--
+         0x42 W=ERROR R=ERROR DATA=--
+         0x43 W=ERROR R=ERROR DATA=--
+         0x44 W=ERROR R=ERROR DATA=--
+         0x45 W=ERROR R=ERROR DATA=--
+         0x46 W=ERROR R=ERROR DATA=--
+         0x47 W=ERROR R=ERROR DATA=--
+         0x48 W=ERROR R=ERROR DATA=--
+         0x49 W=ERROR R=ERROR DATA=--
+         0x4A W=ERROR R=ERROR DATA=--
+         0x4B W=ERROR R=ERROR DATA=--
+         0x4C W=ERROR R=ERROR DATA=--
+         0x4D W=ERROR R=ERROR DATA=--
+         0x4E W=ERROR R=ERROR DATA=--
+         0x4F W=ERROR R=ERROR DATA=--
+         0x50 W=OK R=OK DATA=FF upstream
+         0x51 W=ERROR R=ERROR DATA=--
+         0x52 W=ERROR R=ERROR DATA=--
+         0x53 W=ERROR R=ERROR DATA=--
+         0x54 W=ERROR R=ERROR DATA=--
+         0x55 W=ERROR R=ERROR DATA=--
+         0x56 W=ERROR R=ERROR DATA=--
+         0x57 W=ERROR R=ERROR DATA=--
+         0x58 W=ERROR R=ERROR DATA=--
+         0x59 W=ERROR R=ERROR DATA=--
+         0x5A W=ERROR R=ERROR DATA=--
+         0x5B W=ERROR R=ERROR DATA=--
+         0x5C W=ERROR R=ERROR DATA=--
+         0x5D W=ERROR R=ERROR DATA=--
+         0x5E W=ERROR R=ERROR DATA=--
+         0x5F W=ERROR R=ERROR DATA=--
+         0x60 W=ERROR R=ERROR DATA=--
+         0x61 W=OK R=OK DATA=3F NEW
+         0x62 W=ERROR R=ERROR DATA=--
+         0x63 W=ERROR R=ERROR DATA=--
+         0x64 W=ERROR R=ERROR DATA=--
+         0x65 W=ERROR R=ERROR DATA=--
+         0x66 W=ERROR R=ERROR DATA=--
+         0x67 W=ERROR R=ERROR DATA=--
+         0x68 W=ERROR R=ERROR DATA=--
+         0x69 W=ERROR R=ERROR DATA=--
+         0x6A W=ERROR R=ERROR DATA=--
+         0x6B W=ERROR R=ERROR DATA=--
+         0x6C W=ERROR R=ERROR DATA=--
+         0x6D W=ERROR R=ERROR DATA=--
+         0x6E W=ERROR R=ERROR DATA=--
+         0x6F W=ERROR R=ERROR DATA=--
+         0x70 W=OK R=OK DATA=08 upstream
+         0x71 W=ERROR R=ERROR DATA=--
+         0x72 W=ERROR R=ERROR DATA=--
+         0x73 W=ERROR R=ERROR DATA=--
+         0x74 W=ERROR R=ERROR DATA=--
+         0x75 W=ERROR R=ERROR DATA=--
+         0x76 W=ERROR R=ERROR DATA=--
+         0x77 W=ERROR R=ERROR DATA=--
+         MUX ch3: 4 responding addresses, 1 new
+         MUX restored all channels off: OK
+[PASS] USB-PD   MPQ4242 (TCA channels)      MPQ4242 hardware I2C ID 09:58 x3: expected mask=0F matched=0F; mux off
+         PD EN mask=0x0F: GPIOB before=0x0F after=0x0F, IODIRB=0xF0 OLATB=0x0F OK
+         Port1 / TCA ch0: CTRL=0x01 verified
+         ch0 ID 1/3 @0x61: MFR=09 (OK) DEV=58 (OK) MPQ4242 MATCH
+         ch0 ID 2/3 @0x61: MFR=09 (OK) DEV=58 (OK) MPQ4242 MATCH
+         ch0 ID 3/3 @0x61: MFR=09 (OK) DEV=58 (OK) MPQ4242 MATCH
+         Port1: PASS; mux disconnected
+         Port2 / TCA ch1: CTRL=0x02 verified
+         ch1 ID 1/3 @0x61: MFR=09 (OK) DEV=58 (OK) MPQ4242 MATCH
+         ch1 ID 2/3 @0x61: MFR=09 (OK) DEV=58 (OK) MPQ4242 MATCH
+         ch1 ID 3/3 @0x61: MFR=09 (OK) DEV=58 (OK) MPQ4242 MATCH
+         Port2: PASS; mux disconnected
+         Port3 / TCA ch2: CTRL=0x04 verified
+         ch2 ID 1/3 @0x61: MFR=09 (OK) DEV=58 (OK) MPQ4242 MATCH
+         ch2 ID 2/3 @0x61: MFR=09 (OK) DEV=58 (OK) MPQ4242 MATCH
+         ch2 ID 3/3 @0x61: MFR=09 (OK) DEV=58 (OK) MPQ4242 MATCH
+         Port3: PASS; mux disconnected
+         Port4 / TCA ch3: CTRL=0x08 verified
+         ch3 ID 1/3 @0x61: MFR=09 (OK) DEV=58 (OK) MPQ4242 MATCH
+         ch3 ID 2/3 @0x61: MFR=09 (OK) DEV=58 (OK) MPQ4242 MATCH
+         ch3 ID 3/3 @0x61: MFR=09 (OK) DEV=58 (OK) MPQ4242 MATCH
+         Port4: PASS; mux disconnected
+[PASS] PWRMON   PAC1720 (I2C2/SMBus)        ACK at 0x4D, PID=0x57 MID=0x5D REV=0x81
+[PASS] ETHPHY   KSZ8081RNA (RMII/MDIO)      ETH1 hardware MDIO PHY0: baseline 8/8, restored 8/8; MAC OK
+         ETH clock source readback=PSIK, RCC_CCIPR3=0x00004000
+         ETH1 native Clause 22 MDIO only; reset recovery 350ms
+         MAC/RMII: init=OK DMAMR=0x00000800; cable/link state is not a pass criterion
+         HCLK=144000000 Hz, initial MDIOAR=00000100; PHY address 0
+         Baseline HAL divider / no internal pull: CR=1 PA2_MODER=2 AFR=10 PUPDR=0
+           1/8 PHY0 HAL=OK/OK ID=0022:1561 MATCH AR=0003010C
+           2/8 PHY0 HAL=OK/OK ID=0022:1561 MATCH AR=0003010C
+           3/8 PHY0 HAL=OK/OK ID=0022:1561 MATCH AR=0003010C
+           4/8 PHY0 HAL=OK/OK ID=0022:1561 MATCH AR=0003010C
+           5/8 PHY0 HAL=OK/OK ID=0022:1561 MATCH AR=0003010C
+           6/8 PHY0 HAL=OK/OK ID=0022:1561 MATCH AR=0003010C
+           7/8 PHY0 HAL=OK/OK ID=0022:1561 MATCH AR=0003010C
+           8/8 PHY0 HAL=OK/OK ID=0022:1561 MATCH AR=0003010C
+         Baseline HAL divider / no internal pull: 8/8 stable expected IDs
+         Restored baseline: CR=1 PA2_MODER=2 AFR=10 PUPDR=0
+           1/8 PHY0 HAL=OK/OK ID=0022:1561 MATCH AR=0003010C
+           2/8 PHY0 HAL=OK/OK ID=0022:1561 MATCH AR=0003010C
+           3/8 PHY0 HAL=OK/OK ID=0022:1561 MATCH AR=0003010C
+           4/8 PHY0 HAL=OK/OK ID=0022:1561 MATCH AR=0003010C
+           5/8 PHY0 HAL=OK/OK ID=0022:1561 MATCH AR=0003010C
+           6/8 PHY0 HAL=OK/OK ID=0022:1561 MATCH AR=0003010C
+           7/8 PHY0 HAL=OK/OK ID=0022:1561 MATCH AR=0003010C
+           8/8 PHY0 HAL=OK/OK ID=0022:1561 MATCH AR=0003010C
+         Restored baseline: 8/8 stable expected IDs
+         Native PHY0 reg 00=3100 HAL=OK
+         Native PHY0 reg 01=7849 HAL=OK link=down (cable not required)
+         Native PHY0 reg 17=0402 HAL=OK
+         Native PHY0 reg 1E=0000 HAL=OK
+         Native PHY0 reg 1F=8100 HAL=OK
+[PASS] CAN      TCAN1044A (FDCAN1)          RXD idle OK, TX->RX loop OK (ACK error: no other node on bus)
+         500000 bps, TEC=8 REC=0
+------------------------------------------------------------------
+ RESULT: 9 PASS, 0 FAIL, 0 SKIP  =>  BOARD OK
+ Press 'r' to re-run.
+

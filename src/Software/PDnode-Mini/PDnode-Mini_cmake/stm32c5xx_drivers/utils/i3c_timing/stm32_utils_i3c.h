@@ -26,6 +26,7 @@ extern "C" {
 /* Includes ----------------------------------------------------------------------------------------------------------*/
 #include "stm32c5xx.h"
 
+#if defined (I3C1)
 /** @addtogroup STM32C5xx_UTILS_Driver
   * @{
   */
@@ -131,12 +132,40 @@ typedef struct
                                       commands. This parameter must be a number between Min_Data=0 and Max_Data=0xFF. */
 
   uint8_t bus_free_duration;    /*!< I3C controller duration in number of kernel clock cycles, after a stop and before
-                                     a start. This parameter must be a number between Min_Data=0 and Max_Data=0xFF. */
+                                     a start. This parameter must be a number between Min_Data=0 and Max_Data=0x7F. */
 
   uint8_t bus_idle_duration;    /*!< I3C controller duration in number of kernel clock cycles to be elapsed, after that
                                      both SDA and SCL are continuously high and stable before issuing a hot-join event.
                                      This parameter must be a number between Min_Data=0 and Max_Data=0xFF. */
 } stm32_utils_i3c_ctrl_raw_timing_t;
+
+/**
+  * @brief  Controller timings reconstructed from registers and the kernel clock.
+  * @note   Durations are digital timings; external rise/fall delays are not included.
+  *         I2C values are meaningful only for a mixed bus.
+  *         All results are integers rounded to the nearest unit, with half units rounded up.
+  *         Duty cycles are whole percentages from 0 to 100. Each result is rounded independently.
+  *         Reconstruction fails without modifying the output if any rounded result exceeds UINT32_MAX.
+  */
+typedef struct
+{
+  stm32_utils_i3c_ctrl_raw_timing_t raw_timing; /*!< Encoded timing register fields */
+  uint32_t scl_pp_low_duration_ns;    /*!< Push-pull SCL low duration in ns */
+  uint32_t scl_i3c_high_duration_ns;  /*!< I3C SCL high duration in ns */
+  uint32_t scl_od_low_duration_ns;    /*!< Open-drain SCL low duration in ns */
+  uint32_t scl_i2c_high_duration_ns;  /*!< Legacy I2C SCL high duration in ns */
+  uint32_t i3c_pp_period_ns;          /*!< Push-pull SCL period in ns */
+  uint32_t i2c_od_period_ns;          /*!< Legacy I2C SCL period in ns */
+  uint32_t i3c_pp_freq_hz;            /*!< Achieved push-pull SCL frequency in Hz */
+  uint32_t i2c_od_freq_hz;            /*!< Achieved legacy I2C SCL frequency in Hz */
+  uint32_t duty_cycle_i3c_percent;    /*!< Push-pull SCL high-time percentage */
+  uint32_t duty_cycle_i2c_percent;    /*!< Legacy I2C SCL high-time percentage */
+  uint32_t sda_hold_time_ns;          /*!< SDA hold duration in ns */
+  uint32_t bus_free_duration_ns;      /*!< Programmed bus-free delay, excluding SDA rise time, in ns */
+  uint32_t bus_available_duration_ns; /*!< Bus available duration in ns */
+  uint32_t bus_idle_duration_ns;      /*!< Bus idle duration in ns */
+  uint32_t wait_time_ns;             /*!< New-controller activity-state wait duration in ns */
+} stm32_utils_i3c_ctrl_reverse_timing_t;
 
 /**
   * @brief  I3C utils Target Timing structure definition
@@ -159,6 +188,10 @@ stm32_utils_i3c_status_t STM32_UTILS_I3C_CTRL_ComputeTiming(const stm32_utils_i3
 
 stm32_utils_i3c_status_t STM32_UTILS_I3C_TGT_ComputeTiming(const stm32_utils_i3c_tgt_timing_config_t *p_config,
                                                            uint32_t *p_output_timing_reg1);
+
+stm32_utils_i3c_status_t STM32_UTILS_I3C_CTRL_TimingReverse(uint32_t clock_src_freq_hz,
+                                                            uint32_t timing_reg0, uint32_t timing_reg1,
+                                                            stm32_utils_i3c_ctrl_reverse_timing_t *p_timing);
 /**
   * @}
   */
@@ -174,5 +207,7 @@ stm32_utils_i3c_status_t STM32_UTILS_I3C_TGT_ComputeTiming(const stm32_utils_i3c
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */
+
+#endif /* I3C1 */
 
 #endif /* STM32_UTILS_I3C_H */

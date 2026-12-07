@@ -16,6 +16,7 @@
   */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "app_main.h"
 
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
@@ -43,6 +44,7 @@ int main(void)
     /*
       * You can start your application code here
       */
+    app_main(); /* PDNode-Mini application: creates the RTOS tasks and starts the scheduler */
     while (1) {}
   }
 } /* end main */

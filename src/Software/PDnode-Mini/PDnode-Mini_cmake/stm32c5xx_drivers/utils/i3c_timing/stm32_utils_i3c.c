@@ -18,6 +18,7 @@
 /* Includes ----------------------------------------------------------------------------------------------------------*/
 #include "stm32_utils_i3c.h"
 
+#if defined (I3C1)
 /** @addtogroup STM32C5xx_UTILS_Driver
   * @{
   */
@@ -106,6 +107,8 @@
 #define TI3C_CAS_MIN            3840U       /*!< Time SCL after START min, 38.4 ns */
 #define TCAPA                   35000U      /*!< Capacitor effect Value measure on Nucleo around 350ns */
 #define I3C_FREQUENCY_MAX       257000000U  /*!< Maximum I3C frequency */
+#define SEC2NSEC                1000000000ULL
+#define DUTY_CYCLE_PERCENT_SCALE 100U
 
 /**
   * @}
@@ -132,6 +135,123 @@
 /** @addtogroup UTILS_I3C_Exported_Functions
   * @{
   */
+
+/**
+  * @brief  Reconstruct achieved controller timings from timing register values.
+  * @param  clock_src_freq_hz Actual I3C kernel clock frequency in Hz.
+  * @param  timing_reg0 I3C_TIMINGR0 register value.
+  * @param  timing_reg1 I3C_TIMINGR1 register value.
+  * @param  p_timing Pointer to the reconstructed timing values.
+  * @note   SCL periods, frequencies and high-time duty cycles follow the I2C reverse-timing convention.
+  *         No I2C filter delays apply to the I3C peripheral. External rise/fall delays are not reconstructed.
+  *         Bus-free duration is the programmed delay before accounting for external SDA rise time.
+  *         Results are rounded independently to the nearest ns, Hz or whole percent; half units are rounded up.
+  *         No intermediate clock period is rounded. A positive duration or frequency can round to zero.
+  *         Calculations use 64-bit intermediates; rounded results must fit in uint32_t.
+  *         A zero register value is decoded normally; reserved bits are ignored.
+  *         The output is unchanged on error. This function does not check protocol timing compliance.
+  * @retval STM32_UTILS_I3C_OK Timing reconstruction successful.
+  * @retval STM32_UTILS_I3C_INVALID_PARAM Null output or zero kernel clock frequency.
+  * @retval STM32_UTILS_I3C_ERROR Invalid SCL cycle count, SDA hold exceeds bus-free delay,
+  *         or a rounded result exceeds UINT32_MAX.
+  */
+stm32_utils_i3c_status_t STM32_UTILS_I3C_CTRL_TimingReverse(uint32_t clock_src_freq_hz,
+                                                            uint32_t timing_reg0, uint32_t timing_reg1,
+                                                            stm32_utils_i3c_ctrl_reverse_timing_t *p_timing)
+{
+  stm32_utils_i3c_ctrl_raw_timing_t raw_timing;
+  const uint32_t wait_multiplier[] = {1U, 100U, 1000U, 50000U};
+
+  if ((p_timing == (void *)0) || (clock_src_freq_hz == 0U))
+  {
+    return STM32_UTILS_I3C_INVALID_PARAM;
+  }
+
+  raw_timing.scl_pp_low_duration = (uint8_t)((timing_reg0 & I3C_TIMINGR0_SCLL_PP_Msk)
+                                             >> I3C_TIMINGR0_SCLL_PP_Pos);
+  raw_timing.scl_i3c_high_duration = (uint8_t)((timing_reg0 & I3C_TIMINGR0_SCLH_I3C_Msk)
+                                               >> I3C_TIMINGR0_SCLH_I3C_Pos);
+  raw_timing.scl_od_low_duration = (uint8_t)((timing_reg0 & I3C_TIMINGR0_SCLL_OD_Msk)
+                                             >> I3C_TIMINGR0_SCLL_OD_Pos);
+  raw_timing.scl_i2c_high_duration = (uint8_t)((timing_reg0 & I3C_TIMINGR0_SCLH_I2C_Msk)
+                                               >> I3C_TIMINGR0_SCLH_I2C_Pos);
+  uint32_t sda_hold_time = timing_reg1 & I3C_TIMINGR1_SDA_HD_Msk;
+  uint32_t wait_time = timing_reg1 & I3C_TIMINGR1_ASNCR_Msk;
+  raw_timing.sda_hold_time = (stm32_utils_i3c_sda_hold_time_t)sda_hold_time;
+  raw_timing.wait_time = (stm32_utils_i3c_activity_state_t)wait_time;
+  raw_timing.bus_free_duration = (uint8_t)((timing_reg1 & I3C_TIMINGR1_FREE_Msk) >> I3C_TIMINGR1_FREE_Pos);
+  raw_timing.bus_idle_duration = (uint8_t)((timing_reg1 & I3C_TIMINGR1_AVAL_Msk) >> I3C_TIMINGR1_AVAL_Pos);
+
+  uint64_t clock_freq_hz = clock_src_freq_hz;
+  uint64_t sda_hold_cycles = (uint64_t)sda_hold_time >> I3C_TIMINGR1_SDA_HD_Pos;
+  uint64_t hold_half_cycles = (2U * sda_hold_cycles) + 1U;
+  uint64_t free_half_cycles = 4U * ((uint64_t)raw_timing.bus_free_duration + 1U);
+  uint32_t activity_state = (uint32_t)raw_timing.wait_time >> I3C_TIMINGR1_ASNCR_Pos;
+  uint64_t pp_cycles = (uint64_t)raw_timing.scl_pp_low_duration + raw_timing.scl_i3c_high_duration + 2U;
+  uint64_t od_cycles = (uint64_t)raw_timing.scl_od_low_duration + raw_timing.scl_i2c_high_duration + 2U;
+  uint64_t available_cycles = (uint64_t)raw_timing.bus_idle_duration + 2U;
+  uint64_t wait_cycles = ((uint64_t)raw_timing.bus_idle_duration + 1U) * wait_multiplier[activity_state];
+
+  if ((pp_cycles == 0U) || (od_cycles == 0U) || (free_half_cycles < hold_half_cycles))
+  {
+    return STM32_UTILS_I3C_ERROR;
+  }
+
+  free_half_cycles -= hold_half_cycles;
+
+  uint64_t scl_pp_low_duration_ns = DIV_ROUND_CLOSEST(((uint64_t)raw_timing.scl_pp_low_duration + 1U) * SEC2NSEC,
+                                                      clock_freq_hz);
+  uint64_t scl_i3c_high_duration_ns = DIV_ROUND_CLOSEST(((uint64_t)raw_timing.scl_i3c_high_duration + 1U) * SEC2NSEC,
+                                                        clock_freq_hz);
+  uint64_t scl_od_low_duration_ns = DIV_ROUND_CLOSEST(((uint64_t)raw_timing.scl_od_low_duration + 1U) * SEC2NSEC,
+                                                      clock_freq_hz);
+  uint64_t scl_i2c_high_duration_ns = DIV_ROUND_CLOSEST(((uint64_t)raw_timing.scl_i2c_high_duration + 1U) * SEC2NSEC,
+                                                        clock_freq_hz);
+  uint64_t i3c_pp_period_ns = DIV_ROUND_CLOSEST(pp_cycles * SEC2NSEC, clock_freq_hz);
+  uint64_t i2c_od_period_ns = DIV_ROUND_CLOSEST(od_cycles * SEC2NSEC, clock_freq_hz);
+  uint64_t i3c_pp_freq_hz = DIV_ROUND_CLOSEST(clock_freq_hz, pp_cycles);
+  uint64_t i2c_od_freq_hz = DIV_ROUND_CLOSEST(clock_freq_hz, od_cycles);
+  uint64_t duty_cycle_i3c_percent = DIV_ROUND_CLOSEST(DUTY_CYCLE_PERCENT_SCALE
+                                                      * ((uint64_t)raw_timing.scl_i3c_high_duration + 1U), pp_cycles);
+  uint64_t duty_cycle_i2c_percent = DIV_ROUND_CLOSEST(DUTY_CYCLE_PERCENT_SCALE
+                                                      * ((uint64_t)raw_timing.scl_i2c_high_duration + 1U), od_cycles);
+  uint64_t sda_hold_time_ns = DIV_ROUND_CLOSEST(hold_half_cycles * SEC2NSEC, 2U * clock_freq_hz);
+  uint64_t bus_free_duration_ns = DIV_ROUND_CLOSEST(free_half_cycles * SEC2NSEC, 2U * clock_freq_hz);
+  uint64_t bus_available_duration_ns = DIV_ROUND_CLOSEST(available_cycles * SEC2NSEC, clock_freq_hz);
+  uint64_t bus_idle_duration_ns = DIV_ROUND_CLOSEST(available_cycles * 200U * SEC2NSEC, clock_freq_hz);
+  uint64_t wait_time_ns = DIV_ROUND_CLOSEST(wait_cycles * SEC2NSEC, clock_freq_hz);
+
+  if ((scl_pp_low_duration_ns > UINT32_MAX) || (scl_i3c_high_duration_ns > UINT32_MAX)
+      || (scl_od_low_duration_ns > UINT32_MAX) || (scl_i2c_high_duration_ns > UINT32_MAX)
+      || (i3c_pp_period_ns > UINT32_MAX) || (i2c_od_period_ns > UINT32_MAX)
+      || (i3c_pp_freq_hz > UINT32_MAX) || (i2c_od_freq_hz > UINT32_MAX)
+      || (duty_cycle_i3c_percent > UINT32_MAX) || (duty_cycle_i2c_percent > UINT32_MAX)
+      || (sda_hold_time_ns > UINT32_MAX) || (bus_free_duration_ns > UINT32_MAX)
+      || (bus_available_duration_ns > UINT32_MAX) || (bus_idle_duration_ns > UINT32_MAX)
+      || (wait_time_ns > UINT32_MAX))
+  {
+    return STM32_UTILS_I3C_ERROR;
+  }
+
+  p_timing->raw_timing = raw_timing;
+  p_timing->scl_pp_low_duration_ns = (uint32_t)scl_pp_low_duration_ns;
+  p_timing->scl_i3c_high_duration_ns = (uint32_t)scl_i3c_high_duration_ns;
+  p_timing->scl_od_low_duration_ns = (uint32_t)scl_od_low_duration_ns;
+  p_timing->scl_i2c_high_duration_ns = (uint32_t)scl_i2c_high_duration_ns;
+  p_timing->i3c_pp_period_ns = (uint32_t)i3c_pp_period_ns;
+  p_timing->i2c_od_period_ns = (uint32_t)i2c_od_period_ns;
+  p_timing->i3c_pp_freq_hz = (uint32_t)i3c_pp_freq_hz;
+  p_timing->i2c_od_freq_hz = (uint32_t)i2c_od_freq_hz;
+  p_timing->duty_cycle_i3c_percent = (uint32_t)duty_cycle_i3c_percent;
+  p_timing->duty_cycle_i2c_percent = (uint32_t)duty_cycle_i2c_percent;
+  p_timing->sda_hold_time_ns = (uint32_t)sda_hold_time_ns;
+  p_timing->bus_free_duration_ns = (uint32_t)bus_free_duration_ns;
+  p_timing->bus_available_duration_ns = (uint32_t)bus_available_duration_ns;
+  p_timing->bus_idle_duration_ns = (uint32_t)bus_idle_duration_ns;
+  p_timing->wait_time_ns = (uint32_t)wait_time_ns;
+
+  return STM32_UTILS_I3C_OK;
+}
 
 /**
   * @brief  Calculate the I3C Controller timing according current I3C clock source and required I3C bus clock.
@@ -408,7 +528,7 @@ stm32_utils_i3c_status_t STM32_UTILS_I3C_CTRL_ComputeTiming(const stm32_utils_i3
     oneus = DIV_ROUND_CLOSEST(100000U, ti3cclk) - 2U;
 
     if ((scllpp > 0xFFU) || (sclhi3c > 0xFFU) || (scllod > 0xFFU) || (sclhi2c > 0xFFU)
-        || (free > 0xFFU) || (oneus > 0xFFU))
+        || (free > (I3C_TIMINGR1_FREE_Msk >> I3C_TIMINGR1_FREE_Pos)) || (oneus > 0xFFU))
     {
       /* In case the value exceeds 8 bits, it is possibly because the clock source has a rate that is too high for the
          bus clock request. */
@@ -503,3 +623,5 @@ stm32_utils_i3c_status_t STM32_UTILS_I3C_TGT_ComputeTiming(const stm32_utils_i3c
 /**
   * @}
   */
+
+#endif /* I3C1 */

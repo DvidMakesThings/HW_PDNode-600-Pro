@@ -59,12 +59,10 @@ hal_pcd_handle_t *mx_usb_drd_fs_device_init(void)
 
   HAL_PCD_SetConfig(&hUSB_DRD_FS_PCD, &pcd_config);
 
-  HAL_PCD_PMAConfig(&hUSB_DRD_FS_PCD, 0x80, HAL_PCD_SNG_BUF, 0x20);
-
-  /* No GPIO configuration required for USB */
+  HAL_PCD_PMAConfig(&hUSB_DRD_FS_PCD, 0x80, HAL_PCD_SNG_BUF, 0x40);
 
   /* Enable the interruption for PCD */
-  HAL_CORTEX_NVIC_SetPriority(USB_DRD_FS_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
+  HAL_CORTEX_NVIC_SetPriority(USB_DRD_FS_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_5, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
   HAL_CORTEX_NVIC_EnableIRQ(USB_DRD_FS_IRQn);
 
   return &hUSB_DRD_FS_PCD;
@@ -73,6 +71,8 @@ void mx_usb_drd_fs_device_deinit(void)
 {
   /* Deinititialize hUSB_DRD_FS_PCD */
   HAL_PCD_DeInit(&hUSB_DRD_FS_PCD);
+
+  /* No GPIO de-initialization required for USB_DRD_FS.DEVICE */
 }
 /**
   * @brief Get USB PCD handle
@@ -111,10 +111,8 @@ hal_hcd_handle_t *mx_usb_drd_fs_host_init(void)
 
   HAL_HCD_SetConfig(&hUSB_DRD_FS_HCD, &hcd_config);
 
-  /* No GPIO configuration required for USB */
-
   /* Enable the interruption for HCD */
-  HAL_CORTEX_NVIC_SetPriority(USB_DRD_FS_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
+  HAL_CORTEX_NVIC_SetPriority(USB_DRD_FS_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_5, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
   HAL_CORTEX_NVIC_EnableIRQ(USB_DRD_FS_IRQn);
 
   return &hUSB_DRD_FS_HCD;
@@ -123,6 +121,8 @@ void mx_usb_drd_fs_host_deinit(void)
 {
   /* Deinititialize hUSB_DRD_FS_HCD */
   HAL_HCD_DeInit(&hUSB_DRD_FS_HCD);
+
+  /* No GPIO de-initialization required for USB_DRD_FS.HOST */
 }
 /**
   * @brief Get USB HCD handle

@@ -25,6 +25,7 @@
 /* Private functions prototype------------------------------------------------*/
 /* Exported variables by reference--------------------------------------------*/
 static hal_xspi_handle_t hXSPI1;
+
 /******************************************************************************/
 /* Exported functions for XSPI in HAL layer */
 /******************************************************************************/
@@ -57,7 +58,7 @@ hal_xspi_handle_t *mx_xspi1_init(void)
   timing_config.clk_prescaler = 1U;
   timing_config.shift = HAL_XSPI_SAMPLE_SHIFT_NONE;
   timing_config.hold = HAL_XSPI_DELAY_HOLD_NONE;
-  timing_config.cs_high_time_cycle = 1U;
+  timing_config.cs_high_time_cycle = 4U;
   timing_config.cs_refresh_time_cycle = 0U;
   timing_config.dlyb_state = HAL_XSPI_DLYB_ON;
 
@@ -90,17 +91,17 @@ hal_xspi_handle_t *mx_xspi1_init(void)
   /**
     [GPIO Pin] ------> [Signal Name]
 
-       PC2     ------>   XSPI1_IO2
        PC11    ------>   XSPI1_NCS1
+       PC2     ------>   XSPI1_IO2
        PC10    ------>   XSPI1_IO1
        PC3     ------>   XSPI1_IO0
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
-  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
+  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_VERY_HIGH;
   gpio_config.alternate   = HAL_GPIO_AF_9;
-  HAL_GPIO_Init(HAL_GPIOC, HAL_GPIO_PIN_2 | HAL_GPIO_PIN_11 | HAL_GPIO_PIN_10 | HAL_GPIO_PIN_3, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOC, HAL_GPIO_PIN_11 | HAL_GPIO_PIN_2 | HAL_GPIO_PIN_10 | HAL_GPIO_PIN_3, &gpio_config);
 
   /**
     [GPIO Pin] ------> [Signal Name]
@@ -110,7 +111,7 @@ hal_xspi_handle_t *mx_xspi1_init(void)
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
-  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
+  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_VERY_HIGH;
   gpio_config.alternate   = HAL_GPIO_AF_11;
   HAL_GPIO_Init(HAL_GPIOC, HAL_GPIO_PIN_6, &gpio_config);
 
@@ -122,7 +123,7 @@ hal_xspi_handle_t *mx_xspi1_init(void)
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
-  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
+  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_VERY_HIGH;
   gpio_config.alternate   = HAL_GPIO_AF_11;
   HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_3, &gpio_config);
 
@@ -136,7 +137,7 @@ hal_xspi_handle_t *mx_xspi1_init(void)
     return NULL;
   }
 
-  if (HAL_XSPI_DLYB_SetConfigDelay(&hXSPI1, p_max_clock_phase) != HAL_OK)
+  if (HAL_XSPI_DLYB_SetConfigDelay(&hXSPI1, p_max_clock_phase / 2U) != HAL_OK)
   {
     return NULL;
   }

@@ -30,14 +30,6 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 
-/** Primary aliases for ADC3_IN10 pin */
-#define PDB_ADC_PORT                          HAL_GPIOE
-#define PDB_ADC_PIN                           HAL_GPIO_PIN_14
-
-/** Primary aliases for ADC3_IN9 pin */
-#define ADC_VBUS_MGMT_PORT                    HAL_GPIOE
-#define ADC_VBUS_MGMT_PIN                     HAL_GPIO_PIN_13
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

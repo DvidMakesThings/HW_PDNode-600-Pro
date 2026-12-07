@@ -1,0 +1,24 @@
+2026-12-06 14:03:58,515 INFO Target type is stm32c5a3vgt6
+2026-12-06 14:03:58,669 INFO DP IDR = 0x6ba02477 (v2 rev6)
+2026-12-06 14:03:58,693 INFO APB-AP#0 IDR = 0x54770002 (APB-AP var0 rev5)
+2026-12-06 14:03:58,701 INFO AHB-AP#1 IDR = 0x84770001 (AHB-AP var0 rev8)
+2026-12-06 14:03:58,709 INFO APB-AP#0 Class 0x1 ROM table #0 @ 0xe00e0000 (designer=020:ST part=45a)
+2026-12-06 14:03:58,718 INFO [0]<e00e4000:DBGMCU class=15 designer=020:ST part=000>
+2026-12-06 14:03:58,728 INFO AHB-AP#1 Class 0x1 ROM table #0 @ 0xe00fe000 (designer=020:ST part=45a)
+2026-12-06 14:03:58,736 INFO [0]<e00ff000:ROM class=1 designer=43b:Arm part=4c9>
+2026-12-06 14:03:58,736 INFO   AHB-AP#1 Class 0x1 ROM table #1 @ 0xe00ff000 (designer=43b:Arm part=4c9)
+2026-12-06 14:03:58,748 INFO   [0]<e000e000:SCS M33 class=9 designer=43b:Arm part=d21 devtype=00 archid=2a04 devid=0:0:0>
+2026-12-06 14:03:58,755 INFO   [1]<e0001000:DWT M33 class=9 designer=43b:Arm part=d21 devtype=00 archid=1a02 devid=0:0:0>
+2026-12-06 14:03:58,763 INFO   [2]<e0002000:BPU M33 class=9 designer=43b:Arm part=d21 devtype=00 archid=1a03 devid=0:0:0>
+2026-12-06 14:03:58,770 INFO   [3]<e0000000:ITM M33 class=9 designer=43b:Arm part=d21 devtype=43 archid=1a01 devid=0:0:0>
+2026-12-06 14:03:58,778 INFO   [5]<e0041000:ETM M33 class=9 designer=43b:Arm part=d21 devtype=13 archid=4a13 devid=0:0:0>
+2026-12-06 14:03:58,785 INFO   [6]<e0042000:CTI M33 class=9 designer=43b:Arm part=d21 devtype=14 archid=1a14 devid=40800:0:0>
+2026-12-06 14:03:58,793 INFO [1]<e0040000:TPIU M33 class=9 designer=43b:Arm part=d21 devtype=11 archid=0000 devid=ca1:0:0>
+2026-12-06 14:03:58,807 INFO CPU core #0: Cortex-M33 r0p4, v8.0-M architecture
+2026-12-06 14:03:58,807 INFO   Extensions: [DSP, FPU, FPU_V5, MPU]
+2026-12-06 14:03:58,807 INFO   FPU present: FPv5-SP-D16-M
+2026-12-06 14:03:58,811 INFO 4 hardware watchpoints
+2026-12-06 14:03:58,816 INFO 8 hardware breakpoints, 0 literal comparators
+2026-12-06 14:03:58,828 WARNING Flash programming debug sequences are not available for region 'FLASH' (address 0x08000000); check DFP debug description. Falling back to FLM.
+2026-12-06 14:04:01,851 INFO All ELF flash segments verified byte for byte
+2026-12-06 14:04:24,432 INFO Result: PASS; saved to G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\reports\2026-12-06-four-pd-after-port3-fix

@@ -1,0 +1,202 @@
+(version 1)
+
+# ============================================================
+# JLCPCB Minimum Manufacturing Rules
+# Multilayer, 1 oz copper
+# KiCad 9
+#
+# Source:
+# https://jlcpcb.com/capabilities/pcb-capabilities
+# ============================================================
+
+
+# ------------------------------------------------------------
+# Track width / clearance
+# ------------------------------------------------------------
+
+(rule "Track width minimum"
+  (condition "A.Type == 'Track'")
+  (constraint track_width (min 0.09mm))
+)
+
+(rule "Track to track clearance"
+  (condition "A.Type == 'Track' && B.Type == 'Track' && A.Net != B.Net")
+  (constraint clearance (min 0.09mm))
+)
+
+
+# ------------------------------------------------------------
+# Pad clearances
+# ------------------------------------------------------------
+
+(rule "Pad to track clearance"
+  (condition "A.Type == 'Pad' && B.Type == 'Track' && A.Net != B.Net")
+  (constraint clearance (min 0.10mm))
+)
+
+(rule "SMD pad to pad clearance"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD' && A.Net != B.Net")
+  (constraint clearance (min 0.15mm))
+)
+
+(rule "Pad to via clearance"
+  (condition "A.Type == 'Pad' && B.Type == 'Via' && A.Net != B.Net")
+  (constraint clearance (min 0.09mm))
+)
+
+
+# ------------------------------------------------------------
+# Via clearances
+# ------------------------------------------------------------
+
+(rule "Via to via copper clearance"
+  (condition "A.Type == 'Via' && B.Type == 'Via' && A.Net != B.Net")
+  (constraint clearance (min 0.09mm))
+)
+
+(rule "Via hole to track clearance"
+  (condition "A.Type == 'Via' && B.Type == 'Track' && A.Net != B.Net")
+  (constraint hole_clearance (min 0.20mm))
+)
+
+
+# ------------------------------------------------------------
+# Hole / drill sizes
+# ------------------------------------------------------------
+
+(rule "Via drill range"
+  (condition "A.Type == 'Via'")
+  (constraint hole_size (min 0.15mm) (max 6.30mm))
+)
+
+(rule "PTH drill range"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+  (constraint hole_size (min 0.15mm) (max 6.30mm))
+)
+
+(rule "NPTH minimum hole"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'")
+  (constraint hole_size (min 0.50mm))
+)
+
+
+# ------------------------------------------------------------
+# Annular rings
+# ------------------------------------------------------------
+
+# JLC minimum via = 0.15 mm drill / 0.25 mm diameter
+# therefore minimum via annular ring = 0.05 mm.
+
+(rule "Via annular ring"
+  (condition "A.Type == 'Via'")
+  (constraint annular_width (min 0.05mm))
+)
+
+# Multilayer 1 oz absolute PTH annular-ring minimum.
+
+(rule "PTH annular ring"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+  (constraint annular_width (min 0.15mm))
+)
+
+(rule "NPTH pad annular ring"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'")
+  (constraint annular_width (min 0.45mm))
+)
+
+
+# ------------------------------------------------------------
+# Hole to hole
+# ------------------------------------------------------------
+
+(rule "Via hole to hole"
+  (condition "A.Type == 'Via' && B.Type == 'Via'")
+  (constraint hole_to_hole (min 0.20mm))
+)
+
+(rule "Pad hole to hole"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint hole_to_hole (min 0.45mm))
+)
+
+
+# ------------------------------------------------------------
+# Hole to copper / track
+# ------------------------------------------------------------
+
+(rule "PTH hole to track clearance"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type == 'Track' && A.Net != B.Net")
+  (constraint hole_clearance (min 0.28mm))
+)
+
+(rule "NPTH hole to track clearance"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical' && B.Type == 'Track'")
+  (constraint hole_clearance (min 0.20mm))
+)
+
+# JLC requires 0.30 mm between PTH holes and other copper
+# on multilayer inner layers.
+
+(rule "Inner layer PTH hole to copper"
+  (layer inner)
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && (B.Type == 'Track' || B.Type == 'Via' || B.Type == 'Pad' || B.Type == 'Zone') && A.Net != B.Net")
+  (constraint hole_clearance (min 0.30mm))
+)
+
+
+# ------------------------------------------------------------
+# Board edge
+# ------------------------------------------------------------
+
+(rule "Copper to board edge"
+  (condition "A.Type == 'Track' || A.Type == 'Pad' || A.Type == 'Via' || A.Type == 'Zone'")
+  (constraint edge_clearance (min 0.30mm))
+)
+
+
+# ------------------------------------------------------------
+# Silkscreen
+# ------------------------------------------------------------
+
+(rule "Front silkscreen text"
+  (layer "F.Silkscreen")
+  (condition "A.Type == 'Text' || A.Type == 'Text Box'")
+  (constraint text_thickness (min 0.15mm))
+  (constraint text_height (min 1.00mm))
+)
+
+(rule "Back silkscreen text"
+  (layer "B.Silkscreen")
+  (condition "A.Type == 'Text' || A.Type == 'Text Box'")
+  (constraint text_thickness (min 0.15mm))
+  (constraint text_height (min 1.00mm))
+)
+
+(rule "Pad to silkscreen"
+  (condition "A.Type == 'Pad'")
+  (constraint silk_clearance (min 0.15mm))
+)
+
+
+# ============================================================
+# RT1176 BGA FANOUT
+#
+# Specific rules must come LAST because KiCad evaluates
+# custom rules in reverse order.
+# ============================================================
+
+# Use 0.09 mm tracks while inside the IC1 courtyard.
+# Outside the BGA, routing returns to the netclass width.
+
+(rule "IC1 BGA track neckdown"
+  (condition "A.Type == 'Track' && A.intersectsCourtyard('IC1')")
+  (constraint track_width (min 0.09mm) (opt 0.09mm))
+)
+
+# JLC explicitly permits 0.09 mm pad-to-track clearance
+# locally for multilayer BGA fanout.
+
+(rule "Fine pitch BGA pad to track clearance"
+  (condition "A.Type == 'Pad' && A.Keywords == 'FinePitchBGA' && B.Type == 'Track' && A.Net != B.Net")
+  (constraint clearance (min 0.09mm))
+)

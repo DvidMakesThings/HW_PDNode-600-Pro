@@ -48,6 +48,16 @@ system_status_t mx_rcc_init(void)
     return SYSTEM_CLOCK_ERROR;
   }
 
+  /** Frequency will be increased */
+  if (HAL_FLASH_ITF_SetLatency(HAL_FLASH, HAL_FLASH_ITF_LATENCY_4) != HAL_OK)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
+  if (HAL_FLASH_ITF_SetProgrammingDelay(HAL_FLASH, HAL_FLASH_ITF_PROGRAM_DELAY_2) != HAL_OK)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
+
   /** Initializes the CPU, AHB and APB busses clocks */
   hal_rcc_bus_clk_config_t config_bus;
   config_bus.hclk_prescaler  = HAL_RCC_HCLK_PRESCALER1;
@@ -59,15 +69,10 @@ system_status_t mx_rcc_init(void)
     return SYSTEM_CLOCK_ERROR;
   }
 
-  /** Frequency will be increased */
-  HAL_FLASH_ITF_SetLatency(HAL_FLASH, HAL_FLASH_ITF_LATENCY_4);
-
   if (HAL_RCC_SetSYSCLKSource(HAL_RCC_SYSCLK_SRC_HSIS) != HAL_OK)
   {
     return SYSTEM_CLOCK_ERROR;
   }
-
-  HAL_FLASH_ITF_SetProgrammingDelay(HAL_FLASH, HAL_FLASH_ITF_PROGRAM_DELAY_2);
 
   if (HAL_UpdateCoreClock() != HAL_OK)
   {
@@ -96,11 +101,12 @@ system_status_t mx_rcc_peripherals_clock_config(void)
   /* Peripherals using PCLK1 (144 MHz):
     FDCAN1
     I2C1
-    FDCAN2
   */
 
   /* Peripherals using HSIDIV3 (48 MHz):
     USB_DRD_FS
+    CRS
+    RNG
   */
   if (HAL_RCC_HSIDIV3_Enable() != HAL_OK)
   {
@@ -120,6 +126,7 @@ system_status_t mx_rcc_peripherals_clock_config(void)
     ADC3
     ADC1
   */
+
   hal_rcc_psi_config_t config_psi;
   config_psi.psi_source = HAL_RCC_PSI_SRC_HSI_8MHz;
   config_psi.psi_ref = HAL_RCC_PSI_REF_8MHZ;
@@ -137,6 +144,7 @@ system_status_t mx_rcc_peripherals_clock_config(void)
   /* Peripherals using PSIK (100 MHz):
     ETH1
   */
+
   if (HAL_RCC_PSIK_Enable(HAL_RCC_PSIK_DIV1) != HAL_OK)
   {
     return SYSTEM_CLOCK_ERROR;

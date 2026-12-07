@@ -1,0 +1,17 @@
+{
+  "date_local": "2026-12-06",
+  "timezone": "Europe/Vienna",
+  "source": "User multimeter measurements, reported in chat",
+  "voltage_V": {
+    "TP801": 24.01,
+    "TP809": 3.3,
+    "TP802": 4.96,
+    "TP706": 3.3,
+    "TP707": 3.3,
+    "TP805": 3.5,
+    "TP806": 3.4
+  },
+  "interpretation": "Supply and EN present; internal VCC operating. I2C reachability still to be resolved.",
+  "population": "Only first PD controller populated, per user; TCA channel 0, MCP GPB0.",
+  "ntc_interpretation": "In NTC mode, measured levels exceed MPQ4242 trigger (8..12% VCC), and both recovery thresholds (20/30% VCC). Not indicative of NTC thermal protection."
+}

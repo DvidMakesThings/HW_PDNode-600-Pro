@@ -1,0 +1,9 @@
+{
+  "started_utc": "2026-12-06T13:56:31.664494+00:00",
+  "status": "PASS",
+  "port": "COM43",
+  "usb_serial": "0053004C3135511734343235",
+  "report_bytes": 29239,
+  "reply": "CDC_ECHO_OK\r\n",
+  "finished_utc": "2026-12-06T13:56:32.029064+00:00"
+}

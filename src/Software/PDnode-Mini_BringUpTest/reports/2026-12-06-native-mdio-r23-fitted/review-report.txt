@@ -1,0 +1,22 @@
+HARDWARE MDIO VERIFICATION - 2026-12-06
+
+R23: user confirmed 1k fitted after the no-R23 diagnostic run.
+Exactly the same ELF was verified byte for byte and restarted without flashing.
+ELF SHA256: 9a7819a651dbec48fe810fa7702815cce9c60b3a0132c363b1e46e5e515d38f7
+
+Before R23: HAL divider CR=1, no internal pull-up, ID 0000:0020 in 16/16 reads.
+Diagnostic CR=4 or 7, or MCU internal pull-up, gave correct 0022:1561 IDs.
+Restoring CR=1 and no pull-up reproduced failure.
+After R23: CR=1, no internal pull-up, correct 0022:1561 in 16/16 reads.
+MAC init OK. BMCR=3100 BMSR=7849, link down with no Ethernet cable.
+All MDIO reads use the ETH1 hardware peripheral. No GPIO bit-banging remains.
+The observed MDIO failure is resolved by fitting the required external pull-up.
+This is PHY detection/register access; Ethernet packet transfer was not tested.
+
+This run: 9 PASS, 0 FAIL, 0 SKIP. PD test still covers only port 1.
+User also fitted the remaining three MPQ4242s and changed port 4 L6 to 10uH.
+Their separate test follows in ../2026-12-06-four-pd-native-mdio/.
+
+Sources:
+https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/SupportingCollateral/00002778A.pdf
+Section 6.2: required external MDIO pull-up.

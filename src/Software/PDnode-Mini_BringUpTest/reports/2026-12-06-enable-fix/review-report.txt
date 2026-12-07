@@ -1,0 +1,75 @@
+PDnode-Mini 1.0.0 - ujraforrasztas utani bring-up es reset/EN ellenorzes
+Datum: 2026-12-06, Europe/Vienna
+
+EREDMENY: 8 PASS, 1 FAIL. A PD vezerlo meg nem erhet? el I2C-n.
+A javitott Debug firmware feltoltve Atmel-ICE SWD-n, 100 kHz-en;
+a teljes ELF flash tartalma bajtonkent ellenorizve. Fault regiszterek: 0.
+A Debug es Release clean build sikeres. A panelen a Debug valtozat fut.
+
+KONKRET SZOFTVERHIBA ES JAVITAS
+Az elozo firmware tevesen feltetelezte, hogy az EN-t a 24 V-os oszto
+felhuzza, amig az MCP23017 GPB kimenetei bemenetek. A friss exportalt
+kapcsolas/netlist szerint R88/R110/R132/R154 DNP. A portonkenti 10k
+lehuzas miatt a Hi-Z allapot letiltja a PD IC-ket.
+Az uj firmware OLATB-be irja a magas szintet, majd GPB0..3-at kimenetre
+allitja. GPB4..7 allapotat megorzi. 500 ms utan visszaolvassa az iranyt,
+a latch-et es a labak logikai szintjet. A negy port engedelyezve marad.
+Meresi eredmeny: GPIOB before=00, after=0F; IODIRB=F0; OLATB=0F.
+Ez az MCP labain igazolja a magas szintet; az IC EN labanal a tenyleges
+feszultseget es az R87/109/131/153 folytonossagat kulon kell ellenorizni.
+
+RESET UTVONALAK - CELZOTT KAPCSOLASVIZSGALAT
+A teljes kapcsolast korabban nem ellenoriztem. Most az MCU, Ethernet,
+I2C port controller es PD EN reset/engedelyezes/tap utvonalait kovettem
+vegig a friss KiCad PDF es exportalt XML netlist alapjan. Ez nem teljes
+ERC/DRC vagy a panel minden funkciojara kiterjedo kapcsolasi audit.
+KiCad forrasfajl nem modosult. A forras revision: PDNode-Mini 1.0.0.
+
+MCP: PB4 -> IC15 AND kapu -> MCP_nRST -> IC13 pin14 (TP703).
+     PB4 magasra allitva es magas visszaolvasva (TP305).
+     Reset alatt NACK, felengedes utan ACK, alapregiszterek helyesek.
+MUX: PC13 -> IC14 AND kapu -> TCA_nRST -> IC11 pin24 (TP702).
+     PC13 magasra allitva es magas visszaolvasva (TP304).
+     Reset alatt NACK, felengedes utan ACK, CTRL iras/olvasas helyes.
+PHY: PB0 -> T2 BSS138 gate (TP303); drain az IC4 supervisor VCC2-n.
+     PB0=0 engedi fel a resetet, PB0=1 lehuzza a VCC2-t, resetet ker.
+     PB0 alacsonyra allitva es alacsony visszaolvasva.
+     IC4 pin1 -> ETH_nRST -> IC5 pin24 (TP402).
+     PHY stabil ID valasza bizonyitja, hogy a tesztkor nincs resetben.
+MCU: IC2 supervisor -> MCU_nRST (TP301); a firmware fut.
+Kozos nRST: TP302 -> IC2/IC4 manual reset es IC14/IC15 AND bemenet.
+     Az MCP/MUX mukodese osszhangban van felengedett kozos nRST-tel.
+PD: nincs kulon resetlab. MCP GPB0 -> ENABLE_PORT1 (TP714) -> R87 0R
+    -> IC16 pin13 EN (TP809), R89 10k lehuzo.
+    D8 enable LED az ENABLE_PORT1-rol R86 1k-n at kap aramot.
+A fizikai reset tesztpontok analog feszultseget SWD-vel nem mertuk meg.
+A MCU GPIO adatok a javitas elotti, ugyanilyen resetbeallitasu futasbol
+szarmaznak; az uj futasban a reset funkcionalis tesztjei is sikeresek.
+
+MUX / PD
+A mux osszes 8 csatornajan 0x08..0x77 cimscan tortent engedelyezett
+PD portokkal, csatornankenti CTRL-visszaolvasassal. Minden csatornan
+csak az upstream 0x20, 0x50, 0x70 valaszol; nincs uj downstream cim.
+A 0x61 nem valaszol. A vizsgalat vegen az osszes muxcsatorna kikapcsolt.
+A sema IC16..19 SC87580Q-t nevez meg; a felhasznalo MPQ-nak nevezi.
+I2C valasz nelkul a tenyleges beultetett tipus elektronikusan nem igazolt.
+Kovetkezo meres: TP801 +24 V, TP809 EN magas, TP802 belso VCC.
+Az 1. port SCL/SDA: TP707/TP706, R71/R70 3.3k felhuzo +3.3 V-ra.
+Ezek a felhuzok es az R87 atvezetes a netlist szerint beultetettek.
+
+ETHERNET
+GPIO MDIO: PHY addr0, ID 0022:1561 stabil, KSZ8081 eszlelve.
+MAC/RMII init=OK, DMAMR=00000800. A korabbi MAC init hiba most nem jelentkezett.
+Link down megfelelo kabel nelkul; a PHY azonositas nem igenyel kabelt.
+Nyitott szoftveres/idozitesi vizsgalat: a HAL hardware MDIO ut tovabbra is
+0000:0020 ID-t olvas. A GPIO MDIO siker nem igazolja ezt az utat, sem az
+Ethernet adatforgalmat. R23 MDIO kulso felhuzo a friss seman DNP.
+
+FAJLOK
+firmware-report.txt: teljes eszkozoldali tesztjelentes.
+result.json: feltoltes/ellenorzes, ELF SHA256, hibaszamlalok.
+session.txt: Atmel-ICE kapcsolat es feltoltes naplo.
+tested-firmware.elf/.hex: pontosan a tesztelt Debug build.
+build-debug.txt, build-release.txt: clean build naplok.
+../2026-12-06-after-rework/: javitas elotti teszt, KiCad export,
+reset GPIO adatok es a kapcsolas celzott vizsgalatanak koztes fajljai.

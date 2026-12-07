@@ -58,7 +58,7 @@ The OS HAL driver can be used as follows:
     - ensure that the semaphore instance is free.
 
   - To Delete a semaphore instance, use the HAL_OS_SemaphoreDelete() function.
-    - The HAL_OS_SemaphoreCreate() API allows to delete the semaphore using vSemaphoreDelete() function when
+    - The HAL_OS_SemaphoreDelete() API allows to delete the semaphore using vSemaphoreDelete() function when
       the the processor is not in interrupt mode.
 
 2. Take and Release a Semaphore:
@@ -66,17 +66,17 @@ The OS HAL driver can be used as follows:
     use the HAL_OS_SemaphoreTake() function.
     - The HAL_OS_SemaphoreTake() API allows to wait until a semaphore is free and take it or a timeout.
 
-  - In case of HAL_OS_SemaphoreTake is called from a thread, it calls xSemaphoreTake() FreeRTOS function
+  - In case of HAL_OS_SemaphoreTake() is called from a thread, it calls xSemaphoreTake() FreeRTOS function
     with the user given semaphore object and timeout.
-    - In case of HAL_OS_SemaphoreTake frm an ISR, it calls xSemaphoreTakeFromISR() FreeRTOS function with the
+    - In case of HAL_OS_SemaphoreTake() frm an ISR, it calls xSemaphoreTakeFromISR() FreeRTOS function with the
       user given  semaphore object.
-    - if the timeout is different from zero the HAL_OS_SemaphoreTake return HAL_OS_ERROR as the usage of a timeout
+    - if the timeout is different from zero the HAL_OS_SemaphoreTake() return HAL_OS_ERROR as the usage of a timeout
       within an ISR is forbidden.
 
   - To Release a semaphore, use the HAL_OS_SemaphoreRelease() function.
-    - In case of HAL_OS_SemaphoreRelease is called from a thread, it calls xSemaphoreGive() FreeRTOS function with
+    - In case of HAL_OS_SemaphoreRelease() is called from a thread, it calls xSemaphoreGive() FreeRTOS function with
       the user given semaphore object.
-    - If it is called from an ISR, the HAL_OS_SemaphoreRelease calls xSemaphoreGiveFromISR() FreeRTOS function.
+    - If it is called from an ISR, the HAL_OS_SemaphoreRelease() calls xSemaphoreGiveFromISR() FreeRTOS function.
 
 3. Create and delete the mutex:
   - To Create a new mutex instance, use the HAL_OS_MutexCreate() function that calls xSemaphoreCreateMutex()
@@ -86,7 +86,8 @@ The OS HAL driver can be used as follows:
     - The HAL_OS_MutexDelete() API allows to delete the mutex using FreeRTOS function "vSemaphoreDelete".
 
 4. Take and Release a mutex:
-  - To Take a mutex have previously been created with a call to HAL_OS_MutexTake(), use the HAL_OS_MutexTake() function.
+  - To Take a mutex have previously been created with a call to HAL_OS_MutexCreate(),
+    use the HAL_OS_MutexTake() function.
     - The HAL_OS_MutexTake() allows to obtain the mutex using FreeRTOS function "xSemaphoreTake".
 
   - To Release a mutex, use the HAL_OS_MutexRelease() function.

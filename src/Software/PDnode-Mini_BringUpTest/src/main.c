@@ -30,10 +30,16 @@ static const test_entry_t s_tests[] = {
   { "EEPROM   AT24C256C (I2C1)",           test_eeprom,    CFG_TEST_EEPROM_ENABLE },
   { "GPIOEXP  MCP23017 (I2C1)",            test_mcp23017,  CFG_TEST_MCP23017_ENABLE },
   { "I2CMUX   TCA9548A (I2C1)",            test_tca9548a,  CFG_TEST_TCA9548A_ENABLE },
-  { "USB-PD   MPQ4242/SC87580Q (TCA ch0)", test_pd_ctrl,   CFG_TEST_PD_CTRL_ENABLE },
+  { "USB-PD   MPQ4242 (TCA channels)", test_pd_ctrl,   CFG_TEST_PD_CTRL_ENABLE },
   { "PWRMON   PAC1720 (I2C2/SMBus)",       test_pac1720,   CFG_TEST_PAC1720_ENABLE },
   { "ETHPHY   KSZ8081RNA (RMII/MDIO)",     test_eth_phy,   CFG_TEST_ETH_PHY_ENABLE },
+  { "ETHNET   gateway / RMII data",        test_eth_network, CFG_TEST_ETH_PHY_ENABLE && CFG_ETH_REQUIRE_GATEWAY },
   { "CAN      TCAN1044A (FDCAN1)",         test_can,       CFG_TEST_CAN_ENABLE },
+  { "ADC      voltages / CAN supply",      test_analog,    CFG_TEST_ANALOG_ENABLE },
+  { "PDBMUX   CD74HC4067 (MCP port A)",    test_pdb_mux,   CFG_TEST_PDB_MUX_ENABLE },
+  { "USBPOWER AP22653 / PAC1720",          test_usb_power, CFG_TEST_USB_POWER_ENABLE },
+  { "SIGNALS  PGOOD / TERM / HEARTBEAT",   test_controls,  CFG_TEST_CONTROL_ENABLE },
+  { "USB-CDC  management connection",     test_usb_cdc,   CFG_TEST_USB_CDC_ENABLE },
 };
 
 #define TEST_COUNT (sizeof(s_tests) / sizeof(s_tests[0]))
@@ -94,7 +100,7 @@ static void run_all_tests(void)
 
   report_printf("------------------------------------------------------------------\r\n");
   report_printf(" RESULT: %lu PASS, %lu FAIL, %lu SKIP  =>  %s\r\n", pass, fail, skip,
-                (fail == 0U) ? "BOARD OK" : "BOARD FAIL");
+                (fail == 0U) ? "CHECKS PASSED (see coverage notes)" : "CHECKS FAILED");
   report_printf(" Press '%c' to re-run.\r\n\r\n", CFG_CONSOLE_RERUN_KEY);
 
   g_test_fail_count = fail;
@@ -121,6 +127,10 @@ int main(void)
   bool was_open = false;
   for (;;)
   {
+    test_usb_live_poll();
+    test_pd_snapshot_poll();
+    test_pd_power_poll();
+    test_pd_scope_poll();
     bool open = cdc_is_open();
     if (open && !was_open)
     {
@@ -130,6 +140,7 @@ int main(void)
     was_open = open;
 
     int c = cdc_getc();
+    if (c == 'e') { cdc_write_str("CDC_ECHO_OK\r\n"); g_usb_echo_count++; }
     if ((c == CFG_CONSOLE_RERUN_KEY) || (c == (CFG_CONSOLE_RERUN_KEY - 'a' + 'A')))
     {
       cdc_write_str("\r\nRunning tests...\r\n");

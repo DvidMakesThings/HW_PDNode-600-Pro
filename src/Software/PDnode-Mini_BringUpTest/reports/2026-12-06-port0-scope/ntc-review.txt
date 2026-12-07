@@ -1,0 +1,29 @@
+User measurements: TP801=24.01 V, TP809=3.30 V, TP802=4.96 V.
+TP706 SDA=3.3 V, TP707 SCL=3.3 V; TP805=3.5 V, TP806=3.4 V.
+Only the first PD controller is populated, as clarified by the user.
+
+MPQ4242GVE-AEC1.pdf, pages 9 and 27:
+NTC trigger 8..12% VCC (typ 10%), recovery 20% or 30% VCC.
+At measured VCC=4.96 V: trigger 0.397..0.595 V (typ 0.496 V);
+recovery 0.992 V or 1.488 V. Both measured NTC pins are above these.
+GPIO1/NTC2 triggers power sharing; GPIO2/NTC can shut down or reduce PD
+power depending on NTC_MODE. These functions depend on GPIO configuration.
+The NTC section does not explicitly establish I2C availability during shutdown;
+we do not rely on that assumption. Measured NTC voltages do not indicate a trip.
+
+Fresh exported netlist:
+TP805 -> IC16 pin20 GPIO1; pull-up R81+R227 = 40k, R82 NTC to GND.
+TP806 -> IC16 pin8 GPIO2; pull-up R83+R84 = 40k, R85 NTC to GND.
+NTCG104LH104JT1S is 100k at 25 C, per TDK:
+https://product.tdk.com/en/search/sensor/ntc/chip-ntc-thermistor/info?part_no=NTCG104LH104JT1S
+Nominal divider at 25 C: 4.96 * 100/(40+100) = 3.543 V.
+This agrees with measured 3.5/3.4 V within temperature/part tolerances.
+
+Note on earlier port0-full-scan/run report: its numeric status legend
+incorrectly said 0=OK. HAL2 actually defines HAL_OK=0xEAEAEAEA (3941264106)
+and HAL_ERROR=0xF5F5F5F5 (4126537205). The comparisons used HAL_OK correctly,
+so the result is unaffected. The current firmware logs status names instead.
+
+FOLLOW-UP: MPQ4242 datasheet page 30, Figure 16 explicitly states
+I2C Still Operates during NTC Shutdown. Thus MPQ4242 NTC shutdown
+does not explain missing address ACK. See ../2026-12-06-capture-analysis/.

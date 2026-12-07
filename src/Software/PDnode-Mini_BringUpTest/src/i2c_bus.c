@@ -132,6 +132,12 @@ hal_status_t i2c_read_reg8(i2c_bus_id_t bus, uint8_t addr7, uint8_t reg, uint8_t
                                 CFG_I2C_TIMEOUT_MS);
 }
 
+hal_status_t i2c_write_reg8(i2c_bus_id_t bus, uint8_t addr7, uint8_t reg, const uint8_t *data, uint32_t len)
+{
+  return HAL_I2C_MASTER_MemWrite(&s_i2c[bus], (uint32_t)addr7 << 1, reg, HAL_I2C_MEM_ADDR_8BIT, data, len,
+                                 CFG_I2C_TIMEOUT_MS);
+}
+
 hal_status_t i2c_read_mem16(i2c_bus_id_t bus, uint8_t addr7, uint16_t mem, uint8_t *data, uint32_t len)
 {
   return HAL_I2C_MASTER_MemRead(&s_i2c[bus], (uint32_t)addr7 << 1, mem, HAL_I2C_MEM_ADDR_16BIT, data, len,

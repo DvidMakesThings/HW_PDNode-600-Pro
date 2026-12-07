@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-12-06T13:54:17.697649+00:00",
+  "status": "ERROR",
+  "elf_sha256": "62ab4d6bb9da5ad95a5cb17c8d666f12c4bbbd2ba9486b99c977b2f3a647a34a",
+  "note": "Port1 only; EN_VBUS override, no OTP or protection writes. ADC is 16-sample averaged; VREF+=3400mV.",
+  "request": 0,
+  "sequence": 1,
+  "result": 2,
+  "before_mv": 308,
+  "after_mv": 341,
+  "count": 0,
+  "restore": 1,
+  "pwr_before": 114,
+  "pwr_after": 114,
+  "samples_mv": [],
+  "samples_status_30_31": [],
+  "error": "Diagnostic rejected/aborted or restoration failed; inspect result fields",
+  "finished_utc": "2026-12-06T13:54:23.195708+00:00"
+}

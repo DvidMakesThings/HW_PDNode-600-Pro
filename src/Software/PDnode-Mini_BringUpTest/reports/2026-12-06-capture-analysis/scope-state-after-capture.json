@@ -1,0 +1,7 @@
+{
+  "g_pd_scope_write_status": "0x00000000",
+  "g_pd_scope_read_status": "0x00000000",
+  "g_pd_scope_enable": "0x00000000",
+  "g_pd_scope_mux_ctrl": "0x00000000",
+  "g_pd_scope_cycles": "0x00000000"
+}

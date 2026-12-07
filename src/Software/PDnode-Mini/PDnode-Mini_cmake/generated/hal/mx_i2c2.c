@@ -43,9 +43,9 @@ hal_smbus_handle_t *mx_i2c2_smbus_init(void)
   /*
     Timing automatically calculated with:
      - I2C2 input clock at 144000000 Hz
-     - I2C clock speed at 1000000 Hz
+     - I2C clock speed at 400000 Hz
   */
-  smbus_config.timing           = 0x20500C16;
+  smbus_config.timing           = 0xC021080D;
   smbus_config.own_address1     = 0 << 1U;
   smbus_config.device_mode      = HAL_SMBUS_PERIPHERAL_MODE_HOST;
   if (HAL_SMBUS_SetConfig(&hI2C2, &smbus_config) != HAL_OK)
@@ -89,11 +89,25 @@ hal_smbus_handle_t *mx_i2c2_smbus_init(void)
     return NULL;
   }
 
+  /* Enable the Event interruption for I2C */
+  HAL_CORTEX_NVIC_SetPriority(I2C2_EV_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_5, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
+  HAL_CORTEX_NVIC_EnableIRQ(I2C2_EV_IRQn);
+
+  /* Enable the Error interruption for I2C */
+  HAL_CORTEX_NVIC_SetPriority(I2C2_ERR_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_5, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
+  HAL_CORTEX_NVIC_EnableIRQ(I2C2_ERR_IRQn);
+
   return &hI2C2;
 }
 
 void mx_i2c2_smbus_deinit(void)
 {
+  /* Disable the Event interruption for I2C */
+  HAL_CORTEX_NVIC_DisableIRQ(I2C2_EV_IRQn);
+
+  /* Disable the Error interruption for I2C */
+  HAL_CORTEX_NVIC_DisableIRQ(I2C2_ERR_IRQn);
+
   (void)HAL_SMBUS_DeInit(&hI2C2);
 
   HAL_RCC_I2C2_Reset();
@@ -107,4 +121,20 @@ void mx_i2c2_smbus_deinit(void)
 hal_smbus_handle_t *mx_i2c2_smbus_gethandle(void)
 {
   return &hI2C2;
+}
+
+/******************************************************************************/
+/*                            I2C2 event interrupt                            */
+/******************************************************************************/
+void I2C2_EV_IRQHandler(void)
+{
+  HAL_SMBUS_EV_IRQHandler(&hI2C2);
+}
+
+/******************************************************************************/
+/*                            I2C2 error interrupt                            */
+/******************************************************************************/
+void I2C2_ERR_IRQHandler(void)
+{
+  HAL_SMBUS_ERR_IRQHandler(&hI2C2);
 }

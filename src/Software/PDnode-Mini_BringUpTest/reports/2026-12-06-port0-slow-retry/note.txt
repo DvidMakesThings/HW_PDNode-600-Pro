@@ -1,0 +1,1 @@
+10 kHz direct ID register retry built successfully. SWD target did not respond at connection; image was not programmed and the 10 kHz test has not run. Waiting for user power confirmation.

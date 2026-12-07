@@ -1,0 +1,77 @@
+PDnode-Mini 1.0.0 - sikeres bring-up, 2026-12-06
+
+A MASODIK UJRAFORRASZTAS/OSSZESZERELES UTANI FUTAS: 9 PASS, 0 FAIL, 0 SKIP.
+Atmel-ICE SWD 100 kHz, STM32C5A3VGT6.
+Firmware feltoltve es az ELF flash szegmensei bajtonkent ellenorizve.
+A panelen Debug build fut. A Release clean build is sikeres.
+Pontos image: tested-firmware.elf/.hex; SHA256 a result.json fajlban.
+
+MPQ4242
+A felhasznalo altal megadott tipus: MPQ4242GVE-0001-AEC1-P.
+Csak az elso PD IC van beultetve: MCP GPB0 EN, TCA9548A csatorna0.
+MCP visszaolvasas: GPIOB 00 -> 01, IODIRB FE, OLATB 01.
+A mux tiltott allapotaban upstream: 20, 50, 70.
+Port0 aktiv: 20, 50, 61, 70. Az uj 61 cim irasra es olvasasra is valaszol.
+MFR_ID=09, DEV_ID=58: MPQ4242 azonositas sikeres.
+A siker a normal, 100 kHz-re konfiguralt hardware I2C uton tortent.
+A GPIO ~10 kHz tartalek probat emiatt a firmware nem futtatta; annak
+hardveres mukodeset ez a PASS nem igazolja.
+A korabbi NACK konkret oka nem bizonyitott. A kommunikacio az ujabb
+kezeles es firmware-ujrainditas utan sikeres; ez nem valasztja szet a
+forrasztas, tapciklus vagy mas allapotvaltozas hatasat.
+
+RESET / EN
+MCP es TCA resetteszt: resetben NACK, felengedes utan ACK, helyes
+alapallapot es regiszter-visszaolvasas. PHY stabil ID valaszt ad.
+PB4/PC13 magas, PB0 alacsony a felengedett resetallapot.
+A korabbi szoftverhiba: EN Hi-Z maradt, mikozben R88 DNP es R89 lehuzo.
+Most a firmware aktiv magasra allitja a GPB0-t, latch-et irva az irany elott.
+Csak port0 scan tortenik 08..77 cimtartomanyban, irasi es olvasasi probaval.
+Minden cim statusa a firmware-report.txt-ben szerepel.
+Teszt utan muxcsatornak kikapcsolva, port1 EN magas; scope mode alapbol off.
+
+FELHASZNALO ALTAL MERT FESZULTSEGEK, KORABBI MERESI ALLAPOT
+TP801 24.01 V, TP809 EN 3.30 V, TP802 VCC 4.96 V.
+TP706 SDA 3.3 V, TP707 SCL 3.3 V.
+TP805 3.5 V, TP806 3.4 V: nem jeleznek NTC-tiltast.
+MPQ adatlap 30. oldal: az I2C NTC shutdown kozben is mukodik.
+
+EGYEB TESZTEK
+MCU, kulso flash, EEPROM, MCP, TCA, PAC1720, PHY, CAN teszt sikeres.
+KSZ8081 addr0 ID=0022:1561, stabil GPIO MDIO olvasas.
+MAC/RMII init=OK; kabel hianyaban link down megfelelo.
+CAN teszt helyi TX/RX visszajelzest lat, nincs masik halozozati csomopont.
+Ez elerhetosegi bring-up, nem PD teljesitmenyterheles vagy Ethernet adatforgalmi teszt.
+
+NYITOTT, A PASS-TOL KULON KEZELENDO TETELEK
+1. Ethernet HAL hardware MDIO tovabbra is hibas ID-t ad (0000:0020),
+   mikozben a fuggetlen GPIO MDIO eszleli a PHY-t. Teljes Ethernet adatforgalom
+   meg nem lett igazolva.
+2. A SC87580Q-ra rajzolt kapcsolas IC16.19 labat NC-nek hagyja.
+   A beultetett MPQ4242 eseten ez ICOMP, az adatlap 470 pF kondenzatort ir elo.
+   HELYESBITES: ebbol nem allapithato meg bizonyitott panelhiba vagy javitasi
+   kotelezettseg. A Southchip replacement application note kifejezetten
+   MPQ4242-kompatibilis PCB layoutot ir le; a panel SC87580Q-ra keszult.
+   A most sikeres I2C is azt mutatja, hogy az ACK hianyat nem lehetett pusztan
+   a hianyzo ICOMP kondenzatorbol levezetni.
+3. A DRC nem jelzett vezeteknelkuli padot, az SDA/SCL labkiosztas megfelel.
+   A teljes PCB 342 egyeb DRC-jelzese nem resze ennek a szuk bring-up feladatnak;
+   nem tortent teljes gyartasi jovahagyas vagy KiCad-forrasmodositas.
+
+ELOZMENYEK ES BIZONYITEK
+../2026-12-06-capture-analysis/: a korabbi MPQ_I2C.csv dekodolasa,
+ACK/NACK abra, PCB IPC-2581/GenCAD export, DRC, labkiosztas es adatlap-ellenorzes.
+A capture a korabbi hibas allapotot mutatja (9 write + 1 read cim-NACK a 61-en).
+../2026-12-06-after-second-rework-repeat/: azonos image ujrainditas utani
+ismetelt futas jelenteset kulon mentjuk.
+
+ISM?TELT ELLEN?RZ?S: ugyanaz az ELF, ?jraprogramoz?s n?lk?l, SYSRESETREQ
+?jraind?t?s ut?n ism?t 9 PASS, 0 FAIL, 0 SKIP. MPQ norm?l hardware I2C-n
+0x61, MFR_ID=09, DEV_ID=58; a lass? tartal?k ?g ism?t nem futott.
+
+ETHERNET MINOSITES HELYESBITESE (2026-12-06):
+A fenti 9 PASS a korabbi firmware laza feltetele szerinti torteneti eredmeny.
+A GPIO MDIO siker nem igazolta a hardveres ETH1 MDIO mukodeset.
+Az uj firmware kizarolag ETH1 hardveres MDIO-val tesztel; GPIO fallback nincs.
+A felhasznalo megerositette: R23 MDIO felhuzo nincs beultetve.
+Uj meres: ../2026-12-06-native-mdio-no-r23/.

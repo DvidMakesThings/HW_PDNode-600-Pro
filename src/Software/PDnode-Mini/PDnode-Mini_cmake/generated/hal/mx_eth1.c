@@ -125,40 +125,16 @@ hal_eth_handle_t *mx_eth1_init(void)
   /**
     [GPIO Pin] ------> [Signal Name]
 
-       PB13    ------>   ETH1_RMII_TX_EN
        PB15    ------>   ETH1_RMII_TXD1
        PB12    ------>   ETH1_RMII_TXD0
+       PB13    ------>   ETH1_RMII_TX_EN
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
   gpio_config.alternate   = HAL_GPIO_AF_10;
-  HAL_GPIO_Init(HAL_GPIOB, HAL_GPIO_PIN_13 | HAL_GPIO_PIN_15 | HAL_GPIO_PIN_12, &gpio_config);
-
-  /**
-    [GPIO Pin] ------> [Signal Name]
-
-       PC1     ------>   ETH1_MDC
-    **/
-  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
-  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
-  gpio_config.pull        = HAL_GPIO_PULL_NO;
-  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
-  gpio_config.alternate   = HAL_GPIO_AF_10;
-  HAL_GPIO_Init(HAL_GPIOC, HAL_GPIO_PIN_1, &gpio_config);
-
-  /**
-    [GPIO Pin] ------> [Signal Name]
-
-       PC4     ------>   ETH1_RMII_RXD0
-    **/
-  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
-  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
-  gpio_config.pull        = HAL_GPIO_PULL_NO;
-  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
-  gpio_config.alternate   = HAL_GPIO_AF_12;
-  HAL_GPIO_Init(HAL_GPIOC, HAL_GPIO_PIN_4, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOB, HAL_GPIO_PIN_15 | HAL_GPIO_PIN_12 | HAL_GPIO_PIN_13, &gpio_config);
 
   /**
     [GPIO Pin] ------> [Signal Name]
@@ -175,6 +151,18 @@ hal_eth_handle_t *mx_eth1_init(void)
   /**
     [GPIO Pin] ------> [Signal Name]
 
+       PC4     ------>   ETH1_RMII_RXD0
+    **/
+  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
+  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
+  gpio_config.pull        = HAL_GPIO_PULL_NO;
+  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
+  gpio_config.alternate   = HAL_GPIO_AF_12;
+  HAL_GPIO_Init(HAL_GPIOC, HAL_GPIO_PIN_4, &gpio_config);
+
+  /**
+    [GPIO Pin] ------> [Signal Name]
+
        PA1     ------>   ETH1_RMII_REF_CLK
        PA7     ------>   ETH1_RMII_CRS_DV
        PA2     ------>   ETH1_MDIO
@@ -185,6 +173,18 @@ hal_eth_handle_t *mx_eth1_init(void)
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
   gpio_config.alternate   = HAL_GPIO_AF_10;
   HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_1 | HAL_GPIO_PIN_7 | HAL_GPIO_PIN_2, &gpio_config);
+
+  /**
+    [GPIO Pin] ------> [Signal Name]
+
+       PC1     ------>   ETH1_MDC
+    **/
+  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
+  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
+  gpio_config.pull        = HAL_GPIO_PULL_NO;
+  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
+  gpio_config.alternate   = HAL_GPIO_AF_10;
+  HAL_GPIO_Init(HAL_GPIOC, HAL_GPIO_PIN_1, &gpio_config);
 
   /**
     [GPIO Pin] ------> [Signal Name]
@@ -229,7 +229,7 @@ hal_eth_handle_t *mx_eth1_init(void)
   eth_mac_config.link_config.speed        = HAL_ETH_MAC_SPEED_100M;
   eth_mac_config.link_config.duplex_mode  = HAL_ETH_MAC_FULL_DUPLEX_MODE;
   /* Set the Ethernet MAC Loopback Mode */
-  eth_mac_config.loopback_mode            = HAL_ETH_MAC_LOOPBACK_ENABLE;
+  eth_mac_config.loopback_mode            = HAL_ETH_MAC_LOOPBACK_DISABLE;
 
   /*
    * Call the Ethernet HAL API HAL_ETH_MAC_SetConfig() to set the Peripheral's
@@ -301,11 +301,20 @@ hal_eth_handle_t *mx_eth1_init(void)
     return NULL;
   }
 
+  /****************************************************************************/
+  /* Configuration of NVIC                                                    */
+  /****************************************************************************/
+  HAL_CORTEX_NVIC_SetPriority(ETH1_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_5, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
+  HAL_CORTEX_NVIC_EnableIRQ(ETH1_IRQn);
+
   return &hETH1;
 }
 
 void mx_eth1_deinit(void)
 {
+  /* Disable the ETH Global interrupt */
+  HAL_CORTEX_NVIC_DisableIRQ(ETH1_IRQn);
+
   /* Deinitialize the ETH peripheral */
   (void)HAL_ETH_DeInit(&hETH1);
 
@@ -325,4 +334,13 @@ void mx_eth1_deinit(void)
 hal_eth_handle_t *mx_eth1_gethandle(void)
 {
   return &hETH1;
+}
+
+/******************************************************************************/
+/*                             Ethernet interrupt                             */
+/******************************************************************************/
+
+void ETH1_IRQHandler(void)
+{
+  HAL_ETH_IRQHandler(&hETH1);
 }

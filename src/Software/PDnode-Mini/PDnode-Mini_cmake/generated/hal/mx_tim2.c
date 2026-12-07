@@ -41,11 +41,11 @@ hal_tim_handle_t *mx_tim2_init(void)
 
   /* Timer configuration to reach the output frequency at 0 Hz */
   hal_tim_config_t config;
+  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
   config.prescaler              = 0;
   config.counter_mode           = HAL_TIM_COUNTER_UP;
   config.period                 = 0xFFFFFFFF;
   config.repetition_counter     = 0;
-  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
   if (HAL_TIM_SetConfig(&hTIM2, &config) != HAL_OK)
   {
     return NULL;
@@ -87,7 +87,7 @@ hal_tim_handle_t *mx_tim2_init(void)
   {
     return NULL;
   }
-  /* Master Mode Configuration */
+
   /* ### TIM2 GPIO Configuration ########################### */
   /* GPIO Clocks activation */
   HAL_RCC_GPIOA_EnableClock();
@@ -95,16 +95,16 @@ hal_tim_handle_t *mx_tim2_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA8     ------>   TIM2_CH4   ------>  HEARTBEAT
+       PA8     ------>   TIM2_CH4
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_14;
-  HAL_GPIO_Init(HEARTBEAT_PORT, HEARTBEAT_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_8, &gpio_config);
 
   return &hTIM2;
 }
@@ -118,7 +118,7 @@ void mx_tim2_deinit(void)
   HAL_RCC_TIM2_Reset();
 
   /* De-initialize all GPIOA pins associated with TIM2 */
-  HAL_GPIO_DeInit(HEARTBEAT_PORT, HEARTBEAT_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_8);
 }
 
 hal_tim_handle_t *mx_tim2_gethandle(void)

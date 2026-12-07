@@ -1,0 +1,125 @@
+2026-12-06 12:59:00,594 INFO Target type is stm32c5a3vgt6
+2026-12-06 12:59:00,746 ERROR Error while running debug sequence 'DebugPortSetup' (core Cortex-M33): SWD/JTAG communication failure (No ACK); check USB cable, reduce debugger clock
+2026-12-06 12:59:00,748 ERROR Bring-up did not complete
+Traceback (most recent call last):
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\probe\cmsis_dap_probe.py", line 548, in read_dp_result_callback
+    value = result()
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\probe\pydapaccess\dap_access_cmsis_dap.py", line 1082, in read_reg_cb
+    res = transfer.get_result()
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\probe\pydapaccess\dap_access_cmsis_dap.py", line 161, in get_result
+    self.daplink.flush()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\utility\concurrency.py", line 29, in _locking
+    return func(self, *args, **kwargs)
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\probe\pydapaccess\dap_access_cmsis_dap.py", line 887, in flush
+    self._read_packet()
+    ~~~~~~~~~~~~~~~~~^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\utility\concurrency.py", line 29, in _locking
+    return func(self, *args, **kwargs)
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\probe\pydapaccess\dap_access_cmsis_dap.py", line 1168, in _read_packet
+    decoded_data = cmd.decode_data(raw_data)
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\probe\pydapaccess\dap_access_cmsis_dap.py", line 484, in decode_data
+    data = self._decode_transfer_block_data(data)
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\probe\pydapaccess\dap_access_cmsis_dap.py", line 453, in _decode_transfer_block_data
+    self._check_response(data[3])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\probe\pydapaccess\dap_access_cmsis_dap.py", line 372, in _check_response
+    raise DAPAccessIntf.TransferError("SWD/JTAG communication failure (No ACK); " \
+                                      "check USB cable, reduce debugger clock")
+pyocd.probe.pydapaccess.dap_access_api.DAPAccessIntf.TransferError: SWD/JTAG communication failure (No ACK); check USB cable, reduce debugger clock
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\coresight\dap.py", line 473, in _connect
+    if not self.connect_debug_port_hook():
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\coresight\dap.py", line 452, in connect_debug_port_hook
+    return cst.call_pre_discovery_debug_sequence('DebugPortSetup')
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\coresight\coresight_target.py", line 189, in call_pre_discovery_debug_sequence
+    self.debug_sequence_delegate.run_sequence(sequence, pname=pcore_pname)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\target\pack\pack_target.py", line 320, in run_sequence
+    executed_scope = seq.execute(context)
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\debug\sequences\sequences.py", line 460, in execute
+    self._execute_children(context)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\debug\sequences\sequences.py", line 313, in _execute_children
+    cast(DebugSequenceNode, node).execute(context)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\debug\sequences\sequences.py", line 523, in execute
+    self._execute_children(context)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\debug\sequences\sequences.py", line 313, in _execute_children
+    cast(DebugSequenceNode, node).execute(context)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\debug\sequences\sequences.py", line 571, in execute
+    interp.execute()
+    ~~~~~~~~~~~~~~^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\debug\sequences\sequences.py", line 1041, in execute
+    return visitor.visit(self._tree)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\lark\visitors.py", line 423, in visit
+    return self._visit_tree(tree)
+           ~~~~~~~~~~~~~~~~^^^^^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\lark\visitors.py", line 431, in _visit_tree
+    return f(tree)
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\debug\sequences\sequences.py", line 854, in start
+    values = self.visit_children(tree)
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\lark\visitors.py", line 434, in visit_children
+    return [self._visit_tree(child) if isinstance(child, Tree) else child
+            ~~~~~~~~~~~~~~~~^^^^^^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\lark\visitors.py", line 431, in _visit_tree
+    return f(tree)
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\debug\sequences\sequences.py", line 899, in expr_stmt
+    values = self.visit_children(tree)
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\lark\visitors.py", line 434, in visit_children
+    return [self._visit_tree(child) if isinstance(child, Tree) else child
+            ~~~~~~~~~~~~~~~~^^^^^^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\lark\visitors.py", line 431, in _visit_tree
+    return f(tree)
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\debug\sequences\sequences.py", line 965, in fncall
+    result = impl(*fn_args)
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\debug\sequences\functions.py", line 415, in readdp
+    return self._get_dp(True).read_dp(addr)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\coresight\dap.py", line 839, in read_dp
+    return read_dp_cb()
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\coresight\dap.py", line 827, in read_dp_cb
+    result = result_cb()
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\probe\cmsis_dap_probe.py", line 553, in read_dp_result_callback
+    raise self._convert_exception(error) from error
+pyocd.core.exceptions.TransferError: Error while running debug sequence 'DebugPortSetup' (core Cortex-M33): SWD/JTAG communication failure (No ACK); check USB cable, reduce debugger clock
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\scripts\bringup.py", line 61, in main
+    with session:
+         ^^^^^^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\core\session.py", line 512, in __enter__
+    self.open()
+    ~~~~~~~~~^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\core\session.py", line 689, in open
+    self._board.init()
+    ~~~~~~~~~~~~~~~~^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\board\board.py", line 152, in init
+    self.target.init()
+    ~~~~~~~~~~~~~~~~^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\coresight\coresight_target.py", line 132, in init
+    super().init()
+    ~~~~~~~~~~~~^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\core\soc_target.py", line 174, in init
+    seq.invoke()
+    ~~~~~~~~~~^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\utility\sequencer.py", line 213, in invoke
+    resultSequence.invoke()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\utility\sequencer.py", line 208, in invoke
+    resultSequence = call()
+  File "G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\.venv\Lib\site-packages\pyocd\coresight\dap.py", line 481, in _connect
+    raise exceptions.Error(
+        "Target not detected. Check connection to target. Potentially reduce debug clock.") from err
+pyocd.core.exceptions.Error: Target not detected. Check connection to target. Potentially reduce debug clock.
+2026-12-06 12:59:00,754 INFO Result: ERROR; saved to G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\reports\2026-12-06-port0-slow-retry

@@ -39,7 +39,7 @@
 #define configPROTECTED_KERNEL_OBJECT_POOL_SIZE       10U
 #define configSYSTEM_CALL_STACK_SIZE                  128U
 
-#define configENABLE_FPU                              0U
+#define configENABLE_FPU                              1U
 #define configUSE_TICKLESS_IDLE                       0U
 #define configUSE_PREEMPTION                          1U
 #define configUSE_TIME_SLICING                        1U
@@ -52,7 +52,7 @@
 #define configUSE_QUEUE_SETS                          1U
 #define configQUEUE_REGISTRY_SIZE                     8U
 #define configUSE_EVENT_GROUPS                        1U
-#define configUSE_STREAM_BUFFERS                      0U
+#define configUSE_STREAM_BUFFERS                      1U
 #define configUSE_TIMERS                              1U
 #define configTIMER_TASK_PRIORITY                     2U
 #define configTIMER_QUEUE_LENGTH                      10U
@@ -68,7 +68,7 @@
 #define configRECORD_STACK_HIGH_ADDRESS               0U
 #define configNUM_THREAD_LOCAL_STORAGE_POINTERS       5U
 #define configKERNEL_PROVIDED_STATIC_MEMORY           1U
-#define configUSE_TRACE_FACILITY                      0U
+#define configUSE_TRACE_FACILITY                      1U
 #define configUSE_NEWLIB_REENTRANT                    0U
 
 /* Clock and tick configuration definitions. */
@@ -88,9 +88,9 @@ PRIORITY THAN THIS! (higher priorities are lower numeric values). */
 #define configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY  5U
 
 /* Memory allocation related definitions. */
-#define configSUPPORT_STATIC_ALLOCATION               0U
+#define configSUPPORT_STATIC_ALLOCATION               1U
 #define configSUPPORT_DYNAMIC_ALLOCATION              1U
-#define configTOTAL_HEAP_SIZE                         (size_t)8192U
+#define configTOTAL_HEAP_SIZE                         (size_t)98304U
 #define configAPPLICATION_ALLOCATED_HEAP              0U
 #define configSTACK_ALLOCATION_FROM_SEPARATE_HEAP     0U
 #define configHEAP_CLEAR_MEMORY_ON_FREE               0U
@@ -116,14 +116,14 @@ PRIORITY THAN THIS! (higher priorities are lower numeric values). */
 
 #define INCLUDE_xQueueGetMutexHolder                  1U
 #define INCLUDE_xSemaphoreGetMutexHolder              1U
-#define INCLUDE_xEventGroupSetBitFromISR              0U
+#define INCLUDE_xEventGroupSetBitFromISR              1U
 #define INCLUDE_xTimerPendFunctionCall                1U
 
 /* Hook and callback function related definitions. */
 #define configUSE_IDLE_HOOK                           0U
 #define configUSE_TICK_HOOK                           0U
-#define configCHECK_FOR_STACK_OVERFLOW                0U
-#define configUSE_MALLOC_FAILED_HOOK                  0U
+#define configCHECK_FOR_STACK_OVERFLOW                2U
+#define configUSE_MALLOC_FAILED_HOOK                  1U
 #define configUSE_DAEMON_TASK_STARTUP_HOOK            0U
 #define configUSE_SB_COMPLETED_CALLBACK               0U
 

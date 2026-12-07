@@ -136,8 +136,8 @@ and for TIMEOUTA and TIMEOUTB.
 
 #define I2C_VALID_TIMING_NBR_MAX               (128U)
 
-#define I2C_ANALOG_FILTER_DELAY_MIN            (50.0)       /* ns */
-#define I2C_ANALOG_FILTER_DELAY_MAX            (260.0)      /* ns */
+#define I2C_ANALOG_FILTER_DELAY_MIN            (50U)        /* ns */
+#define I2C_ANALOG_FILTER_DELAY_MAX            (260U)       /* ns */
 
 #define I2C_DIGITAL_FILTER_COEF                (0U)
 
@@ -146,6 +146,9 @@ and for TIMEOUTA and TIMEOUTB.
 #define I2C_SDADEL_MAX                         (16U)
 #define I2C_SCLH_MAX                           (256U)
 #define I2C_SCLL_MAX                           (256U)
+#define I2C_TIMEOUT_MAX                        (0xFFFU)
+#define I2C_TIMEOUTA_CLOCK_DIVIDER             (2048U)
+#define I2C_TIMEOUTA_IDLE_DIVIDER              (4U)
 
 #define SMBUS_IDLE_TIMEOUT_MIN                 (25000000UL) /* ns */
 #define SMBUS_IDLE_TIMEOUT_MAX                 (35000000UL) /* ns */
@@ -162,13 +165,6 @@ and for TIMEOUTA and TIMEOUTB.
 /** @defgroup I2C_Private_Macros I2C Private Macros
   * @{
   */
-
-/** @brief  Rounds the given number to the nearest multiple of the divisor.
-  * @param  x The number to be rounded.
-  * @param  d The divisor used for rounding.
-  * @return The rounded number.
-  */
-#define DIV_ROUND_CLOSEST(x, d)   (((x) + ((d) / 2.0)) / (d))
 
 /**
   * @}
@@ -280,6 +276,8 @@ static uint32_t I2C_Compute_SCLL_SCLH(const stm32_utils_i2c_timing_advanced_conf
 static stm32_utils_i2c_status_t I2C_Compute_PRESC_SCLDEL_SDADEL(const stm32_utils_i2c_timing_advanced_config_t
                                                                 *p_config,
                                                                 uint32_t i2c_speed);
+static uint32_t I2C_BuildTimingRegister(const i2c_timings_t *p_timing);
+static uint32_t I2C_ComputeTimeoutRegister(uint32_t timeout_ns, uint32_t clock_src_freq_hz, uint32_t clock_divider);
 /**
   * @}
   */
@@ -307,11 +305,14 @@ stm32_utils_i2c_status_t STM32_UTILS_I2C_ComputeTimingBasic(const stm32_utils_i2
 
   i2c_valid_timing_nbr = 0U;
 
-  if ((p_config->clock_src_freq_hz != 0U) && (p_config->i2c_freq_hz != 0U))
+  if ((p_config != NULL)
+      && (p_output_timing_reg != NULL)
+      && (p_config->clock_src_freq_hz != 0U)
+      && (p_config->i2c_freq_hz != 0U))
   {
     for (uint32_t speed = 0U; speed <= I2C_SPEED_FREQ_FAST_PLUS; speed++)
     {
-      if ((p_config->i2c_freq_hz >= i2c_charac[speed].freq_min) \
+      if ((p_config->i2c_freq_hz >= i2c_charac[speed].freq_min)
           && (p_config->i2c_freq_hz <= i2c_charac[speed].freq_max))
       {
         p_advanced_config.clock_src_freq_hz = p_config->clock_src_freq_hz;
@@ -330,11 +331,7 @@ stm32_utils_i2c_status_t STM32_UTILS_I2C_ComputeTimingBasic(const stm32_utils_i2
 
         if (idx < I2C_VALID_TIMING_NBR_MAX)
         {
-          *p_output_timing_reg = ((i2c_valid_timing[idx].presc   & 0x0FUL) << 28U) | \
-                                 ((i2c_valid_timing[idx].tscldel & 0x0FUL) << 20U) | \
-                                 ((i2c_valid_timing[idx].tsdadel & 0x0FUL) << 16U) | \
-                                 ((i2c_valid_timing[idx].sclh    & 0xFFUL) << 8U)  | \
-                                 (i2c_valid_timing[idx].scll     & 0xFFUL);
+          *p_output_timing_reg = I2C_BuildTimingRegister(&i2c_valid_timing[idx]);
 
           status = STM32_UTILS_I2C_OK;
         }
@@ -364,11 +361,14 @@ stm32_utils_i2c_status_t STM32_UTILS_I2C_ComputeTimingAdvanced(const stm32_utils
 
   i2c_valid_timing_nbr = 0U;
 
-  if ((p_config->clock_src_freq_hz != 0U) && (p_config->i2c_freq_hz != 0U))
+  if ((p_config != NULL)
+      && (p_output_timing_reg != NULL)
+      && (p_config->clock_src_freq_hz != 0U)
+      && (p_config->i2c_freq_hz != 0U))
   {
-    for (uint32_t speed = 0U; speed <= (uint32_t)I2C_SPEED_FREQ_FAST_PLUS; speed++)
+    for (uint32_t speed = 0U; speed <= I2C_SPEED_FREQ_FAST_PLUS; speed++)
     {
-      if ((p_config->i2c_freq_hz >= i2c_charac[speed].freq_min) \
+      if ((p_config->i2c_freq_hz >= i2c_charac[speed].freq_min)
           && (p_config->i2c_freq_hz <= i2c_charac[speed].freq_max))
       {
         if (I2C_Compute_PRESC_SCLDEL_SDADEL(p_config, speed) != STM32_UTILS_I2C_OK)
@@ -380,11 +380,7 @@ stm32_utils_i2c_status_t STM32_UTILS_I2C_ComputeTimingAdvanced(const stm32_utils
 
         if (idx < I2C_VALID_TIMING_NBR_MAX)
         {
-          *p_output_timing_reg = ((i2c_valid_timing[idx].presc   & 0x0FUL) << 28U) | \
-                                 ((i2c_valid_timing[idx].tscldel & 0x0FUL) << 20U) | \
-                                 ((i2c_valid_timing[idx].tsdadel & 0x0FUL) << 16U) | \
-                                 ((i2c_valid_timing[idx].sclh    & 0xFFUL) << 8U)  | \
-                                 (i2c_valid_timing[idx].scll     & 0xFFUL);
+          *p_output_timing_reg = I2C_BuildTimingRegister(&i2c_valid_timing[idx]);
 
           status = STM32_UTILS_I2C_OK;
         }
@@ -411,42 +407,33 @@ stm32_utils_i2c_status_t STM32_UTILS_I2C_ComputeTimingAdvanced(const stm32_utils
 stm32_utils_i2c_status_t STM32_UTILS_I2C_CompTimeoutA(const stm32_utils_i2c_timeouta_config_t *p_config,
                                                       uint32_t *p_output_timeout_reg)
 {
-  double_t ti2cclk;
-  double_t timeout_reg;
   stm32_utils_i2c_status_t status = STM32_UTILS_I2C_INVALID_PARAM;
 
-  if (p_config != NULL)
+  if ((p_config != NULL) && (p_output_timeout_reg != NULL) && (p_config->clock_src_freq_hz != 0U))
   {
-    if (p_config->clock_src_freq_hz != 0U)
-    {
-      uint32_t timeout_ns = p_config->timeout_ns;
-      ti2cclk = (double_t)SEC2NSEC / (double_t)p_config->clock_src_freq_hz;
-      if (ti2cclk > 0.0)
-      {
-        if (p_config->timeouta_mode == STM32_UTILS_I2C_TIMEOUTA_SDA_SCL_HIGH)
-        {
-          /* Compute the p_output_timeout_reg value based on Reference manual formula:
-             tIDLE= (TIMEOUTA + 1) x 4 x tI2CCLK */
-          timeout_reg = DIV_ROUND_CLOSEST((double_t)timeout_ns, (ti2cclk * 4.0)) - 1.0;
-          *p_output_timeout_reg = (uint32_t)timeout_reg;
-          if (*p_output_timeout_reg <= 0xFFFU)
-          {
-            status = STM32_UTILS_I2C_OK;
-          }
-        }
-        else
-        {
-          if ((timeout_ns <= SMBUS_IDLE_TIMEOUT_MAX) && (timeout_ns >= SMBUS_IDLE_TIMEOUT_MIN))
-          {
-            /* Compute the p_output_timeout_reg value based on Reference manual formula:
-               tTIMEOUT= (TIMEOUTA + 1) x 2048 x tI2CCLK */
-            timeout_reg = DIV_ROUND_CLOSEST((double_t)timeout_ns, (ti2cclk * 2048.0)) - 1.0;
-            *p_output_timeout_reg = (uint32_t)timeout_reg;
+    uint32_t timeout_ns = p_config->timeout_ns;
 
-            status = STM32_UTILS_I2C_OK;
-          }
-        }
+    if (p_config->timeouta_mode == STM32_UTILS_I2C_TIMEOUTA_SDA_SCL_HIGH)
+    {
+      *p_output_timeout_reg = I2C_ComputeTimeoutRegister(timeout_ns, p_config->clock_src_freq_hz,
+                                                         I2C_TIMEOUTA_IDLE_DIVIDER);
+      if (*p_output_timeout_reg <= I2C_TIMEOUT_MAX)
+      {
+        status = STM32_UTILS_I2C_OK;
       }
+    }
+    else if ((timeout_ns <= SMBUS_IDLE_TIMEOUT_MAX) && (timeout_ns >= SMBUS_IDLE_TIMEOUT_MIN))
+    {
+      *p_output_timeout_reg = I2C_ComputeTimeoutRegister(timeout_ns, p_config->clock_src_freq_hz,
+                                                         I2C_TIMEOUTA_CLOCK_DIVIDER);
+      if (*p_output_timeout_reg <= I2C_TIMEOUT_MAX)
+      {
+        status = STM32_UTILS_I2C_OK;
+      }
+    }
+    else
+    {
+      /* Do nothing */
     }
   }
   return status;
@@ -464,41 +451,24 @@ stm32_utils_i2c_status_t STM32_UTILS_I2C_CompTimeoutA(const stm32_utils_i2c_time
 stm32_utils_i2c_status_t STM32_UTILS_I2C_CompTimeoutB(const stm32_utils_i2c_timeoutb_config_t *p_config,
                                                       uint32_t *p_output_timeout_reg)
 {
-  double_t ti2cclk;
-  double_t timeout_reg;
   stm32_utils_i2c_status_t status = STM32_UTILS_I2C_INVALID_PARAM;
-  if (p_config != NULL)
+
+  if ((p_config != NULL) && (p_output_timeout_reg != NULL) && (p_config->clock_src_freq_hz != 0U))
   {
-    if (p_config->clock_src_freq_hz != 0U)
+    uint32_t timeout_ns = p_config->timeout_ns;
+    uint32_t timeout_max = SMBUS_MASTER_EXT_LOW_TIMEOUT_MAX;
+
+    if (p_config->device_mode == STM32_UTILS_I2C_SLAVE_MODE)
     {
-      uint32_t timeout_ns = p_config->timeout_ns;
-      ti2cclk = (double_t)SEC2NSEC / (double_t)p_config->clock_src_freq_hz;
-      if (ti2cclk > 0.0)
+      timeout_max = SMBUS_SLAVE_EXT_LOW_TIMEOUT_MAX;
+    }
+
+    if (timeout_ns <= timeout_max)
+    {
+      *p_output_timeout_reg = I2C_ComputeTimeoutRegister(timeout_ns, p_config->clock_src_freq_hz, 2048U);
+      if (*p_output_timeout_reg <= I2C_TIMEOUT_MAX)
       {
-        if (p_config->device_mode == STM32_UTILS_I2C_SLAVE_MODE)
-        {
-          if (timeout_ns <= SMBUS_SLAVE_EXT_LOW_TIMEOUT_MAX)
-          {
-            /* Compute the p_output_timeout_reg value based on Reference manual formula:
-               tLOW:SEXT= (TIMEOUTB + 1) x 2048 x tI2CCLK */
-            timeout_reg = DIV_ROUND_CLOSEST((double_t)timeout_ns, (ti2cclk * 2048.0)) - 1.0;
-            *p_output_timeout_reg = (uint32_t)timeout_reg;
-
-            status = STM32_UTILS_I2C_OK;
-          }
-        }
-        else
-        {
-          if (timeout_ns <= SMBUS_MASTER_EXT_LOW_TIMEOUT_MAX)
-          {
-            /* Compute the p_output_timeout_reg value based on Reference manual formula:
-               tLOW:MEXT= (TIMEOUTB + 1) x 2048 x tI2CCLK */
-            timeout_reg = DIV_ROUND_CLOSEST((double_t)timeout_ns, (ti2cclk * 2048.0)) - 1.0;
-            *p_output_timeout_reg = (uint32_t)timeout_reg;
-
-            status = STM32_UTILS_I2C_OK;
-          }
-        }
+        status = STM32_UTILS_I2C_OK;
       }
     }
   }
@@ -510,6 +480,28 @@ stm32_utils_i2c_status_t STM32_UTILS_I2C_CompTimeoutB(const stm32_utils_i2c_time
   */
 
 /* Private functions ---------------------------------------------------------*/
+static uint32_t I2C_BuildTimingRegister(const i2c_timings_t *p_timing)
+{
+  return ((p_timing->presc   & 0x0FUL) << 28U) |
+         ((p_timing->tscldel & 0x0FUL) << 20U) |
+         ((p_timing->tsdadel & 0x0FUL) << 16U) |
+         ((p_timing->sclh    & 0xFFUL) << 8U) |
+         (p_timing->scll     & 0xFFUL);
+}
+
+static uint32_t I2C_ComputeTimeoutRegister(uint32_t timeout_ns, uint32_t clock_src_freq_hz, uint32_t clock_divider)
+{
+  uint64_t denominator = SEC2NSEC;
+  uint64_t numerator = timeout_ns;
+
+  denominator *= clock_divider;
+  numerator *= clock_src_freq_hz;
+  numerator += denominator / 2U;
+  numerator /= denominator;
+
+  return (numerator > 0U) ? (uint32_t)(numerator - 1U) : UINT32_MAX;
+}
+
 /**
   * @brief  Compute PRESC, SCLDEL, and SDADEL.
   * @param  p_config Pointer to a @ref stm32_utils_i2c_timing_advanced_config_t structure containing the timing
@@ -524,17 +516,20 @@ static stm32_utils_i2c_status_t I2C_Compute_PRESC_SCLDEL_SDADEL(const stm32_util
 {
   stm32_utils_i2c_status_t status = STM32_UTILS_I2C_ERROR;
   uint32_t prev_presc = I2C_PRESC_MAX;
-  double_t ti2cclk;
-  double_t tsdadel_min;
-  double_t tsdadel_max;
-  double_t tscldel_min;
-  double_t tafdel_min;
-  double_t tafdel_max;
+  uint64_t clock_src_freq_hz = p_config->clock_src_freq_hz;
+  uint64_t trise_ns = p_config->trise_ns;
+  uint64_t tfall_ns = p_config->tfall_ns;
+  uint64_t dnf = p_config->dnf;
+  uint64_t tafdel_min;
+  uint64_t tafdel_max;
+  int64_t dnf_num;
+  int64_t tsdadel_min_num;
+  int64_t tsdadel_max_num;
+  uint64_t tscldel_min_num;
 
-  ti2cclk = (double_t)SEC2NSEC / (double_t)p_config->clock_src_freq_hz;
-
-  tafdel_min = (p_config->af == STM32_UTILS_I2C_ANALOG_FILTER_ENABLED) ? I2C_ANALOG_FILTER_DELAY_MIN : 0.0;
-  tafdel_max = (p_config->af == STM32_UTILS_I2C_ANALOG_FILTER_ENABLED) ? I2C_ANALOG_FILTER_DELAY_MAX : 0.0;
+  tafdel_min = (p_config->af == STM32_UTILS_I2C_ANALOG_FILTER_ENABLED) ? I2C_ANALOG_FILTER_DELAY_MIN : 0U;
+  tafdel_max = (p_config->af == STM32_UTILS_I2C_ANALOG_FILTER_ENABLED) ? I2C_ANALOG_FILTER_DELAY_MAX : 0U;
+  dnf_num = (int64_t)dnf;
 
   /**
     * tDNF = DNF x tI2CCLK
@@ -543,24 +538,26 @@ static stm32_utils_i2c_status_t I2C_Compute_PRESC_SCLDEL_SDADEL(const stm32_util
     * SDADEL <= {tVD;DAT(max) - tr - tAF(max) - tDNF- [4 x tI2CCLK]} / {tPRESC}.
     */
 
-  tsdadel_min = (double_t)p_config->tfall_ns + (double_t)i2c_charac[i2c_speed].hddat_min -
-                tafdel_min - (((double_t)p_config->dnf + 3.0) * ti2cclk);
+  tsdadel_min_num = (((int64_t)tfall_ns + (int64_t)i2c_charac[i2c_speed].hddat_min - (int64_t)tafdel_min) *
+                     (int64_t)clock_src_freq_hz) -
+                    ((dnf_num + 3) * (int64_t)SEC2NSEC);
 
-  tsdadel_max = (double_t)i2c_charac[i2c_speed].vddat_max - (double_t)p_config->trise_ns -
-                tafdel_max - (((double_t)p_config->dnf + 4.0) * ti2cclk);
+  tsdadel_max_num = (((int64_t)i2c_charac[i2c_speed].vddat_max - (int64_t)trise_ns - (int64_t)tafdel_max) *
+                     (int64_t)clock_src_freq_hz) -
+                    ((dnf_num + 4) * (int64_t)SEC2NSEC);
 
 
   /* {[tr+ tSU;DAT(min)] / [tPRESC]} - 1 <= SCLDEL */
-  tscldel_min = (double_t)p_config->trise_ns + (double_t)i2c_charac[i2c_speed].sudat_min;
+  tscldel_min_num = (trise_ns + i2c_charac[i2c_speed].sudat_min) * clock_src_freq_hz;
 
-  if (tsdadel_min <= 0.0)
+  if (tsdadel_min_num < 0)
   {
-    tsdadel_min = 0.0;
+    tsdadel_min_num = 0;
   }
 
-  if (tsdadel_max <= 0.0)
+  if (tsdadel_max_num < 0)
   {
-    tsdadel_max = 0.0;
+    tsdadel_max_num = 0;
   }
 
   for (uint32_t presc = 0U; presc < I2C_PRESC_MAX; presc++)
@@ -568,16 +565,20 @@ static stm32_utils_i2c_status_t I2C_Compute_PRESC_SCLDEL_SDADEL(const stm32_util
     for (uint32_t scldel = 0U; scldel < I2C_SCLDEL_MAX; scldel++)
     {
       /* TSCLDEL = (SCLDEL+1) * (PRESC + 1) * TI2CCLK */
-      double_t tscldel = ((double_t)scldel + 1.0) * ((double_t)presc + 1.0) * ti2cclk;
+      uint64_t scldel_num = (uint64_t)scldel + 1U;
+      uint64_t presc_num = (uint64_t)presc + 1U;
+      uint64_t tscldel_num = (scldel_num * presc_num) * (uint64_t)SEC2NSEC;
 
-      if (tscldel >= tscldel_min)
+      if (tscldel_num >= tscldel_min_num)
       {
         for (uint32_t sdadel = 0U; sdadel < I2C_SDADEL_MAX; sdadel++)
         {
           /* TSDADEL = SDADEL * (PRESC + 1) * TI2CCLK */
-          double_t tsdadel = ((double_t)sdadel * ((double_t)presc + 1.0)) * ti2cclk;
+          uint64_t sdadel_num = (uint64_t)sdadel;
+          uint64_t tsdadel_num = (sdadel_num * presc_num) * (uint64_t)SEC2NSEC;
 
-          if ((tsdadel >= tsdadel_min) && (tsdadel <= tsdadel_max))
+          if (((int64_t)tsdadel_num >= tsdadel_min_num)
+              && ((int64_t)tsdadel_num <= tsdadel_max_num))
           {
             if (presc != prev_presc)
             {
@@ -616,68 +617,60 @@ static stm32_utils_i2c_status_t I2C_Compute_PRESC_SCLDEL_SDADEL(const stm32_util
 static uint32_t I2C_Compute_SCLL_SCLH(const stm32_utils_i2c_timing_advanced_config_t *p_config, uint32_t i2c_speed)
 {
   uint32_t ret = 0xAAAAAAAAU;
-  double_t ti2cclk;
-  double_t ti2cspeed;
-  double_t prev_error;
-  double_t dnf_delay;
-  double_t clk_min;
-  double_t clk_max;
-  double_t tafdel_min;
-  uint32_t tmp;
+  uint64_t clock_src_freq_hz = p_config->clock_src_freq_hz;
+  uint64_t i2c_freq_hz = p_config->i2c_freq_hz;
+  uint64_t trise_ns = p_config->trise_ns;
+  uint64_t tfall_ns = p_config->tfall_ns;
+  uint64_t dnf = p_config->dnf;
+  uint64_t tafdel_min;
+  uint64_t previous_error = ((uint64_t)SEC2NSEC * clock_src_freq_hz);
 
-  tmp = SEC2NSEC / p_config->clock_src_freq_hz;
-  ti2cclk = (double_t)tmp;
-  tmp = SEC2NSEC / p_config->i2c_freq_hz;
-  ti2cspeed = (double_t)tmp;
-
-  tafdel_min = (p_config->af == STM32_UTILS_I2C_ANALOG_FILTER_ENABLED) ? I2C_ANALOG_FILTER_DELAY_MIN : 0.0;
-
-  /* tDNF = DNF x tI2CCLK */
-  dnf_delay = (double_t)p_config->dnf * ti2cclk;
-
-  tmp = SEC2NSEC / i2c_charac[i2c_speed].freq_min;
-  clk_max = (double_t)tmp;
-  tmp = SEC2NSEC / i2c_charac[i2c_speed].freq_max;
-  clk_min = (double_t)tmp;
-
-  prev_error = ti2cspeed;
+  tafdel_min = (p_config->af == STM32_UTILS_I2C_ANALOG_FILTER_ENABLED) ? I2C_ANALOG_FILTER_DELAY_MIN : 0U;
 
   for (uint32_t count = 0U; count < i2c_valid_timing_nbr; count++)
   {
     /* tPRESC = (PRESC+1) x tI2CCLK*/
-    double_t tpresc = ((double_t)i2c_valid_timing[count].presc + 1.0) * ti2cclk;
-
     for (uint32_t scll = 0U; scll < I2C_SCLL_MAX; scll++)
     {
       /* tLOW(min) <= tAF(min) + tDNF + 2 x tI2CCLK + [(SCLL + 1) x tPRESC ] */
-      double_t tscl_l = tafdel_min + dnf_delay + (2.0 * ti2cclk) + (((double_t)scll + 1.0) * tpresc);
+      uint64_t scll_num = (uint64_t)scll + 1U;
+      uint64_t timing_presc_num = (uint64_t)i2c_valid_timing[count].presc + 1U;
+      uint64_t scll_presc_num = scll_num * timing_presc_num;
+      uint64_t tscl_l_num = (tafdel_min * clock_src_freq_hz) +
+                            ((dnf + 2U + scll_presc_num) * (uint64_t)SEC2NSEC);
 
       /* The I2CCLK period tI2CCLK must respect the following conditions:
       tI2CCLK < (tLOW - tfilters) / 4 and tI2CCLK < tHIGH */
-      if ((tscl_l > (double_t)i2c_charac[i2c_speed].lscl_min) && (ti2cclk < ((tscl_l - tafdel_min - dnf_delay) / 4.0)))
+      if ((tscl_l_num > ((uint64_t)i2c_charac[i2c_speed].lscl_min * clock_src_freq_hz))
+          && ((4U * (uint64_t)SEC2NSEC) <
+              ((2U + scll_presc_num) * (uint64_t)SEC2NSEC)))
       {
         for (uint32_t sclh = 0U; sclh < I2C_SCLH_MAX; sclh++)
         {
           /* tHIGH(min) <= tAF(min) + tDNF + 2 x tI2CCLK + [(SCLH + 1) x tPRESC] */
-          double_t tscl_h = tafdel_min + dnf_delay + (2.0 * ti2cclk) + (((double_t)sclh + 1.0) * tpresc);
+          uint64_t sclh_num = (uint64_t)sclh + 1U;
+          uint64_t sclh_presc_num = sclh_num * timing_presc_num;
+          uint64_t tscl_h_num = (tafdel_min * clock_src_freq_hz) +
+                                ((dnf + 2U + sclh_presc_num) * (uint64_t)SEC2NSEC);
 
           /* tSCL = tf + tLOW + tr + tHIGH */
-          double_t tscl = tscl_l + tscl_h + (double_t)p_config->trise_ns + (double_t)p_config->tfall_ns;
+          uint64_t tscl_num = tscl_l_num + tscl_h_num + ((trise_ns + tfall_ns) * clock_src_freq_hz);
 
-          if ((tscl >= clk_min) && (tscl <= clk_max) && (tscl_h >= (double_t)i2c_charac[i2c_speed].hscl_min)
-              && (ti2cclk < tscl_h))
+          if (((tscl_num * i2c_charac[i2c_speed].freq_max) >= ((uint64_t)SEC2NSEC * clock_src_freq_hz))
+              && ((tscl_num * i2c_charac[i2c_speed].freq_min) <= ((uint64_t)SEC2NSEC * clock_src_freq_hz))
+              && (tscl_h_num >= ((uint64_t)i2c_charac[i2c_speed].hscl_min * clock_src_freq_hz))
+              && ((uint64_t)SEC2NSEC < tscl_h_num))
           {
-            double_t error = tscl - ti2cspeed;
+            uint64_t error_num;
+            uint64_t target_num = ((uint64_t)SEC2NSEC * clock_src_freq_hz);
+            uint64_t timing_num = tscl_num * i2c_freq_hz;
 
-            if (error < 0.0)
-            {
-              error = -error;
-            }
+            error_num = (timing_num >= target_num) ? (timing_num - target_num) : (target_num - timing_num);
 
             /* look for the timings with the lowest clock error */
-            if (error < prev_error)
+            if (error_num < previous_error)
             {
-              prev_error                   = error;
+              previous_error              = error_num;
               i2c_valid_timing[count].scll = scll;
               i2c_valid_timing[count].sclh = sclh;
               ret                          = count;

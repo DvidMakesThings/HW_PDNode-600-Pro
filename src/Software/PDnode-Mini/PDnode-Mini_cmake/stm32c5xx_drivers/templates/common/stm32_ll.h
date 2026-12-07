@@ -45,6 +45,7 @@ extern "C" {
 #include "stm32c5xx_ll_lpuart.h"
 #include "stm32c5xx_ll_opamp.h"
 #include "stm32c5xx_ll_pka.h"
+#include "stm32c5xx_ll_play.h"
 #include "stm32c5xx_ll_pwr.h"
 #include "stm32c5xx_ll_ramcfg.h"
 #include "stm32c5xx_ll_rcc.h"
@@ -72,5 +73,3 @@ extern "C" {
 #endif
 
 #endif /* STM32_LL_H */
-
-/************************ (C) COPYRIGHT STMicroelectronics *****END OF FILE****/

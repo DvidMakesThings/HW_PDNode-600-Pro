@@ -1,0 +1,50 @@
+
+==================================================================
+ PDnode-Mini Bring-Up Test v1.0.0  -  PDNode-Mini 1.0.0
+ build Dec  6 2026 12:14:32, run #1, uptime 0 ms, CRS sync pending
+==================================================================
+[PASS] MCU      STM32C5A3VGT6 (SWD)         DEV_ID=0x45A REV=0x1001 Flash=1024KB SYSCLK=144MHz
+         UID=34343235313551170053004C  SWD debugger attached: yes
+[PASS] FLASH    W25Q128JV (XSPI1)           JEDEC=EF 40 18 (W25Q128JV) SR1=0x00 SR2=0x02
+         Unique ID=E464A86407204527
+[PASS] EEPROM   AT24C256C (I2C1)            ACK at 0x50, read 16 B @0x0000 OK
+         data: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+[PASS] GPIOEXP  MCP23017 (I2C1)             ACK at 0x20, IODIRA=0xFF IODIRB=0xFF IOCON=0x00, MCP_RESET OK
+[PASS] I2CMUX   TCA9548A (I2C1)             ACK at 0x70, CTRL rst=0x00 wr/rd=0x01 clr=0x00, TCA_RST OK
+         PD EN mask=0x0F: GPIOB before=0x00 after=0x0F, IODIRB=0xF0 OLATB=0x0F OK
+         MUX off: 0x20 0x50 0x70
+         Scan 0x08..0x77; '+' = new ACK behind selected channel
+         MUX ch0 CTRL=0x01: 0x20 0x50 0x70 (3 ACK, 0 new)
+         MUX ch1 CTRL=0x02: 0x20 0x50 0x70 (3 ACK, 0 new)
+         MUX ch2 CTRL=0x04: 0x20 0x50 0x70 (3 ACK, 0 new)
+         MUX ch3 CTRL=0x08: 0x20 0x50 0x70 (3 ACK, 0 new)
+         MUX ch4 CTRL=0x10: 0x20 0x50 0x70 (3 ACK, 0 new)
+         MUX ch5 CTRL=0x20: 0x20 0x50 0x70 (3 ACK, 0 new)
+         MUX ch6 CTRL=0x40: 0x20 0x50 0x70 (3 ACK, 0 new)
+         MUX ch7 CTRL=0x80: 0x20 0x50 0x70 (3 ACK, 0 new)
+         MUX restored all channels off: OK
+[FAIL] USB-PD   MPQ4242/SC87580Q (TCA ch0)  no ACK at 0x61 on TCA ch0 (needs +24V VIN, EN high)
+         PD EN mask=0x0F: GPIOB before=0x0F after=0x0F, IODIRB=0xF0 OLATB=0x0F OK
+         TCA ch0 selected, CTRL=0x01 verified
+         Visible addresses with TCA ch0 enabled (includes upstream devices):
+         I2C1 scan: 0x20 0x50 0x70
+[PASS] PWRMON   PAC1720 (I2C2/SMBus)        ACK at 0x4D, PID=0x57 MID=0x5D REV=0x81
+[PASS] ETHPHY   KSZ8081RNA (RMII/MDIO)      GPIO MDIO addr 0 ID=0022:1561 stable, PHY detected
+         GPIO MDIO: reset recovery 350ms, MDIO idle=1, scan PHY 0..31
+         GPIO PHY 0: TA=1/1 ID=0022:1561 KSZ8081
+         GPIO scan: 1 turnaround responders, 1 matching PHY IDs
+         PHY 0 ID repeat: stable
+         PHY 0 reg 0x00 = 0x3100 TA=1
+         PHY 0 reg 0x01 = 0x7849 TA=1 link=down (cable not required)
+         PHY 0 reg 0x17 = 0x0402 TA=1
+         PHY 0 reg 0x1E = 0x0000 TA=1
+         PHY 0 reg 0x1F = 0x8100 TA=1
+         ETH clock source readback=PSIK, RCC_CCIPR3=0x00004000
+         MAC/RMII: init=OK DMAMR=0x00000800; cable/link state is not a pass criterion
+         HAL MDIO PHY 0: status=OK ID=0000:0020
+[PASS] CAN      TCAN1044A (FDCAN1)          RXD idle OK, TX->RX loop OK (ACK error: no other node on bus)
+         500000 bps, TEC=8 REC=0
+------------------------------------------------------------------
+ RESULT: 8 PASS, 1 FAIL, 0 SKIP  =>  BOARD FAIL
+ Press 'r' to re-run.
+

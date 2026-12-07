@@ -39,6 +39,7 @@ set(APP_SOURCES
   src/tests/test_ext_flash.c
   src/tests/test_i2c_devices.c
   src/tests/test_eth_phy.c
+  src/tests/test_signals.c
   src/tests/test_can.c
 )
 
@@ -47,6 +48,7 @@ set(HAL_SOURCES
   ${HAL_DIR}/hal/stm32c5xx_hal_cortex.c
   ${HAL_DIR}/hal/stm32c5xx_hal_rcc.c
   ${HAL_DIR}/hal/stm32c5xx_hal_flash_itf.c
+  ${HAL_DIR}/hal/stm32c5xx_hal_adc.c
   ${HAL_DIR}/hal/stm32c5xx_hal_gpio.c
   ${HAL_DIR}/hal/stm32c5xx_hal_i2c.c
   ${HAL_DIR}/hal/stm32c5xx_hal_xspi.c

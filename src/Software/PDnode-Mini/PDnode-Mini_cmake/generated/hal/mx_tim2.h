@@ -32,10 +32,6 @@ extern "C" {
 /* Aliases of channels labels */
 #define HEARTBEAT_CHANNEL  HAL_TIM_CHANNEL_4
 
-/** Primary aliases for TIM2_CH4 pin */
-#define HEARTBEAT_PORT                        HAL_GPIOA
-#define HEARTBEAT_PIN                         HAL_GPIO_PIN_8
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

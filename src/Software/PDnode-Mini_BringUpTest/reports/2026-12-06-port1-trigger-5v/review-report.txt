@@ -1,0 +1,47 @@
+PORT 1 TRIGGER / 5V REQUEST / E-MARKED CABLE CHECK - 2026-12-06
+
+User setup: trigger module on port 1, requesting 5V; cable described as e-marked.
+User measured only 0.3V at the trigger module.
+
+Firmware update added a debugger-requested MPQ register snapshot. Update required
+one MCU restart and the normal bring-up sequence; that sequence passed 9/9.
+Subsequent snapshots attached over SWD without resetting or halting the MCU.
+Exact running ELF verified byte for byte before every capture.
+MPQ reads only; no PD configuration, VBUS override, hard reset or OTP writes.
+The mux is selected and its previous state restored after each snapshot.
+STATUS1/2 (30/31) are read-to-clear according to the datasheet, so all samples
+are preserved in snapshot.json. Values represent sequential register reads.
+
+PORT 1: three identical status samples
+STATUS1 30=04: ATTACHED=0, FAULT=0, NTC_ENTER=0, NTC2_ENTER=0,
+SHORT_VBATT=0, CC_CV=0, OTP_PAGE=1. POL=0 is not a valid orientation indication
+without an attached sink.
+STATUS2 31=00: SELECTED_PDO_INDEX=0 (no PD contract), no low-input or OTW flags.
+STATUS3 32=1E: 15W. With NO contract this is the Type-C Rp fallback indication,
+NOT proof of an agreed 15W contract or actual delivered power.
+FW_REV 35=00: CABLE_CAP=0; 5A cable recognition is not indicated.
+This does not prove that the cable lacks an e-marker. The published I2C map
+provides a current-capability bit, not the cable identity/VID/PID or an explicit
+successful e-marker-discovery flag.
+The device is enabled; VBUS is controlled by attachment, not forced on.
+PDO1 is the 5V fixed profile, configured current capability 3A. It is not selected.
+The VOUT setting reads 5.0V and the default VBUS trim setting is 5.15V; these are
+configuration values, NOT voltage measurements. The user measured 0.3V.
+MPQ OTP suffix 01, manufacturer/device IDs 09:58 are valid.
+
+CROSS-CHECK OF OTHER PORTS (one snapshot each, separate sibling folders):
+Ports 2, 3 and 4 also report ATTACHED=0 and selected PDO=0. No other port shows
+the trigger attachment, so the results do not suggest a numbering mix-up.
+Ports 2 and 4 recorded NTC_ENTER=1. Those are read-to-clear event flags;
+a single reading does not establish a sustained current shutdown condition.
+Neither flag was present on port 1. No NTC configuration was altered.
+
+CONCLUSION:
+The trigger attachment and 5V PD request are not visible at the MPQ on port 1.
+5A cable recognition is not indicated; e-marker absence/failure is not proven.
+The observed 0.3V is consistent with the controller not detecting an attachment.
+The physical cause is not yet isolated; CC/Rd attachment path is the next
+useful diagnostic target. No cable or trigger fault is established by this capture.
+
+Source: MPQ4242 datasheet Rev 1.0, pp.36, 43, 49-52.
+https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MPQ4242GVE-AEC1/

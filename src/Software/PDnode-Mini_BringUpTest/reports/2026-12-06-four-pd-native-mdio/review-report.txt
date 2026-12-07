@@ -1,0 +1,55 @@
+PDNODE-MINI FOUR-PORT BRING-UP - 2026-12-06
+
+Hardware changes reported by user:
+- R23 MDIO pull-up fitted: 1k.
+- Remaining three MPQ4242 controllers fitted; all four now populated.
+- Port 4 L6 fitted as 10uH instead of schematic 4.7uH.
+
+Firmware:
+- Debug clean build: ROM 38472 B, RAM 73560 B; flashed via Atmel-ICE SWD 100kHz.
+- All ELF flash segments verified byte for byte.
+- Exact tested image archived as tested-firmware.elf/.hex.
+- Release clean build also passed: ROM 44488 B, RAM 73560 B (not flashed).
+- Four PD enables GPB0..3 set high, with latch/direction/pin readback.
+- Full address scan 08..77 on each TCA channel 0..3, individually selected.
+- All 448 address rows present in the saved report; no report truncation.
+- PD identification requires three matching ID pairs per configured channel.
+- ETH1 hardware MDIO only. No software/GPIO MDIO fallback.
+
+RESULT: 8 PASS, 1 FAIL, 0 SKIP.
+The failing aggregate test is USB-PD because port 3 is not responding.
+
+PD results, normal hardware I2C configured 100kHz:
+Port 1 / IC16 / TCA ch0: 0x61, MFR=09 DEV=58, 3/3 matching ID pairs.
+Port 2 / IC17 / TCA ch1: 0x61, MFR=09 DEV=58, 3/3 matching ID pairs.
+Port 3 / IC18 / TCA ch2: no PD responder in full address scan.
+  Mux selection 04 verified. 10kHz diagnostic also NACKs address-W on all
+  three ID attempts; upstream MCP self-check succeeds, so no PASS fallback.
+Port 4 / IC19 / TCA ch3: 0x61, MFR=09 DEV=58, 3/3 matching ID pairs.
+  This is the port with L6=10uH; communication is working.
+Every successfully tested PD is absent when the mux is disconnected.
+Final mux state: all channels off. All four PD enables remain high.
+
+Port 3 voltage measurements were not performed. The user requested the
+completed scan results only; no measurement request remains pending.
+MCP GPIOB=0F proves expander output levels, not the voltage at IC18 EN.
+No specific physical cause for port 3 NACK has been established.
+
+Ethernet:
+R23 fitted, HAL-selected divider CR=1, PA2 AF10, no internal pull-up.
+16/16 correct PHY0 IDs 0022:1561; MAC/RMII init OK.
+BMCR=3100 BMSR=7849, link down (no cable expected).
+The earlier missing-pull-up MDIO failure remains resolved in this run.
+See ../2026-12-06-native-mdio-r23-fitted/ for same-image before/after comparison.
+No Ethernet packet transfer was tested.
+
+L6 substitution:
+Verified from prior read-only schematic export: L6 lies between IC19 SW1/SW2.
+Original BOM: 4.7uH 13A, Wurth 7443551470.
+Replacement part number, saturation current, RMS rating and DCR are unknown.
+At fixed operating conditions in continuous conduction, ripple scales as 1/L:
+10uH gives about 47% of the 4.7uH ripple. This does not certify full-power
+operation: current rating, loss and converter transient/stability behavior
+still need validation. No PD load test or power/OTP configuration was performed.
+Source: MPQ4242 datasheet, page 53 (inductor selection).
+https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MPQ4242GVE-AEC1/

@@ -1,0 +1,134 @@
+[
+  {
+    "pin": 1,
+    "function_MPQ4242": "VIN",
+    "footprint_x_mm": -1.25,
+    "footprint_y_mm": 1.3
+  },
+  {
+    "pin": 2,
+    "function_MPQ4242": "PGND",
+    "footprint_x_mm": -1.25,
+    "footprint_y_mm": 0.0
+  },
+  {
+    "pin": 3,
+    "function_MPQ4242": "OUT",
+    "footprint_x_mm": -1.25,
+    "footprint_y_mm": -1.25
+  },
+  {
+    "pin": 4,
+    "function_MPQ4242": "CC2",
+    "footprint_x_mm": -1.8375,
+    "footprint_y_mm": -2.0
+  },
+  {
+    "pin": 5,
+    "function_MPQ4242": "DP",
+    "footprint_x_mm": -1.0025,
+    "footprint_y_mm": -2.325
+  },
+  {
+    "pin": 6,
+    "function_MPQ4242": "DM",
+    "footprint_x_mm": -0.5,
+    "footprint_y_mm": -2.325
+  },
+  {
+    "pin": 7,
+    "function_MPQ4242": "CC1",
+    "footprint_x_mm": 0.0,
+    "footprint_y_mm": -2.325
+  },
+  {
+    "pin": 8,
+    "function_MPQ4242": "GPIO2",
+    "footprint_x_mm": 0.4975,
+    "footprint_y_mm": -2.325
+  },
+  {
+    "pin": 9,
+    "function_MPQ4242": "SDA",
+    "footprint_x_mm": 0.9975,
+    "footprint_y_mm": -2.325
+  },
+  {
+    "pin": 10,
+    "function_MPQ4242": "SCL",
+    "footprint_x_mm": 1.546875,
+    "footprint_y_mm": -2.325
+  },
+  {
+    "pin": 11,
+    "function_MPQ4242": "BST2",
+    "footprint_x_mm": 1.65,
+    "footprint_y_mm": -1.3
+  },
+  {
+    "pin": 12,
+    "function_MPQ4242": "SW2",
+    "footprint_x_mm": 1.25,
+    "footprint_y_mm": -0.7
+  },
+  {
+    "pin": 13,
+    "function_MPQ4242": "EN",
+    "footprint_x_mm": 1.65,
+    "footprint_y_mm": 0.0
+  },
+  {
+    "pin": 14,
+    "function_MPQ4242": "SW1",
+    "footprint_x_mm": 1.25,
+    "footprint_y_mm": 0.7
+  },
+  {
+    "pin": 15,
+    "function_MPQ4242": "BST1",
+    "footprint_x_mm": 1.65,
+    "footprint_y_mm": 1.3
+  },
+  {
+    "pin": 16,
+    "function_MPQ4242": "HS_G",
+    "footprint_x_mm": 1.53375,
+    "footprint_y_mm": 2.326
+  },
+  {
+    "pin": 17,
+    "function_MPQ4242": "AGND",
+    "footprint_x_mm": 0.9925,
+    "footprint_y_mm": 2.326
+  },
+  {
+    "pin": 18,
+    "function_MPQ4242": "VCC",
+    "footprint_x_mm": 0.49,
+    "footprint_y_mm": 2.326
+  },
+  {
+    "pin": 19,
+    "function_MPQ4242": "ICOMP / PCB NC",
+    "footprint_x_mm": -0.01,
+    "footprint_y_mm": 2.326
+  },
+  {
+    "pin": 20,
+    "function_MPQ4242": "GPIO1",
+    "footprint_x_mm": -0.5075,
+    "footprint_y_mm": 2.326
+  },
+  {
+    "pin": 21,
+    "function_MPQ4242": "ISENS-",
+    "footprint_x_mm": -1.0075,
+    "footprint_y_mm": 2.326
+  },
+  {
+    "pin": 22,
+    "function_MPQ4242": "ISENS+",
+    "footprint_x_mm": -1.86,
+    "footprint_y_mm": 2.0
+  }
+]

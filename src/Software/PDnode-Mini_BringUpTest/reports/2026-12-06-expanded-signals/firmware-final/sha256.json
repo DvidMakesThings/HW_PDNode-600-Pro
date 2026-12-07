@@ -1,0 +1,11 @@
+{
+  "debug.elf": "819bebf7edf54a37c0a428b65f302b943bfb90adf745abf902c5dbee4bae25ea",
+  "debug.hex": "c06a648a656f2a92a4eb76c7d1376e592a338e8588bf25281f94248f1942d016",
+  "debug.bin": "b8b3e1c3de99a0a432835d4c5a45aacd369b5fb5f8efe11d1866f4ea69b5d107",
+  "debug.map": "891fea6b1f95602b2a210b1a282171243e6d7a0a880906d134002934546c17d7",
+  "release.elf": "a19f67df669f636c80673da435f69527d8e018dfab80ce430bba5625a6b97450",
+  "release.hex": "a3b7c605af2a6dcde669aa8b6e4ba9c17cc0dd4e325af6cc058014bfc8148ded",
+  "release.bin": "c10e1b8e9b9793c82227500e97ac8dc53c5b7ae3ebcbe0e0bdaebc017b5ab841",
+  "release.map": "d9c14456c9530660b917f137bc9ffe4db33aa1a9646a21eb388bdf194dc31aef",
+  "CONFIG.h": "ab40914ffdaa8f143061e0e28051d05419a6bbaf4d049787ac9cbf099b262c71"
+}

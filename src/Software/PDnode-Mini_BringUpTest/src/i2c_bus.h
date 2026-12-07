@@ -33,6 +33,7 @@ const char  *i2c_bus_name(i2c_bus_id_t bus);
 /* 7-bit addresses everywhere. */
 hal_status_t i2c_probe(i2c_bus_id_t bus, uint8_t addr7);
 hal_status_t i2c_read_reg8(i2c_bus_id_t bus, uint8_t addr7, uint8_t reg, uint8_t *data, uint32_t len);
+hal_status_t i2c_write_reg8(i2c_bus_id_t bus, uint8_t addr7, uint8_t reg, const uint8_t *data, uint32_t len);
 hal_status_t i2c_read_mem16(i2c_bus_id_t bus, uint8_t addr7, uint16_t mem, uint8_t *data, uint32_t len);
 hal_status_t i2c_write_byte(i2c_bus_id_t bus, uint8_t addr7, uint8_t value);
 hal_status_t i2c_read_byte(i2c_bus_id_t bus, uint8_t addr7, uint8_t *value);

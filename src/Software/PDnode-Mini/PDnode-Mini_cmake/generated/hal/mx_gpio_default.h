@@ -33,63 +33,63 @@ extern "C" {
 /* Exported defines for gpio_default in HAL layer                             */
 /******************************************************************************/
 
-/* Primary aliases for GPIO PB0 pin */
+/* GPIO pin aliases for PB0 */
 #define ETH_NRST_MCU_PORT                               HAL_GPIOB
 #define ETH_NRST_MCU_PIN                                HAL_GPIO_PIN_0
 
-/* Primary aliases for GPIO PB1 pin */
+/* GPIO pin aliases for PB1 */
 #define PHY_LINK_LED_PORT                               HAL_GPIOB
 #define PHY_LINK_LED_PIN                                HAL_GPIO_PIN_1
 
-/* Primary aliases for GPIO PB4(NJTRST) pin */
+/* GPIO pin aliases for PB4(NJTRST) */
 #define MCP_RESET_PORT                                  HAL_GPIOB
 #define MCP_RESET_PIN                                   HAL_GPIO_PIN_4
 
-/* Primary aliases for GPIO PC13 pin */
+/* GPIO pin aliases for PC13 */
 #define TCA_RST_PORT                                    HAL_GPIOC
 #define TCA_RST_PIN                                     HAL_GPIO_PIN_13
 
-/* Primary aliases for GPIO PD0 pin */
+/* GPIO pin aliases for PD0 */
 #define EN_PORT1_PORT                                   HAL_GPIOD
 #define EN_PORT1_PIN                                    HAL_GPIO_PIN_0
 
-/* Primary aliases for GPIO PD1 pin */
+/* GPIO pin aliases for PD1 */
 #define EN_PORT2_PORT                                   HAL_GPIOD
 #define EN_PORT2_PIN                                    HAL_GPIO_PIN_1
 
-/* Primary aliases for GPIO PD5 pin */
+/* GPIO pin aliases for PD5 */
 #define PAC_ALERT_PORT                                  HAL_GPIOD
 #define PAC_ALERT_PIN                                   HAL_GPIO_PIN_5
 
-/* Primary aliases for GPIO PD6 pin */
+/* GPIO pin aliases for PD6 */
 #define FAULT_PORT1_PORT                                HAL_GPIOD
 #define FAULT_PORT1_PIN                                 HAL_GPIO_PIN_6
 
-/* Primary aliases for GPIO PD7 pin */
+/* GPIO pin aliases for PD7 */
 #define FAULT_PORT2_PORT                                HAL_GPIOD
 #define FAULT_PORT2_PIN                                 HAL_GPIO_PIN_7
 
-/* Primary aliases for GPIO PD9 pin */
+/* GPIO pin aliases for PD9 */
 #define NUSB_MGMT_ATTACHED_PORT                         HAL_GPIOD
 #define NUSB_MGMT_ATTACHED_PIN                          HAL_GPIO_PIN_9
 
-/* Primary aliases for GPIO PD10 pin */
+/* GPIO pin aliases for PD10 */
 #define FAULT_HOST_PORT                                 HAL_GPIOD
 #define FAULT_HOST_PIN                                  HAL_GPIO_PIN_10
 
-/* Primary aliases for GPIO PD13 pin */
+/* GPIO pin aliases for PD13 */
 #define V_CAN_ENABLE_PORT                               HAL_GPIOD
 #define V_CAN_ENABLE_PIN                                HAL_GPIO_PIN_13
 
-/* Primary aliases for GPIO PD14 pin */
+/* GPIO pin aliases for PD14 */
 #define CAN_LINKDET_PORT                                HAL_GPIOD
 #define CAN_LINKDET_PIN                                 HAL_GPIO_PIN_14
 
-/* Primary aliases for GPIO PE3 pin */
+/* GPIO pin aliases for PE3 */
 #define PGOOD_COMBINED_PORT                             HAL_GPIOE
 #define PGOOD_COMBINED_PIN                              HAL_GPIO_PIN_3
 
-/* Primary aliases for GPIO PE5 pin */
+/* GPIO pin aliases for PE5 */
 #define CAN_TERMINATION_PORT                            HAL_GPIOE
 #define CAN_TERMINATION_PIN                             HAL_GPIO_PIN_5
 

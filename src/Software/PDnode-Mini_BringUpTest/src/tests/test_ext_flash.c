@@ -86,6 +86,7 @@ static hal_status_t xspi_cmd(uint8_t instr, bool with_addr, uint32_t addr, uint3
   cmd.alternate_bytes_width           = HAL_XSPI_ALTERNATE_BYTES_8BIT;
   cmd.alternate_bytes_dtr_mode_status = HAL_XSPI_ALTERNATE_BYTES_DTR_DISABLED;
   cmd.data_mode                       = (rx_len > 0U) ? HAL_XSPI_REGULAR_DATA_1LINE : HAL_XSPI_REGULAR_DATA_NONE;
+  if (instr == 0x6BU) cmd.data_mode = HAL_XSPI_REGULAR_DATA_4LINES;
   cmd.data_dtr_mode_status            = HAL_XSPI_DATA_DTR_DISABLED;
   cmd.dummy_cycle                     = dummy;
   cmd.dqs_mode_status                 = HAL_XSPI_DQS_DISABLED;
@@ -144,6 +145,27 @@ test_status_t test_ext_flash(char *detail, size_t len)
       report_printf(REPORT_INDENT "Unique ID=%02X%02X%02X%02X%02X%02X%02X%02X\r\n", uid[0], uid[1], uid[2], uid[3],
                     uid[4], uid[5], uid[6], uid[7]);
       result = TEST_PASS;
+      if ((sr2 & 2U) != 0U)
+      {
+        static const uint32_t offsets[] = {0U, 0x1000U, 0x800000U, 0xFFFF00U};
+        uint8_t single[256], quad[256];
+        unsigned varied = 0U;
+        for (unsigned k = 0; k < sizeof(offsets)/sizeof(offsets[0]); k++)
+        {
+          bool ok = xspi_cmd(0x03U, true, offsets[k], 0U, single, sizeof(single)) == HAL_OK &&
+                    xspi_cmd(0x6BU, true, offsets[k], 8U, quad, sizeof(quad)) == HAL_OK &&
+                    memcmp(single, quad, sizeof(single)) == 0;
+          if (!ok) result = TEST_FAIL;
+          if (ok) for (unsigned j = 0; j < sizeof(single); j++) if (single[j] != 0xFFU) varied++;
+          report_printf(REPORT_INDENT "XSPI single/quad read @%06lX 256B: %s\r\n", offsets[k], ok ? "MATCH" : "FAIL");
+        }
+        report_printf(REPORT_INDENT "Read-only quad comparison: non-FF bytes=%u; %s\r\n", varied,
+                      varied ? "no write/erase performed" : "blank data limits IO2/IO3 stuck-high detection");
+      }
+      else
+      {
+        report_printf(REPORT_INDENT "Quad read NOT TESTED: QE=0; flash status not modified\r\n");
+      }
     }
   }
 

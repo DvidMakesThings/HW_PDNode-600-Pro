@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDNode-Mini</title>
+<link rel="stylesheet" href="/app.css?v=@WEB_TAG@">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>PDNode-Mini</b><span id="sLabel"></span></div>
+  <nav id="nav"></nav>
+  <div class="status">
+    <span class="pill" id="pConn">connecting</span>
+    <span class="pill" id="pHealth" hidden></span>
+    <span class="pill warn" id="pRst" hidden>restart required</span>
+    <span class="pill" id="pSave" hidden>unsaved changes</span>
+    <button class="btn" id="logout" hidden>Log out</button>
+    <button class="btn danger" id="allOff">All outputs off</button>
+  </div>
+</header>
+<main id="main"></main>
+<div id="login"><div class="card"><div class="label">PDNode-Mini</div><div class="value">Login</div>
+  <input type="password" id="lPw" placeholder="Password" autocomplete="current-password">
+  <button class="btn pri" id="lGo">Log in</button><div class="hint" id="lMsg" style="margin-top:10px"></div></div></div>
+<div id="toast"></div>
+<script src="/app.js?v=@WEB_TAG@"></script>
+</body>
+</html>

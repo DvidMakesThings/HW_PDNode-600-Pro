@@ -1,0 +1,27 @@
+2026-12-06 14:53:18,214 INFO Target type is stm32c5a3vgt6
+2026-12-06 14:53:18,371 INFO DP IDR = 0x6ba02477 (v2 rev6)
+2026-12-06 14:53:18,395 INFO APB-AP#0 IDR = 0x54770002 (APB-AP var0 rev5)
+2026-12-06 14:53:18,404 INFO AHB-AP#1 IDR = 0x84770001 (AHB-AP var0 rev8)
+2026-12-06 14:53:18,411 INFO APB-AP#0 Class 0x1 ROM table #0 @ 0xe00e0000 (designer=020:ST part=45a)
+2026-12-06 14:53:18,420 INFO [0]<e00e4000:DBGMCU class=15 designer=020:ST part=000>
+2026-12-06 14:53:18,430 INFO AHB-AP#1 Class 0x1 ROM table #0 @ 0xe00fe000 (designer=020:ST part=45a)
+2026-12-06 14:53:18,439 INFO [0]<e00ff000:ROM class=1 designer=43b:Arm part=4c9>
+2026-12-06 14:53:18,439 INFO   AHB-AP#1 Class 0x1 ROM table #1 @ 0xe00ff000 (designer=43b:Arm part=4c9)
+2026-12-06 14:53:18,451 INFO   [0]<e000e000:SCS M33 class=9 designer=43b:Arm part=d21 devtype=00 archid=2a04 devid=0:0:0>
+2026-12-06 14:53:18,458 INFO   [1]<e0001000:DWT M33 class=9 designer=43b:Arm part=d21 devtype=00 archid=1a02 devid=0:0:0>
+2026-12-06 14:53:18,466 INFO   [2]<e0002000:BPU M33 class=9 designer=43b:Arm part=d21 devtype=00 archid=1a03 devid=0:0:0>
+2026-12-06 14:53:18,473 INFO   [3]<e0000000:ITM M33 class=9 designer=43b:Arm part=d21 devtype=43 archid=1a01 devid=0:0:0>
+2026-12-06 14:53:18,481 INFO   [5]<e0041000:ETM M33 class=9 designer=43b:Arm part=d21 devtype=13 archid=4a13 devid=0:0:0>
+2026-12-06 14:53:18,488 INFO   [6]<e0042000:CTI M33 class=9 designer=43b:Arm part=d21 devtype=14 archid=1a14 devid=40800:0:0>
+2026-12-06 14:53:18,496 INFO [1]<e0040000:TPIU M33 class=9 designer=43b:Arm part=d21 devtype=11 archid=0000 devid=ca1:0:0>
+2026-12-06 14:53:18,509 INFO CPU core #0: Cortex-M33 r0p4, v8.0-M architecture
+2026-12-06 14:53:18,509 INFO   Extensions: [DSP, FPU, FPU_V5, MPU]
+2026-12-06 14:53:18,509 INFO   FPU present: FPv5-SP-D16-M
+2026-12-06 14:53:18,514 INFO 4 hardware watchpoints
+2026-12-06 14:53:18,518 INFO 8 hardware breakpoints, 0 literal comparators
+2026-12-06 14:53:18,530 WARNING Flash programming debug sequences are not available for region 'FLASH' (address 0x08000000); check DFP debug description. Falling back to FLM.
+2026-12-06 14:53:18,531 INFO Erasing...
+2026-12-06 14:53:19,142 INFO Programming...
+2026-12-06 14:53:24,570 INFO Erased 65536 bytes (8 sectors), programmed 65536 bytes (8 pages), identical 0 bytes (0 pages) at 10.60 kB/s
+2026-12-06 14:53:29,114 INFO All ELF flash segments verified byte for byte
+2026-12-06 14:54:12,101 INFO Result: FAIL; saved to G:\_GitHub\HW_PDNode-600-Pro\src\Software\PDnode-Mini_BringUpTest\reports\2026-12-06-expanded-signals\run9

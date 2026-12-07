@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-12-06T11:59:00.347469+00:00",
+  "status": "ERROR",
+  "target": "stm32c5a3vgt6",
+  "frequency_hz": 100000,
+  "connect_mode": "halt",
+  "flash_requested": true,
+  "flash_programmed": false,
+  "flash_verified": false,
+  "report_transport": "SWD RAM read",
+  "elf": "G:\\_GitHub\\HW_PDNode-600-Pro\\src\\Software\\PDnode-Mini_BringUpTest\\build\\debug\\PDnode-Mini_BringUpTest.elf",
+  "elf_sha256": "1e50a01154e03ae0aa423dc290bc0f9dfa20e6ef9773a3798c395e51d221b231",
+  "probe": "J42700032662",
+  "error": "Target not detected. Check connection to target. Potentially reduce debug clock.",
+  "finished_utc": "2026-12-06T11:59:00.754028+00:00"
+}

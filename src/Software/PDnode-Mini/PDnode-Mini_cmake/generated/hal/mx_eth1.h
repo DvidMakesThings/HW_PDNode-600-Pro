@@ -54,6 +54,11 @@ void mx_eth1_deinit(void);
   */
 hal_eth_handle_t *mx_eth1_gethandle(void);
 
+/******************************************************************************/
+/*                             Ethernet interrupt                             */
+/******************************************************************************/
+void ETH1_IRQHandler(void);
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

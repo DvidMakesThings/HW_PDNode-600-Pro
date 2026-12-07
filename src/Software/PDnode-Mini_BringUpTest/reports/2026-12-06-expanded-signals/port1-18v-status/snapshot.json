@@ -1,0 +1,11 @@
+{
+  "started_utc": "2026-12-06T14:00:03.078340+00:00",
+  "port": 1,
+  "elf_sha256": "819bebf7edf54a37c0a428b65f302b943bfb90adf745abf902c5dbee4bae25ea",
+  "samples": [],
+  "note": "Registers 30/31 are read-to-clear. Settings are not voltage/current measurements.",
+  "status": "ERROR",
+  "flash_verified": true,
+  "error": "Tests still running or another diagnostic is active",
+  "finished_utc": "2026-12-06T14:00:08.182805+00:00"
+}

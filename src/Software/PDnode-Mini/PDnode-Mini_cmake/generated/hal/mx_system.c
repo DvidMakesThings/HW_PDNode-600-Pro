@@ -175,8 +175,32 @@ system_status_t mx_system_init(void)
     return SYSTEM_PERIPHERAL_ERROR;
   }
 
-  /** FDCAN2 */
-  if (mx_fdcan2_init() == NULL)
+  /** CRS */
+  if (mx_crs_init() == NULL)
+  {
+    return SYSTEM_PERIPHERAL_ERROR;
+  }
+
+  /** FLASH */
+  if (mx_flash_init() == NULL)
+  {
+    return SYSTEM_PERIPHERAL_ERROR;
+  }
+
+  /** CRC */
+  if (mx_crc_init() == NULL)
+  {
+    return SYSTEM_PERIPHERAL_ERROR;
+  }
+
+  /** IWDG */
+  if (mx_iwdg_init() == NULL)
+  {
+    return SYSTEM_PERIPHERAL_ERROR;
+  }
+
+  /** RNG */
+  if (mx_rng_init() == NULL)
   {
     return SYSTEM_PERIPHERAL_ERROR;
   }

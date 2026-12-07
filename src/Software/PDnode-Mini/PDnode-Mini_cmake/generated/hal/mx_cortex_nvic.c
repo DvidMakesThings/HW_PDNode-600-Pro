@@ -31,7 +31,15 @@
 system_status_t mx_cortex_nvic_init(void)
 {
   /* Configure the Priority grouping */
-  HAL_CORTEX_NVIC_SetPriorityGrouping(HAL_CORTEX_NVIC_PRIORITY_GROUP_4);
+  /* Priority grouping cannot be changed for the time being as hardcoded inside HAL_Init() */
+
+  /* Configure the Priority of timebase */
+  HAL_CORTEX_NVIC_SetPriority(TIM1_UPD_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
+
+  /* update variables used for timebase with new priorities */
+  uwTickPrio = 0;
+  uwTicksubPrio = 0;
+  uwPrioGroup = 0;
 
   return SYSTEM_OK;
 }

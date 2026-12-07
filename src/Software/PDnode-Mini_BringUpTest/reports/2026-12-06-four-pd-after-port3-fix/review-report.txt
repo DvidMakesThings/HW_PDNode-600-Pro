@@ -1,0 +1,27 @@
+PDNODE-MINI BRING-UP AFTER PORT 3 REPAIR - 2026-12-06
+
+User reported port 3 repaired. Exact physical repair was not specified.
+Same firmware as the previous four-port run; no reflashing or code change.
+Atmel-ICE SWD 100kHz; all ELF flash segments verified byte for byte.
+
+RESULT: 9 PASS, 0 FAIL, 0 SKIP.
+Full 0x08..0x77 scan on each TCA channel 0..3: all 448 address rows saved.
+Each branch contains an additional responder at 0x61.
+Port 1 / IC16 / ch0: MPQ4242 ID 09:58, 3/3 matching reads.
+Port 2 / IC17 / ch1: MPQ4242 ID 09:58, 3/3 matching reads.
+Port 3 / IC18 / ch2: MPQ4242 ID 09:58, 3/3 matching reads; prior NACK resolved.
+Port 4 / IC19 / ch3: MPQ4242 ID 09:58, 3/3 matching reads (L6 fitted 10uH).
+All PD identification used normal hardware I2C; no slow fallback needed.
+MCP enables GPIOB=0F, IODIRB=F0, OLATB=0F verified.
+Mux channels disconnected after tests; all four PD enables remain high.
+
+Ethernet: native ETH1 Clause 22 MDIO only, default HAL divider CR=1,
+no MCU internal pull-up, R23 fitted 1k. Correct PHY0 ID 0022:1561 in 16/16
+reads; MAC initialization OK. Link down is expected without an Ethernet cable.
+Other tests passed: MCU, external flash, EEPROM, MCP, TCA, PAC1720, CAN.
+CAN test covers local TX/RX observation, not communication with another node.
+
+Scope: communication/bring-up only. PD load capability, L6 replacement
+current rating/converter stability and Ethernet packet transfer not tested.
+Exact firmware archived as tested-firmware.elf/.hex; hash and execution
+metadata in result.json, full raw text in firmware-report.txt.

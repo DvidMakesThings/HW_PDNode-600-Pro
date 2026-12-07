@@ -85,18 +85,20 @@ USE_ASSERT_DBG_PARAM            | PreProcessor env |         NA        | Enable 
 #define IS_TICK_FREQ(freq) (((freq) == HAL_TICK_FREQ_10HZ)     \
                             || ((freq) == HAL_TICK_FREQ_100HZ) \
                             || ((freq) == HAL_TICK_FREQ_1KHZ))
-/*! Check the HAL tick priority value */
-#define IS_TICK_PRIO(prio) ((prio) <= ((1UL << __NVIC_PRIO_BITS) - 1UL))
+/*! Check HAL tick priority value */
+#define IS_TICK_PRIO(prio) ((prio) <= ((1UL << (7U - uwPrioGroup)) - 1U))
 /**
   * @}
   */
 /* Private variables ---------------------------------------------------------*/
 /* Private function prototypes -----------------------------------------------*/
-static hal_status_t rtc_alarm_timebase_config_tick(hal_tick_freq_t tick_freq);
-static hal_status_t find_spsc_apsc(uint32_t rtc_freq, uint32_t timebase_freq, uint8_t *apsc, uint32_t *spsc);
+static hal_status_t RtcAlarmTimebaseConfigTick(hal_tick_freq_t tick_freq);
+static hal_status_t FindAsyncAndSyncPrescaler(uint32_t rtc_freq, uint32_t timebase_freq,
+                                              uint8_t *async_prescaler, uint32_t *sync_prescaler);
+__STATIC_INLINE uint32_t MapPriorityToGrouping(uint32_t old_prio, uint32_t old_bits, uint32_t new_bits);
 /* Exported variables by reference--------------------------------------------*/
 /* Private functions ---------------------------------------------------------*/
-static hal_status_t rtc_alarm_timebase_config_tick(hal_tick_freq_t tick_freq)
+static hal_status_t RtcAlarmTimebaseConfigTick(hal_tick_freq_t tick_freq)
 {
   hal_rtc_alarm_config_t alarm_config;
   hal_rtc_date_t date;
@@ -105,7 +107,7 @@ static hal_status_t rtc_alarm_timebase_config_tick(hal_tick_freq_t tick_freq)
   uint8_t asyn_prescaler;
   uint32_t syn_prescaler;
 
-  if (find_spsc_apsc(HAL_RCC_RTC_GetKernelClkFreq(), tick_freq, &asyn_prescaler, &syn_prescaler) != HAL_OK)
+  if (FindAsyncAndSyncPrescaler(HAL_RCC_RTC_GetKernelClkFreq(), tick_freq, &asyn_prescaler, &syn_prescaler) != HAL_OK)
   {
     return HAL_ERROR;
   }
@@ -157,7 +159,8 @@ static hal_status_t rtc_alarm_timebase_config_tick(hal_tick_freq_t tick_freq)
   return HAL_OK;
 }
 
-static hal_status_t find_spsc_apsc(uint32_t rtc_freq, uint32_t timebase_freq, uint8_t *apsc, uint32_t *spsc)
+hal_status_t FindAsyncAndSyncPrescaler(uint32_t rtc_freq, uint32_t timebase_freq,
+                                       uint8_t *async_prescaler, uint32_t *sync_prescaler)
 {
   /*
   The update event period is calculated as follows:
@@ -181,13 +184,48 @@ static hal_status_t find_spsc_apsc(uint32_t rtc_freq, uint32_t timebase_freq, ui
       pspsc = (target / (papsc + 1)) - 1;
       if (pspsc >= 0U && pspsc <= 0x7FFFU) /* SPSC min = 0, max = 0x7FFFU (32767). */
       {
-        *apsc = (uint16_t)papsc;
-        *spsc = (uint16_t)pspsc;
+        *async_prescaler = (uint16_t)papsc;
+        *sync_prescaler = (uint16_t)pspsc;
         return HAL_OK; /* Found a valid pair */
       }
     }
   }
   return HAL_ERROR;
+}
+
+/**
+  * @brief  Map a priority value from one NVIC grouping bit allocation to another.
+  * @param  old_prio Priority value encoded with the previous bit allocation.
+  * @param  old_bits Number of bits allocated in the previous grouping.
+  * @param  new_bits Number of bits allocated in the new grouping.
+  * @retval uint32_t Priority value remapped to the new grouping.
+  */
+__STATIC_INLINE uint32_t MapPriorityToGrouping(uint32_t old_prio, uint32_t old_bits, uint32_t new_bits)
+{
+  uint32_t max_new;
+  uint32_t max_old;
+  uint32_t tmp_old_prio;
+
+  max_new = (1UL << (new_bits & 0x7U)) - 1U;
+  max_old = (1UL << (old_bits & 0x7U)) - 1U;
+
+  /* If old had no bits but new does, assign max new value that gives the lowest priority */
+  if ((old_bits == 0U) && (new_bits > 0U))
+  {
+    return max_new;
+  }
+
+  /* Mask to valid bits */
+  tmp_old_prio = old_prio & max_old;
+
+  if (max_old == 0U)
+  {
+    return (max_new > 0U) ? max_new : 0U;
+  }
+
+  uint32_t new_prio = ((tmp_old_prio * max_new) + (max_old / 2UL)) / max_old;
+
+  return (new_prio > max_new) ? max_new : new_prio;
 }
 
 /** @defgroup TimeBase_RTC_Alarm_Exported_Functions HAL TimeBase RTC Alarm Functions
@@ -227,7 +265,7 @@ hal_status_t HAL_InitTick(hal_tick_freq_t tick_freq, uint32_t tick_priority)
   HAL_RTC_DisableWriteProtection();
   HAL_RTC_EnterInitMode();
 
-  if (rtc_alarm_timebase_config_tick(tick_freq) != HAL_OK)
+  if (RtcAlarmTimebaseConfigTick(tick_freq) != HAL_OK)
   {
     return HAL_ERROR;
   }
@@ -235,8 +273,11 @@ hal_status_t HAL_InitTick(hal_tick_freq_t tick_freq, uint32_t tick_priority)
   uwTickFreq = tick_freq;
   uwTickPrio = tick_priority;
 
-  HAL_CORTEX_NVIC_SetPriority(TIMEBASE_IRQ, (hal_cortex_nvic_preemp_priority_t)tick_priority,
-                              (hal_cortex_nvic_sub_priority_t)0U);
+  /* Set the pre-emption priority and sub-priority according to the priority grouping meaning
+     the number of allocated bits used respectively to encode the pre-emption and sub-priority */
+  HAL_CORTEX_NVIC_SetPriority(TIMEBASE_IRQ,
+                              (hal_cortex_nvic_preemp_priority_t)uwTickPrio,
+                              (hal_cortex_nvic_sub_priority_t)uwTicksubPrio);
 
   /* Start RTC alarm with interrupt */
   if (HAL_RTC_ALARM_Start(HAL_RTC_ALARM_A, HAL_RTC_ALARM_IT_ENABLE) != HAL_OK)
@@ -248,6 +289,46 @@ hal_status_t HAL_InitTick(hal_tick_freq_t tick_freq, uint32_t tick_priority)
   HAL_RTC_EnableWriteProtection();
 
   return HAL_OK;
+}
+
+/**
+  * @brief  Adapts the HAL RTC Alarm Timebase interrupt preemption priority and subpriority
+  *         according to changes in the NVIC priority grouping.
+  *         This function recalculates and updates the HAL RTC Alarm Timebase interrupt priority values
+  *         based on the previous NVIC priority grouping (stored in @ref uwPrioGroup)
+  *         and the current grouping (read from @ref HAL_CORTEX_NVIC_GetPriorityGrouping).
+  *         It ensures that the priorities remain valid and consistent after a change
+  *         in the NVIC priority grouping.
+  * @note   This function must be called by the user after changing the NVIC
+  *         priority grouping using @ref HAL_CORTEX_NVIC_SetPriorityGrouping.
+  * @note   If the previous priority grouping had no bits allocated for preemption
+  *         priority or subpriority, but the new grouping does, the corresponding
+  *         priority will be set to the maximum value (lowest priority) in the new
+  *         grouping.
+  */
+void HAL_UpdateCoreTickPrio(void)
+{
+  hal_cortex_nvic_priority_group_t current_group = HAL_CORTEX_NVIC_GetPriorityGrouping();
+
+  /* Calculate old and new preemption/subpriority bits */
+  uint32_t old_preempt_bits = 7UL - uwPrioGroup;
+  uint32_t old_sub_bits     = 4UL - old_preempt_bits;
+
+  uint32_t new_preempt_bits = 7UL - (uint32_t)current_group;
+  uint32_t new_sub_bits     = 4UL - new_preempt_bits;
+
+  /* Map priorities from old to new grouping */
+  uwTickPrio    = MapPriorityToGrouping(uwTickPrio,    old_preempt_bits, new_preempt_bits);
+  uwTicksubPrio = MapPriorityToGrouping(uwTicksubPrio, old_sub_bits,     new_sub_bits);
+
+  /* Update to current_group */
+  uwPrioGroup = (uint32_t)current_group;
+
+  /* Set the pre-emption priority and sub-priority according to the priority grouping meaning
+     the number of allocated bits used respectively to encode the pre-emption and sub-priority */
+  HAL_CORTEX_NVIC_SetPriority(TIMEBASE_IRQ,
+                              (hal_cortex_nvic_preemp_priority_t)uwTickPrio,
+                              (hal_cortex_nvic_sub_priority_t)uwTicksubPrio);
 }
 
 /**

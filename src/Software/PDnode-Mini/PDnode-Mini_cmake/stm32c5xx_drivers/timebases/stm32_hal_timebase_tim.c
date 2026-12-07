@@ -72,7 +72,8 @@
 
 /** @defgroup TimeBase_TIM_Configuration_Table TimeBase TIM Configuration Table
   * @{
-  # Configuration inside the TIM time base
+
+# Configuration inside the TIM time base
 
   Config defines                 | Where            | Default value     | Note
   ------------------------------ | ---------------- | ----------------- | -------------------------------------------
@@ -97,79 +98,18 @@
                             || ((freq) == HAL_TICK_FREQ_1KHZ))
 
 /*! Check HAL tick priority value */
-#define IS_TICK_PRIO(prio) ((prio) <= ((1UL << __NVIC_PRIO_BITS) - 1UL))
-
-static hal_status_t find_psc_arr(uint32_t tim_freq, uint32_t Update_event_freq, uint32_t *psc, uint32_t *arr);
-static hal_status_t tim_timebase_config_tick(hal_tick_freq_t tick_freq);
+#define IS_TICK_PRIO(prio) ((prio) <= ((1UL << (7U - uwPrioGroup)) - 1U))
 
 /* Private constants ---------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
-extern hal_tick_freq_t uwTickFreq;
-
 /* Private function prototypes -----------------------------------------------*/
+static hal_status_t TimTimebaseConfigTick(hal_tick_freq_t tick_freq);
+static hal_status_t FindPrescalerAndPeriod(uint32_t tim_freq, uint32_t update_event_freq,
+                                           uint32_t *prescaler, uint32_t *period);
+__STATIC_INLINE uint32_t MapPriorityToGrouping(uint32_t old_prio, uint32_t old_bits, uint32_t new_bits);
 #if defined(USE_HAL_TIM_REGISTER_CALLBACKS) && (USE_HAL_TIM_REGISTER_CALLBACKS == 1U)
 void TimeBase_TIM_UpdateCallback(hal_tim_handle_t *htim);
 #endif /* USE_HAL_TIM_REGISTER_CALLBACKS */
-
-/* Private functions ---------------------------------------------------------*/
-static hal_status_t tim_timebase_config_tick(hal_tick_freq_t tick_freq)
-{
-  hal_status_t status;
-
-  hal_tim_config_t  config;
-
-  uint32_t tim_freq = HAL_TIM_GetClockFreq(timebase_gethandle());
-
-  config.counter_mode           = HAL_TIM_COUNTER_UP;
-  config.repetition_counter     = 0;
-  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
-
-  status = find_psc_arr(tim_freq, (1000UL / (uint32_t)tick_freq), &config.prescaler, &config.period);
-  if (status == HAL_OK)
-  {
-    status = HAL_TIM_SetConfig(timebase_gethandle(), &config);
-  }
-
-  return status;
-}
-
-hal_status_t find_psc_arr(uint32_t tim_freq, uint32_t Update_event_freq, uint32_t *psc, uint32_t *arr)
-{
-  /* The update event period is calculated as follows:
-   * Update_event = TIM_CLK/((PSC + 1)*(ARR + 1)*(RCR + 1))
-   *
-   * Where: TIM_CLK = timer clock input
-   * PSC = 16-bit prescaler register (0..65535)
-   * ARR = 16/32-bit Autoreload register (1..65535)
-   * RCR = 16-bit repetition counter
-   */
-  uint32_t target = 0;
-  uint32_t ppsc = 0;
-  uint32_t parr = 0;
-
-  if (Update_event_freq == 0 || tim_freq % Update_event_freq != 0)
-  {
-    return HAL_ERROR; /* Invalid parameters */
-  }
-
-  target = tim_freq / Update_event_freq;
-
-  for (ppsc = 0; ppsc <= UINT16_MAX; ppsc++)
-  {
-    if (target % (ppsc + 1) == 0)
-    {
-      parr = (target / (ppsc + 1)) - 1;
-      if (parr >= 1 && parr <= UINT16_MAX) /* ARR min = 1, max = UINT16_MAX (65535) */
-      {
-        *psc = (uint16_t)ppsc;
-        *arr = (uint16_t)parr;
-        return HAL_OK; /* Found a valid pair */
-      }
-    }
-  }
-
-  return HAL_ERROR;
-}
 
 /* Exported functions --------------------------------------------------------*/
 /** @defgroup TimeBase_TIM_Exported_Functions HAL TimeBase TIM Functions
@@ -194,17 +134,23 @@ hal_status_t HAL_InitTick(hal_tick_freq_t tick_freq, uint32_t tick_priority)
 
   if (HAL_TIM_GetState(timebase_gethandle()) == HAL_TIM_STATE_RESET)
   {
+    /* For the first call, initialize the timer timebase */
     if (timebase_init() == NULL)
     {
       return HAL_ERROR;
     }
   }
-  else
+  else if (HAL_TIM_GetState(timebase_gethandle()) == HAL_TIM_STATE_ACTIVE)
   {
+    /* For any other call, if the timer is started, stop it */
     HAL_TIM_Stop_IT(timebase_gethandle());
   }
+  else
+  {
+    /* Nothing to do */
+  }
 
-  status = tim_timebase_config_tick(tick_freq);
+  status = TimTimebaseConfigTick(tick_freq);
 
   if (status == HAL_OK)
   {
@@ -215,13 +161,56 @@ hal_status_t HAL_InitTick(hal_tick_freq_t tick_freq, uint32_t tick_priority)
     uwTickFreq = tick_freq;
     uwTickPrio = tick_priority;
 
-    HAL_CORTEX_NVIC_SetPriority(TIMEBASE_IRQ, (hal_cortex_nvic_preemp_priority_t)tick_priority,
-                                HAL_CORTEX_NVIC_SUB_PRIORITY_0);
+    /* Set the pre-emption priority and sub-priority according to the priority grouping meaning
+       the number of allocated bits used respectively to encode the pre-emption and sub-priority */
+    HAL_CORTEX_NVIC_SetPriority(TIMEBASE_IRQ,
+                                (hal_cortex_nvic_preemp_priority_t)uwTickPrio,
+                                (hal_cortex_nvic_sub_priority_t)uwTicksubPrio);
 
     status = HAL_TIM_Start_IT(timebase_gethandle());
   }
 
   return status;
+}
+
+/**
+  * @brief  Adapts the HAL TIM Timebase interrupt preemption priority and subpriority
+  *         according to changes in the NVIC priority grouping.
+  *         This function recalculates and updates the HAL TIM Timebase interrupt priority values
+  *         based on the previous NVIC priority grouping (stored in @ref uwPrioGroup)
+  *         and the current grouping (read from @ref HAL_CORTEX_NVIC_GetPriorityGrouping).
+  *         It ensures that the priorities remain valid and consistent after a change
+  *         in the NVIC priority grouping.
+  * @note   This function must be called by the user after changing the NVIC
+  *         priority grouping using @ref HAL_CORTEX_NVIC_SetPriorityGrouping.
+  * @note   If the previous priority grouping had no bits allocated for preemption
+  *         priority or subpriority, but the new grouping does, the corresponding
+  *         priority will be set to the maximum value (lowest priority) in the new
+  *         grouping.
+  */
+void HAL_UpdateCoreTickPrio(void)
+{
+  hal_cortex_nvic_priority_group_t current_group = HAL_CORTEX_NVIC_GetPriorityGrouping();
+
+  /* Calculate old and new preemption/subpriority bits */
+  uint32_t old_preempt_bits = 7UL - uwPrioGroup;
+  uint32_t old_sub_bits     = 4UL - old_preempt_bits;
+
+  uint32_t new_preempt_bits = 7UL - (uint32_t)current_group;
+  uint32_t new_sub_bits     = 4UL - new_preempt_bits;
+
+  /* Map priorities from old to new grouping */
+  uwTickPrio    = MapPriorityToGrouping(uwTickPrio,    old_preempt_bits, new_preempt_bits);
+  uwTicksubPrio = MapPriorityToGrouping(uwTicksubPrio, old_sub_bits,     new_sub_bits);
+
+  /* Update to current_group */
+  uwPrioGroup = (uint32_t)current_group;
+
+  /* Set the pre-emption priority and sub-priority according to the priority grouping meaning
+     the number of allocated bits used respectively to encode the pre-emption and sub-priority */
+  HAL_CORTEX_NVIC_SetPriority(TIMEBASE_IRQ,
+                              (hal_cortex_nvic_preemp_priority_t)uwTickPrio,
+                              (hal_cortex_nvic_sub_priority_t)uwTicksubPrio);
 }
 
 /**
@@ -243,6 +232,121 @@ void HAL_ResumeTick(void)
 }
 
 /**
+  * @}
+  */
+
+/* Private functions ---------------------------------------------------------*/
+/**
+  * @brief  Configure the timer time base according to the requested HAL tick frequency.
+  * @param  tick_freq HAL tick frequency.
+  * @retval HAL_OK    Timer configuration completed successfully.
+  * @retval HAL_ERROR Timer configuration failed.
+  */
+static hal_status_t TimTimebaseConfigTick(hal_tick_freq_t tick_freq)
+{
+  hal_status_t status;
+
+  hal_tim_config_t  config;
+
+  uint32_t tim_freq = HAL_TIM_GetClockFreq(timebase_gethandle());
+
+  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
+  config.counter_mode           = HAL_TIM_COUNTER_UP;
+  config.repetition_counter     = 0;
+
+  status = FindPrescalerAndPeriod(tim_freq, (1000UL / (uint32_t)tick_freq), &config.prescaler, &config.period);
+  if (status == HAL_OK)
+  {
+    status = HAL_TIM_SetConfig(timebase_gethandle(), &config);
+  }
+
+  return status;
+}
+
+/**
+  * @brief  Find prescaler and auto-reload values matching the requested update event frequency.
+  * @param  tim_freq Timer input clock frequency.
+  * @param  update_event_freq Requested timer update event frequency.
+  * @param  prescaler Pointer to the computed prescaler value.
+  * @param  period Pointer to the computed period (auto-reload) value.
+  * @retval HAL_OK    A valid prescaler/auto-reload pair was found.
+  * @retval HAL_ERROR No valid pair was found or the input frequency parameters are invalid.
+  */
+hal_status_t FindPrescalerAndPeriod(uint32_t tim_freq, uint32_t update_event_freq,
+                                    uint32_t *prescaler, uint32_t *period)
+{
+  /* The update event period is calculated as follows:
+   * Update_event = TIM_CLK/((PSC + 1)*(ARR + 1)*(RCR + 1))
+   *
+   * Where: TIM_CLK = timer clock input
+   * PSC = 16-bit prescaler register (0..65535)
+   * ARR = 16/32-bit Autoreload register (1..65535)
+   * RCR = 16-bit repetition counter
+   */
+  uint32_t target = 0;
+  uint32_t ppsc = 0;
+  uint32_t parr = 0;
+
+  if (update_event_freq == 0 || tim_freq % update_event_freq != 0)
+  {
+    return HAL_ERROR; /* Invalid parameters */
+  }
+
+  target = tim_freq / update_event_freq;
+
+  for (ppsc = 0; ppsc <= UINT16_MAX; ppsc++)
+  {
+    if (target % (ppsc + 1) == 0)
+    {
+      parr = (target / (ppsc + 1)) - 1;
+      if (parr >= 1 && parr <= UINT16_MAX) /* ARR min = 1, max = UINT16_MAX (65535) */
+      {
+        *prescaler = (uint16_t)ppsc;
+        *period = (uint16_t)parr;
+        return HAL_OK; /* Found a valid pair */
+      }
+    }
+  }
+
+  return HAL_ERROR;
+}
+
+/**
+  * @brief  Map a priority value from one NVIC grouping bit allocation to another.
+  * @param  old_prio Priority value encoded with the previous bit allocation.
+  * @param  old_bits Number of bits allocated in the previous grouping.
+  * @param  new_bits Number of bits allocated in the new grouping.
+  * @retval uint32_t Priority value remapped to the new grouping.
+  */
+__STATIC_INLINE uint32_t MapPriorityToGrouping(uint32_t old_prio, uint32_t old_bits, uint32_t new_bits)
+{
+  uint32_t max_new;
+  uint32_t max_old;
+  uint32_t tmp_old_prio;
+
+  max_new = (1UL << (new_bits & 0x7U)) - 1U;
+  max_old = (1UL << (old_bits & 0x7U)) - 1U;
+
+  /* If old had no bits but new does, assign max new value that gives the lowest priority */
+  if ((old_bits == 0U) && (new_bits > 0U))
+  {
+    return max_new;
+  }
+
+  /* Mask to valid bits */
+  tmp_old_prio = old_prio & max_old;
+
+  if (max_old == 0U)
+  {
+    return (max_new > 0U) ? max_new : 0U;
+  }
+
+  uint32_t new_prio = ((tmp_old_prio * max_new) + (max_old / 2UL)) / max_old;
+
+  return (new_prio > max_new) ? max_new : new_prio;
+}
+
+/**
   * @brief Timer update interrupt callback.
   * @note  Depending on the configuration, it can be registered as a callback or used directly.
   */
@@ -255,7 +359,3 @@ void HAL_TIM_UpdateCallback(hal_tim_handle_t *htim)
   STM32_UNUSED(htim);
   HAL_IncTick();
 }
-
-/**
-  * @}
-  */

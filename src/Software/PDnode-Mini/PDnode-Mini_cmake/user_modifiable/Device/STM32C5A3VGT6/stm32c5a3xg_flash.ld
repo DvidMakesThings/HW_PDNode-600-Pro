@@ -24,8 +24,8 @@ STACK_SIZE = 0x400;
 
 MEMORY
 {
-  ROM (rx) : org = 0x8000000, len = 0x100000
-  RAM (xrw) : org = 0x20000000, len = 0x40000
+  ROM (rx) : org = DEFINED(__pdnm_rom_org) ? __pdnm_rom_org : 0x8000000, len = DEFINED(__pdnm_rom_len) ? __pdnm_rom_len : 0x100000
+  RAM (xrw) : org = 0x20000000, len = DEFINED(__pdnm_ram_len) ? __pdnm_ram_len : 0x40000
 }
 
 SECTIONS
@@ -182,4 +182,12 @@ SECTIONS
   {
     *(.ARM.attributes)
   }
+}
+
+SECTIONS
+{
+  .pdnm_descriptor (ORIGIN(ROM) + LENGTH(ROM) - 64) :
+  {
+    KEEP(*(.pdnm_descriptor))
+  } >ROM
 }

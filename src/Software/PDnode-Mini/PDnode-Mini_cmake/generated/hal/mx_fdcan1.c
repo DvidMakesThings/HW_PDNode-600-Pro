@@ -51,24 +51,28 @@ hal_fdcan_handle_t *mx_fdcan1_init(void)
 
   /* Nominal bitrate                          = 500.000 kbps */
   /* Nominal time quanta                      = 6.94 ns */
-  /* Nominal sample point                     = 87.50 % */
+  /* Nominal sample point                     = 79.86 % */
 
   hal_fdcan_nominal_bit_timing_t fdcan_nominal_bit_timing;
   fdcan_nominal_bit_timing.nominal_prescaler  = 1;
-  fdcan_nominal_bit_timing.nominal_time_seg1  = 251;
-  fdcan_nominal_bit_timing.nominal_time_seg2  = 36;
+  fdcan_nominal_bit_timing.nominal_time_seg1  = 229;
+  fdcan_nominal_bit_timing.nominal_time_seg2  = 58;
   fdcan_nominal_bit_timing.nominal_jump_width = 1;
 
-  /* Data bit timing parameters are not used in Classic CAN or non-BRS modes */
-  /* hal_fdcan_data_bit_timing_t fdcan_data_bit_timing;                      */
-  /* fdcan_data_bit_timing.data_prescaler     = 1U;                          */
-  /* fdcan_data_bit_timing.data_time_seg1     = 1U;                          */
-  /* fdcan_data_bit_timing.data_time_seg2     = 1U;                          */
-  /* fdcan_data_bit_timing.data_jump_width    = 1U;                          */
+  /* Data bitrate                             = 2000.000 kbps */
+  /* Data time quanta                         = 13.89 ns */
+  /* Data sample point                        = 75.00 % */
+
+  hal_fdcan_data_bit_timing_t fdcan_data_bit_timing;
+  fdcan_data_bit_timing.data_prescaler        = 2;
+  fdcan_data_bit_timing.data_time_seg1        = 26;
+  fdcan_data_bit_timing.data_time_seg2        = 9;
+  fdcan_data_bit_timing.data_jump_width       = 1;
 
   fdcan_config.nominal_bit_timing   = fdcan_nominal_bit_timing;
+  fdcan_config.data_bit_timing      = fdcan_data_bit_timing;
 
-  fdcan_config.frame_format         = HAL_FDCAN_FRAME_FORMAT_CLASSIC_CAN;
+  fdcan_config.frame_format         = HAL_FDCAN_FRAME_FORMAT_FD_BRS;
   fdcan_config.mode                 = HAL_FDCAN_MODE_NORMAL;
   fdcan_config.auto_retransmission  = HAL_FDCAN_AUTO_RETRANSMISSION_ENABLE;
   fdcan_config.transmit_pause       = HAL_FDCAN_TRANSMIT_PAUSE_DISABLE;
@@ -121,11 +125,36 @@ hal_fdcan_handle_t *mx_fdcan1_init(void)
   gpio_config.alternate   = HAL_GPIO_AF_9;
   HAL_GPIO_Init(HAL_GPIOB, HAL_GPIO_PIN_8 | HAL_GPIO_PIN_9, &gpio_config);
 
+  /* Enable individual interrupts */
+  if (HAL_FDCAN_EnableInterrupts(&hFDCAN1, HAL_FDCAN_IT_RX_FIFO_0_NEW_MSG) != HAL_OK)
+  {
+    return NULL;
+  }
+
+  /* Connect interrupt groups to interrupt line_0 */
+  if (HAL_FDCAN_SetInterruptGroupsToLine(&hFDCAN1,
+                                         HAL_FDCAN_IT_GROUP_RX_FIFO_0,
+                                         HAL_FDCAN_IT_LINE_0) != HAL_OK)
+  {
+    return NULL;
+  }
+
+  if (HAL_FDCAN_EnableInterruptLines(&hFDCAN1, HAL_FDCAN_IT_LINE_0) != HAL_OK)
+  {
+    return NULL;
+  }
+
+  HAL_CORTEX_NVIC_SetPriority(FDCAN1_IT0_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_5, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
+  HAL_CORTEX_NVIC_EnableIRQ(FDCAN1_IT0_IRQn);
+
   return &hFDCAN1;
 }
 
 void mx_fdcan1_deinit(void)
 {
+  /* Disable the FDCAN interrupt line 0 */
+  HAL_CORTEX_NVIC_DisableIRQ(FDCAN1_IT0_IRQn);
+
   /* Deinitialize the FDCAN peripheral */
   (void)HAL_FDCAN_DeInit(&hFDCAN1);
 
@@ -136,4 +165,12 @@ void mx_fdcan1_deinit(void)
 hal_fdcan_handle_t *mx_fdcan1_gethandle(void)
 {
   return &hFDCAN1;
+}
+
+/******************************************************************************/
+/*                             FDCAN1 Interrupt 0                             */
+/******************************************************************************/
+void FDCAN1_IT0_IRQHandler(void)
+{
+  HAL_FDCAN_Line0_IRQHandler(&hFDCAN1);
 }

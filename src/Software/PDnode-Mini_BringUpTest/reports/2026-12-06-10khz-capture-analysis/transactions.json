@@ -1,0 +1,8228 @@
+[
+  {
+    "start_us": 219,
+    "end_us": 432,
+    "start_row": 219,
+    "end_row": 432,
+    "addr7": "0x70",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 224,
+        "hex": "E0",
+        "ack": true,
+        "ack_time_us": 317
+      },
+      {
+        "byte": 0,
+        "hex": "00",
+        "ack": true,
+        "ack_time_us": 416
+      }
+    ],
+    "clocks": 19,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 554779,
+    "end_us": 554992,
+    "start_row": 554779,
+    "end_row": 554992,
+    "addr7": "0x70",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 225,
+        "hex": "E1",
+        "ack": true,
+        "ack_time_us": 554878
+      },
+      {
+        "byte": 1,
+        "hex": "01",
+        "ack": false,
+        "ack_time_us": 554976
+      }
+    ],
+    "clocks": 19,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 555026,
+    "end_us": 555140,
+    "start_row": 555026,
+    "end_row": 555140,
+    "addr7": "0x08",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 16,
+        "hex": "10",
+        "ack": false,
+        "ack_time_us": 555124
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 555146,
+    "end_us": 555261,
+    "start_row": 555146,
+    "end_row": 555261,
+    "addr7": "0x08",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 16,
+        "hex": "10",
+        "ack": false,
+        "ack_time_us": 555244
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 555266,
+    "end_us": 555381,
+    "start_row": 555266,
+    "end_row": 555381,
+    "addr7": "0x08",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 16,
+        "hex": "10",
+        "ack": false,
+        "ack_time_us": 555364
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 555386,
+    "end_us": 555501,
+    "start_row": 555386,
+    "end_row": 555501,
+    "addr7": "0x08",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 17,
+        "hex": "11",
+        "ack": false,
+        "ack_time_us": 555485
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 555534,
+    "end_us": 555649,
+    "start_row": 555534,
+    "end_row": 555649,
+    "addr7": "0x09",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 18,
+        "hex": "12",
+        "ack": false,
+        "ack_time_us": 555633
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 555655,
+    "end_us": 555769,
+    "start_row": 555655,
+    "end_row": 555769,
+    "addr7": "0x09",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 18,
+        "hex": "12",
+        "ack": false,
+        "ack_time_us": 555753
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 555775,
+    "end_us": 555890,
+    "start_row": 555775,
+    "end_row": 555890,
+    "addr7": "0x09",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 18,
+        "hex": "12",
+        "ack": false,
+        "ack_time_us": 555873
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 555895,
+    "end_us": 556010,
+    "start_row": 555895,
+    "end_row": 556010,
+    "addr7": "0x09",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 19,
+        "hex": "13",
+        "ack": false,
+        "ack_time_us": 555993
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 556043,
+    "end_us": 556158,
+    "start_row": 556043,
+    "end_row": 556158,
+    "addr7": "0x0A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 20,
+        "hex": "14",
+        "ack": false,
+        "ack_time_us": 556141
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 556163,
+    "end_us": 556278,
+    "start_row": 556163,
+    "end_row": 556278,
+    "addr7": "0x0A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 20,
+        "hex": "14",
+        "ack": false,
+        "ack_time_us": 556262
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 556284,
+    "end_us": 556398,
+    "start_row": 556284,
+    "end_row": 556398,
+    "addr7": "0x0A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 20,
+        "hex": "14",
+        "ack": false,
+        "ack_time_us": 556382
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 556404,
+    "end_us": 556519,
+    "start_row": 556404,
+    "end_row": 556519,
+    "addr7": "0x0A",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 21,
+        "hex": "15",
+        "ack": false,
+        "ack_time_us": 556502
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 556552,
+    "end_us": 556666,
+    "start_row": 556552,
+    "end_row": 556666,
+    "addr7": "0x0B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 22,
+        "hex": "16",
+        "ack": false,
+        "ack_time_us": 556650
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 556672,
+    "end_us": 556787,
+    "start_row": 556672,
+    "end_row": 556787,
+    "addr7": "0x0B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 22,
+        "hex": "16",
+        "ack": false,
+        "ack_time_us": 556770
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 556792,
+    "end_us": 556907,
+    "start_row": 556792,
+    "end_row": 556907,
+    "addr7": "0x0B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 22,
+        "hex": "16",
+        "ack": false,
+        "ack_time_us": 556891
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 556912,
+    "end_us": 557027,
+    "start_row": 556912,
+    "end_row": 557027,
+    "addr7": "0x0B",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 23,
+        "hex": "17",
+        "ack": false,
+        "ack_time_us": 557011
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 557060,
+    "end_us": 557175,
+    "start_row": 557060,
+    "end_row": 557175,
+    "addr7": "0x0C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 24,
+        "hex": "18",
+        "ack": false,
+        "ack_time_us": 557159
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 557181,
+    "end_us": 557295,
+    "start_row": 557181,
+    "end_row": 557295,
+    "addr7": "0x0C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 24,
+        "hex": "18",
+        "ack": false,
+        "ack_time_us": 557279
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 557301,
+    "end_us": 557416,
+    "start_row": 557301,
+    "end_row": 557416,
+    "addr7": "0x0C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 24,
+        "hex": "18",
+        "ack": false,
+        "ack_time_us": 557399
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 557421,
+    "end_us": 557536,
+    "start_row": 557421,
+    "end_row": 557536,
+    "addr7": "0x0C",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 25,
+        "hex": "19",
+        "ack": false,
+        "ack_time_us": 557519
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 557569,
+    "end_us": 557684,
+    "start_row": 557569,
+    "end_row": 557684,
+    "addr7": "0x0D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 26,
+        "hex": "1A",
+        "ack": false,
+        "ack_time_us": 557667
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 557689,
+    "end_us": 557804,
+    "start_row": 557689,
+    "end_row": 557804,
+    "addr7": "0x0D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 26,
+        "hex": "1A",
+        "ack": false,
+        "ack_time_us": 557788
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 557810,
+    "end_us": 557924,
+    "start_row": 557810,
+    "end_row": 557924,
+    "addr7": "0x0D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 26,
+        "hex": "1A",
+        "ack": false,
+        "ack_time_us": 557908
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 557930,
+    "end_us": 558045,
+    "start_row": 557930,
+    "end_row": 558045,
+    "addr7": "0x0D",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 27,
+        "hex": "1B",
+        "ack": false,
+        "ack_time_us": 558028
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 558078,
+    "end_us": 558192,
+    "start_row": 558078,
+    "end_row": 558192,
+    "addr7": "0x0E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 28,
+        "hex": "1C",
+        "ack": false,
+        "ack_time_us": 558176
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 558198,
+    "end_us": 558313,
+    "start_row": 558198,
+    "end_row": 558313,
+    "addr7": "0x0E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 28,
+        "hex": "1C",
+        "ack": false,
+        "ack_time_us": 558296
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 558318,
+    "end_us": 558433,
+    "start_row": 558318,
+    "end_row": 558433,
+    "addr7": "0x0E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 28,
+        "hex": "1C",
+        "ack": false,
+        "ack_time_us": 558416
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 558438,
+    "end_us": 558553,
+    "start_row": 558438,
+    "end_row": 558553,
+    "addr7": "0x0E",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 29,
+        "hex": "1D",
+        "ack": false,
+        "ack_time_us": 558537
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 558586,
+    "end_us": 558701,
+    "start_row": 558586,
+    "end_row": 558701,
+    "addr7": "0x0F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 30,
+        "hex": "1E",
+        "ack": false,
+        "ack_time_us": 558685
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 558707,
+    "end_us": 558821,
+    "start_row": 558707,
+    "end_row": 558821,
+    "addr7": "0x0F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 30,
+        "hex": "1E",
+        "ack": false,
+        "ack_time_us": 558805
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 558827,
+    "end_us": 558942,
+    "start_row": 558827,
+    "end_row": 558942,
+    "addr7": "0x0F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 30,
+        "hex": "1E",
+        "ack": false,
+        "ack_time_us": 558925
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 558947,
+    "end_us": 559062,
+    "start_row": 558947,
+    "end_row": 559062,
+    "addr7": "0x0F",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 31,
+        "hex": "1F",
+        "ack": false,
+        "ack_time_us": 559045
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 559095,
+    "end_us": 559210,
+    "start_row": 559095,
+    "end_row": 559210,
+    "addr7": "0x10",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 32,
+        "hex": "20",
+        "ack": false,
+        "ack_time_us": 559193
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 559215,
+    "end_us": 559330,
+    "start_row": 559215,
+    "end_row": 559330,
+    "addr7": "0x10",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 32,
+        "hex": "20",
+        "ack": false,
+        "ack_time_us": 559314
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 559336,
+    "end_us": 559450,
+    "start_row": 559336,
+    "end_row": 559450,
+    "addr7": "0x10",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 32,
+        "hex": "20",
+        "ack": false,
+        "ack_time_us": 559434
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 559456,
+    "end_us": 559571,
+    "start_row": 559456,
+    "end_row": 559571,
+    "addr7": "0x10",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 33,
+        "hex": "21",
+        "ack": false,
+        "ack_time_us": 559554
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 559604,
+    "end_us": 559719,
+    "start_row": 559604,
+    "end_row": 559719,
+    "addr7": "0x11",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 34,
+        "hex": "22",
+        "ack": false,
+        "ack_time_us": 559702
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 559724,
+    "end_us": 559839,
+    "start_row": 559724,
+    "end_row": 559839,
+    "addr7": "0x11",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 34,
+        "hex": "22",
+        "ack": false,
+        "ack_time_us": 559823
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 559845,
+    "end_us": 559959,
+    "start_row": 559845,
+    "end_row": 559959,
+    "addr7": "0x11",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 34,
+        "hex": "22",
+        "ack": false,
+        "ack_time_us": 559943
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 559965,
+    "end_us": 560080,
+    "start_row": 559965,
+    "end_row": 560080,
+    "addr7": "0x11",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 35,
+        "hex": "23",
+        "ack": false,
+        "ack_time_us": 560063
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 560113,
+    "end_us": 560228,
+    "start_row": 560113,
+    "end_row": 560228,
+    "addr7": "0x12",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 36,
+        "hex": "24",
+        "ack": false,
+        "ack_time_us": 560211
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 560233,
+    "end_us": 560348,
+    "start_row": 560233,
+    "end_row": 560348,
+    "addr7": "0x12",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 36,
+        "hex": "24",
+        "ack": false,
+        "ack_time_us": 560332
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 560354,
+    "end_us": 560468,
+    "start_row": 560354,
+    "end_row": 560468,
+    "addr7": "0x12",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 36,
+        "hex": "24",
+        "ack": false,
+        "ack_time_us": 560452
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 560474,
+    "end_us": 560589,
+    "start_row": 560474,
+    "end_row": 560589,
+    "addr7": "0x12",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 37,
+        "hex": "25",
+        "ack": false,
+        "ack_time_us": 560572
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 560622,
+    "end_us": 560737,
+    "start_row": 560622,
+    "end_row": 560737,
+    "addr7": "0x13",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 38,
+        "hex": "26",
+        "ack": false,
+        "ack_time_us": 560720
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 560742,
+    "end_us": 560857,
+    "start_row": 560742,
+    "end_row": 560857,
+    "addr7": "0x13",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 38,
+        "hex": "26",
+        "ack": false,
+        "ack_time_us": 560841
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 560863,
+    "end_us": 560977,
+    "start_row": 560863,
+    "end_row": 560977,
+    "addr7": "0x13",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 38,
+        "hex": "26",
+        "ack": false,
+        "ack_time_us": 560961
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 560983,
+    "end_us": 561098,
+    "start_row": 560983,
+    "end_row": 561098,
+    "addr7": "0x13",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 39,
+        "hex": "27",
+        "ack": false,
+        "ack_time_us": 561081
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 561131,
+    "end_us": 561246,
+    "start_row": 561131,
+    "end_row": 561246,
+    "addr7": "0x14",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 40,
+        "hex": "28",
+        "ack": false,
+        "ack_time_us": 561229
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 561251,
+    "end_us": 561366,
+    "start_row": 561251,
+    "end_row": 561366,
+    "addr7": "0x14",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 40,
+        "hex": "28",
+        "ack": false,
+        "ack_time_us": 561350
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 561372,
+    "end_us": 561486,
+    "start_row": 561372,
+    "end_row": 561486,
+    "addr7": "0x14",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 40,
+        "hex": "28",
+        "ack": false,
+        "ack_time_us": 561470
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 561492,
+    "end_us": 561607,
+    "start_row": 561492,
+    "end_row": 561607,
+    "addr7": "0x14",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 41,
+        "hex": "29",
+        "ack": false,
+        "ack_time_us": 561590
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 561640,
+    "end_us": 561755,
+    "start_row": 561640,
+    "end_row": 561755,
+    "addr7": "0x15",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 42,
+        "hex": "2A",
+        "ack": false,
+        "ack_time_us": 561738
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 561760,
+    "end_us": 561875,
+    "start_row": 561760,
+    "end_row": 561875,
+    "addr7": "0x15",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 42,
+        "hex": "2A",
+        "ack": false,
+        "ack_time_us": 561859
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 561881,
+    "end_us": 561995,
+    "start_row": 561881,
+    "end_row": 561995,
+    "addr7": "0x15",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 42,
+        "hex": "2A",
+        "ack": false,
+        "ack_time_us": 561979
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 562001,
+    "end_us": 562116,
+    "start_row": 562001,
+    "end_row": 562116,
+    "addr7": "0x15",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 43,
+        "hex": "2B",
+        "ack": false,
+        "ack_time_us": 562099
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 562149,
+    "end_us": 562264,
+    "start_row": 562149,
+    "end_row": 562264,
+    "addr7": "0x16",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 44,
+        "hex": "2C",
+        "ack": false,
+        "ack_time_us": 562248
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 562269,
+    "end_us": 562384,
+    "start_row": 562269,
+    "end_row": 562384,
+    "addr7": "0x16",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 44,
+        "hex": "2C",
+        "ack": false,
+        "ack_time_us": 562368
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 562390,
+    "end_us": 562504,
+    "start_row": 562390,
+    "end_row": 562504,
+    "addr7": "0x16",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 44,
+        "hex": "2C",
+        "ack": false,
+        "ack_time_us": 562488
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 562510,
+    "end_us": 562625,
+    "start_row": 562510,
+    "end_row": 562625,
+    "addr7": "0x16",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 45,
+        "hex": "2D",
+        "ack": false,
+        "ack_time_us": 562608
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 562658,
+    "end_us": 562773,
+    "start_row": 562658,
+    "end_row": 562773,
+    "addr7": "0x17",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 46,
+        "hex": "2E",
+        "ack": false,
+        "ack_time_us": 562757
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 562778,
+    "end_us": 562893,
+    "start_row": 562778,
+    "end_row": 562893,
+    "addr7": "0x17",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 46,
+        "hex": "2E",
+        "ack": false,
+        "ack_time_us": 562877
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 562899,
+    "end_us": 563013,
+    "start_row": 562899,
+    "end_row": 563013,
+    "addr7": "0x17",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 46,
+        "hex": "2E",
+        "ack": false,
+        "ack_time_us": 562997
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 563019,
+    "end_us": 563134,
+    "start_row": 563019,
+    "end_row": 563134,
+    "addr7": "0x17",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 47,
+        "hex": "2F",
+        "ack": false,
+        "ack_time_us": 563117
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 563167,
+    "end_us": 563282,
+    "start_row": 563167,
+    "end_row": 563282,
+    "addr7": "0x18",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 48,
+        "hex": "30",
+        "ack": false,
+        "ack_time_us": 563266
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 563287,
+    "end_us": 563402,
+    "start_row": 563287,
+    "end_row": 563402,
+    "addr7": "0x18",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 48,
+        "hex": "30",
+        "ack": false,
+        "ack_time_us": 563386
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 563408,
+    "end_us": 563522,
+    "start_row": 563408,
+    "end_row": 563522,
+    "addr7": "0x18",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 48,
+        "hex": "30",
+        "ack": false,
+        "ack_time_us": 563506
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 563528,
+    "end_us": 563643,
+    "start_row": 563528,
+    "end_row": 563643,
+    "addr7": "0x18",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 49,
+        "hex": "31",
+        "ack": false,
+        "ack_time_us": 563626
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 563676,
+    "end_us": 563791,
+    "start_row": 563676,
+    "end_row": 563791,
+    "addr7": "0x19",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 50,
+        "hex": "32",
+        "ack": false,
+        "ack_time_us": 563775
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 563797,
+    "end_us": 563911,
+    "start_row": 563797,
+    "end_row": 563911,
+    "addr7": "0x19",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 50,
+        "hex": "32",
+        "ack": false,
+        "ack_time_us": 563895
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 563917,
+    "end_us": 564032,
+    "start_row": 563917,
+    "end_row": 564032,
+    "addr7": "0x19",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 50,
+        "hex": "32",
+        "ack": false,
+        "ack_time_us": 564015
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 564037,
+    "end_us": 564152,
+    "start_row": 564037,
+    "end_row": 564152,
+    "addr7": "0x19",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 51,
+        "hex": "33",
+        "ack": false,
+        "ack_time_us": 564135
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 564185,
+    "end_us": 564300,
+    "start_row": 564185,
+    "end_row": 564300,
+    "addr7": "0x1A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 52,
+        "hex": "34",
+        "ack": false,
+        "ack_time_us": 564284
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 564306,
+    "end_us": 564420,
+    "start_row": 564306,
+    "end_row": 564420,
+    "addr7": "0x1A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 52,
+        "hex": "34",
+        "ack": false,
+        "ack_time_us": 564404
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 564426,
+    "end_us": 564541,
+    "start_row": 564426,
+    "end_row": 564541,
+    "addr7": "0x1A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 52,
+        "hex": "34",
+        "ack": false,
+        "ack_time_us": 564524
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 564546,
+    "end_us": 564661,
+    "start_row": 564546,
+    "end_row": 564661,
+    "addr7": "0x1A",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 53,
+        "hex": "35",
+        "ack": false,
+        "ack_time_us": 564645
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 564694,
+    "end_us": 564809,
+    "start_row": 564694,
+    "end_row": 564809,
+    "addr7": "0x1B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 54,
+        "hex": "36",
+        "ack": false,
+        "ack_time_us": 564793
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 564815,
+    "end_us": 564929,
+    "start_row": 564815,
+    "end_row": 564929,
+    "addr7": "0x1B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 54,
+        "hex": "36",
+        "ack": false,
+        "ack_time_us": 564913
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 564935,
+    "end_us": 565050,
+    "start_row": 564935,
+    "end_row": 565050,
+    "addr7": "0x1B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 54,
+        "hex": "36",
+        "ack": false,
+        "ack_time_us": 565033
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 565055,
+    "end_us": 565170,
+    "start_row": 565055,
+    "end_row": 565170,
+    "addr7": "0x1B",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 55,
+        "hex": "37",
+        "ack": false,
+        "ack_time_us": 565154
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 565204,
+    "end_us": 565318,
+    "start_row": 565204,
+    "end_row": 565318,
+    "addr7": "0x1C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 56,
+        "hex": "38",
+        "ack": false,
+        "ack_time_us": 565302
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 565324,
+    "end_us": 565438,
+    "start_row": 565324,
+    "end_row": 565438,
+    "addr7": "0x1C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 56,
+        "hex": "38",
+        "ack": false,
+        "ack_time_us": 565422
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 565444,
+    "end_us": 565559,
+    "start_row": 565444,
+    "end_row": 565559,
+    "addr7": "0x1C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 56,
+        "hex": "38",
+        "ack": false,
+        "ack_time_us": 565542
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 565564,
+    "end_us": 565679,
+    "start_row": 565564,
+    "end_row": 565679,
+    "addr7": "0x1C",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 57,
+        "hex": "39",
+        "ack": false,
+        "ack_time_us": 565663
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 565713,
+    "end_us": 565827,
+    "start_row": 565713,
+    "end_row": 565827,
+    "addr7": "0x1D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 58,
+        "hex": "3A",
+        "ack": false,
+        "ack_time_us": 565811
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 565833,
+    "end_us": 565948,
+    "start_row": 565833,
+    "end_row": 565948,
+    "addr7": "0x1D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 58,
+        "hex": "3A",
+        "ack": false,
+        "ack_time_us": 565931
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 565953,
+    "end_us": 566068,
+    "start_row": 565953,
+    "end_row": 566068,
+    "addr7": "0x1D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 58,
+        "hex": "3A",
+        "ack": false,
+        "ack_time_us": 566051
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 566073,
+    "end_us": 566188,
+    "start_row": 566073,
+    "end_row": 566188,
+    "addr7": "0x1D",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 59,
+        "hex": "3B",
+        "ack": false,
+        "ack_time_us": 566172
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 566222,
+    "end_us": 566336,
+    "start_row": 566222,
+    "end_row": 566336,
+    "addr7": "0x1E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 60,
+        "hex": "3C",
+        "ack": false,
+        "ack_time_us": 566320
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 566342,
+    "end_us": 566457,
+    "start_row": 566342,
+    "end_row": 566457,
+    "addr7": "0x1E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 60,
+        "hex": "3C",
+        "ack": false,
+        "ack_time_us": 566440
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 566462,
+    "end_us": 566577,
+    "start_row": 566462,
+    "end_row": 566577,
+    "addr7": "0x1E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 60,
+        "hex": "3C",
+        "ack": false,
+        "ack_time_us": 566560
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 566582,
+    "end_us": 566697,
+    "start_row": 566582,
+    "end_row": 566697,
+    "addr7": "0x1E",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 61,
+        "hex": "3D",
+        "ack": false,
+        "ack_time_us": 566681
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 566731,
+    "end_us": 566845,
+    "start_row": 566731,
+    "end_row": 566845,
+    "addr7": "0x1F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 62,
+        "hex": "3E",
+        "ack": false,
+        "ack_time_us": 566829
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 566851,
+    "end_us": 566966,
+    "start_row": 566851,
+    "end_row": 566966,
+    "addr7": "0x1F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 62,
+        "hex": "3E",
+        "ack": false,
+        "ack_time_us": 566949
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 566971,
+    "end_us": 567086,
+    "start_row": 566971,
+    "end_row": 567086,
+    "addr7": "0x1F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 62,
+        "hex": "3E",
+        "ack": false,
+        "ack_time_us": 567070
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 567091,
+    "end_us": 567206,
+    "start_row": 567091,
+    "end_row": 567206,
+    "addr7": "0x1F",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 63,
+        "hex": "3F",
+        "ack": false,
+        "ack_time_us": 567190
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 567240,
+    "end_us": 567355,
+    "start_row": 567240,
+    "end_row": 567355,
+    "addr7": "0x20",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 64,
+        "hex": "40",
+        "ack": true,
+        "ack_time_us": 567338
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 567360,
+    "end_us": 567573,
+    "start_row": 567360,
+    "end_row": 567573,
+    "addr7": "0x20",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 65,
+        "hex": "41",
+        "ack": true,
+        "ack_time_us": 567458
+      },
+      {
+        "byte": 1,
+        "hex": "01",
+        "ack": false,
+        "ack_time_us": 567557
+      }
+    ],
+    "clocks": 19,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 567610,
+    "end_us": 567724,
+    "start_row": 567610,
+    "end_row": 567724,
+    "addr7": "0x21",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 66,
+        "hex": "42",
+        "ack": false,
+        "ack_time_us": 567708
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 567730,
+    "end_us": 567845,
+    "start_row": 567730,
+    "end_row": 567845,
+    "addr7": "0x21",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 66,
+        "hex": "42",
+        "ack": false,
+        "ack_time_us": 567828
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 567850,
+    "end_us": 567965,
+    "start_row": 567850,
+    "end_row": 567965,
+    "addr7": "0x21",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 66,
+        "hex": "42",
+        "ack": false,
+        "ack_time_us": 567949
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 567971,
+    "end_us": 568085,
+    "start_row": 567971,
+    "end_row": 568085,
+    "addr7": "0x21",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 67,
+        "hex": "43",
+        "ack": false,
+        "ack_time_us": 568069
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 568119,
+    "end_us": 568234,
+    "start_row": 568119,
+    "end_row": 568234,
+    "addr7": "0x22",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 68,
+        "hex": "44",
+        "ack": false,
+        "ack_time_us": 568217
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 568239,
+    "end_us": 568354,
+    "start_row": 568239,
+    "end_row": 568354,
+    "addr7": "0x22",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 68,
+        "hex": "44",
+        "ack": false,
+        "ack_time_us": 568337
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 568359,
+    "end_us": 568474,
+    "start_row": 568359,
+    "end_row": 568474,
+    "addr7": "0x22",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 68,
+        "hex": "44",
+        "ack": false,
+        "ack_time_us": 568458
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 568480,
+    "end_us": 568594,
+    "start_row": 568480,
+    "end_row": 568594,
+    "addr7": "0x22",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 69,
+        "hex": "45",
+        "ack": false,
+        "ack_time_us": 568578
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 568628,
+    "end_us": 568743,
+    "start_row": 568628,
+    "end_row": 568743,
+    "addr7": "0x23",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 70,
+        "hex": "46",
+        "ack": false,
+        "ack_time_us": 568726
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 568748,
+    "end_us": 568863,
+    "start_row": 568748,
+    "end_row": 568863,
+    "addr7": "0x23",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 70,
+        "hex": "46",
+        "ack": false,
+        "ack_time_us": 568847
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 568868,
+    "end_us": 568983,
+    "start_row": 568868,
+    "end_row": 568983,
+    "addr7": "0x23",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 70,
+        "hex": "46",
+        "ack": false,
+        "ack_time_us": 568967
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 568989,
+    "end_us": 569103,
+    "start_row": 568989,
+    "end_row": 569103,
+    "addr7": "0x23",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 71,
+        "hex": "47",
+        "ack": false,
+        "ack_time_us": 569087
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 569137,
+    "end_us": 569252,
+    "start_row": 569137,
+    "end_row": 569252,
+    "addr7": "0x24",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 72,
+        "hex": "48",
+        "ack": false,
+        "ack_time_us": 569235
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 569257,
+    "end_us": 569372,
+    "start_row": 569257,
+    "end_row": 569372,
+    "addr7": "0x24",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 72,
+        "hex": "48",
+        "ack": false,
+        "ack_time_us": 569356
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 569378,
+    "end_us": 569492,
+    "start_row": 569378,
+    "end_row": 569492,
+    "addr7": "0x24",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 72,
+        "hex": "48",
+        "ack": false,
+        "ack_time_us": 569476
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 569498,
+    "end_us": 569613,
+    "start_row": 569498,
+    "end_row": 569613,
+    "addr7": "0x24",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 73,
+        "hex": "49",
+        "ack": false,
+        "ack_time_us": 569596
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 569646,
+    "end_us": 569761,
+    "start_row": 569646,
+    "end_row": 569761,
+    "addr7": "0x25",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 74,
+        "hex": "4A",
+        "ack": false,
+        "ack_time_us": 569745
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 569766,
+    "end_us": 569881,
+    "start_row": 569766,
+    "end_row": 569881,
+    "addr7": "0x25",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 74,
+        "hex": "4A",
+        "ack": false,
+        "ack_time_us": 569865
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 569887,
+    "end_us": 570001,
+    "start_row": 569887,
+    "end_row": 570001,
+    "addr7": "0x25",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 74,
+        "hex": "4A",
+        "ack": false,
+        "ack_time_us": 569985
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 570007,
+    "end_us": 570122,
+    "start_row": 570007,
+    "end_row": 570122,
+    "addr7": "0x25",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 75,
+        "hex": "4B",
+        "ack": false,
+        "ack_time_us": 570105
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 570155,
+    "end_us": 570270,
+    "start_row": 570155,
+    "end_row": 570270,
+    "addr7": "0x26",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 76,
+        "hex": "4C",
+        "ack": false,
+        "ack_time_us": 570254
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 570276,
+    "end_us": 570390,
+    "start_row": 570276,
+    "end_row": 570390,
+    "addr7": "0x26",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 76,
+        "hex": "4C",
+        "ack": false,
+        "ack_time_us": 570374
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 570396,
+    "end_us": 570511,
+    "start_row": 570396,
+    "end_row": 570511,
+    "addr7": "0x26",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 76,
+        "hex": "4C",
+        "ack": false,
+        "ack_time_us": 570494
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 570516,
+    "end_us": 570631,
+    "start_row": 570516,
+    "end_row": 570631,
+    "addr7": "0x26",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 77,
+        "hex": "4D",
+        "ack": false,
+        "ack_time_us": 570614
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 570664,
+    "end_us": 570779,
+    "start_row": 570664,
+    "end_row": 570779,
+    "addr7": "0x27",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 78,
+        "hex": "4E",
+        "ack": false,
+        "ack_time_us": 570763
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 570785,
+    "end_us": 570899,
+    "start_row": 570785,
+    "end_row": 570899,
+    "addr7": "0x27",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 78,
+        "hex": "4E",
+        "ack": false,
+        "ack_time_us": 570883
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 570905,
+    "end_us": 571020,
+    "start_row": 570905,
+    "end_row": 571020,
+    "addr7": "0x27",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 78,
+        "hex": "4E",
+        "ack": false,
+        "ack_time_us": 571003
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 571025,
+    "end_us": 571140,
+    "start_row": 571025,
+    "end_row": 571140,
+    "addr7": "0x27",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 79,
+        "hex": "4F",
+        "ack": false,
+        "ack_time_us": 571123
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 571173,
+    "end_us": 571288,
+    "start_row": 571173,
+    "end_row": 571288,
+    "addr7": "0x28",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 80,
+        "hex": "50",
+        "ack": false,
+        "ack_time_us": 571272
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 571294,
+    "end_us": 571408,
+    "start_row": 571294,
+    "end_row": 571408,
+    "addr7": "0x28",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 80,
+        "hex": "50",
+        "ack": false,
+        "ack_time_us": 571392
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 571414,
+    "end_us": 571529,
+    "start_row": 571414,
+    "end_row": 571529,
+    "addr7": "0x28",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 80,
+        "hex": "50",
+        "ack": false,
+        "ack_time_us": 571512
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 571534,
+    "end_us": 571649,
+    "start_row": 571534,
+    "end_row": 571649,
+    "addr7": "0x28",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 81,
+        "hex": "51",
+        "ack": false,
+        "ack_time_us": 571633
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 571683,
+    "end_us": 571797,
+    "start_row": 571683,
+    "end_row": 571797,
+    "addr7": "0x29",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 82,
+        "hex": "52",
+        "ack": false,
+        "ack_time_us": 571781
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 571803,
+    "end_us": 571918,
+    "start_row": 571803,
+    "end_row": 571918,
+    "addr7": "0x29",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 82,
+        "hex": "52",
+        "ack": false,
+        "ack_time_us": 571901
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 571923,
+    "end_us": 572038,
+    "start_row": 571923,
+    "end_row": 572038,
+    "addr7": "0x29",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 82,
+        "hex": "52",
+        "ack": false,
+        "ack_time_us": 572021
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 572043,
+    "end_us": 572158,
+    "start_row": 572043,
+    "end_row": 572158,
+    "addr7": "0x29",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 83,
+        "hex": "53",
+        "ack": false,
+        "ack_time_us": 572142
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 572192,
+    "end_us": 572306,
+    "start_row": 572192,
+    "end_row": 572306,
+    "addr7": "0x2A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 84,
+        "hex": "54",
+        "ack": false,
+        "ack_time_us": 572290
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 572312,
+    "end_us": 572427,
+    "start_row": 572312,
+    "end_row": 572427,
+    "addr7": "0x2A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 84,
+        "hex": "54",
+        "ack": false,
+        "ack_time_us": 572410
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 572432,
+    "end_us": 572547,
+    "start_row": 572432,
+    "end_row": 572547,
+    "addr7": "0x2A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 84,
+        "hex": "54",
+        "ack": false,
+        "ack_time_us": 572531
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 572552,
+    "end_us": 572667,
+    "start_row": 572552,
+    "end_row": 572667,
+    "addr7": "0x2A",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 85,
+        "hex": "55",
+        "ack": false,
+        "ack_time_us": 572651
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 572701,
+    "end_us": 572816,
+    "start_row": 572701,
+    "end_row": 572816,
+    "addr7": "0x2B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 86,
+        "hex": "56",
+        "ack": false,
+        "ack_time_us": 572799
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 572821,
+    "end_us": 572936,
+    "start_row": 572821,
+    "end_row": 572936,
+    "addr7": "0x2B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 86,
+        "hex": "56",
+        "ack": false,
+        "ack_time_us": 572919
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 572941,
+    "end_us": 573056,
+    "start_row": 572941,
+    "end_row": 573056,
+    "addr7": "0x2B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 86,
+        "hex": "56",
+        "ack": false,
+        "ack_time_us": 573040
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 573062,
+    "end_us": 573176,
+    "start_row": 573062,
+    "end_row": 573176,
+    "addr7": "0x2B",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 87,
+        "hex": "57",
+        "ack": false,
+        "ack_time_us": 573160
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 573210,
+    "end_us": 573325,
+    "start_row": 573210,
+    "end_row": 573325,
+    "addr7": "0x2C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 88,
+        "hex": "58",
+        "ack": false,
+        "ack_time_us": 573308
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 573330,
+    "end_us": 573445,
+    "start_row": 573330,
+    "end_row": 573445,
+    "addr7": "0x2C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 88,
+        "hex": "58",
+        "ack": false,
+        "ack_time_us": 573429
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 573450,
+    "end_us": 573565,
+    "start_row": 573450,
+    "end_row": 573565,
+    "addr7": "0x2C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 88,
+        "hex": "58",
+        "ack": false,
+        "ack_time_us": 573549
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 573571,
+    "end_us": 573685,
+    "start_row": 573571,
+    "end_row": 573685,
+    "addr7": "0x2C",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 89,
+        "hex": "59",
+        "ack": false,
+        "ack_time_us": 573669
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 573719,
+    "end_us": 573834,
+    "start_row": 573719,
+    "end_row": 573834,
+    "addr7": "0x2D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 90,
+        "hex": "5A",
+        "ack": false,
+        "ack_time_us": 573817
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 573839,
+    "end_us": 573954,
+    "start_row": 573839,
+    "end_row": 573954,
+    "addr7": "0x2D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 90,
+        "hex": "5A",
+        "ack": false,
+        "ack_time_us": 573938
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 573960,
+    "end_us": 574074,
+    "start_row": 573960,
+    "end_row": 574074,
+    "addr7": "0x2D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 90,
+        "hex": "5A",
+        "ack": false,
+        "ack_time_us": 574058
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 574080,
+    "end_us": 574195,
+    "start_row": 574080,
+    "end_row": 574195,
+    "addr7": "0x2D",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 91,
+        "hex": "5B",
+        "ack": false,
+        "ack_time_us": 574178
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 574228,
+    "end_us": 574343,
+    "start_row": 574228,
+    "end_row": 574343,
+    "addr7": "0x2E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 92,
+        "hex": "5C",
+        "ack": false,
+        "ack_time_us": 574326
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 574348,
+    "end_us": 574463,
+    "start_row": 574348,
+    "end_row": 574463,
+    "addr7": "0x2E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 92,
+        "hex": "5C",
+        "ack": false,
+        "ack_time_us": 574447
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 574469,
+    "end_us": 574583,
+    "start_row": 574469,
+    "end_row": 574583,
+    "addr7": "0x2E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 92,
+        "hex": "5C",
+        "ack": false,
+        "ack_time_us": 574567
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 574589,
+    "end_us": 574704,
+    "start_row": 574589,
+    "end_row": 574704,
+    "addr7": "0x2E",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 93,
+        "hex": "5D",
+        "ack": false,
+        "ack_time_us": 574687
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 574737,
+    "end_us": 574852,
+    "start_row": 574737,
+    "end_row": 574852,
+    "addr7": "0x2F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 94,
+        "hex": "5E",
+        "ack": false,
+        "ack_time_us": 574836
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 574857,
+    "end_us": 574972,
+    "start_row": 574857,
+    "end_row": 574972,
+    "addr7": "0x2F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 94,
+        "hex": "5E",
+        "ack": false,
+        "ack_time_us": 574956
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 574978,
+    "end_us": 575092,
+    "start_row": 574978,
+    "end_row": 575092,
+    "addr7": "0x2F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 94,
+        "hex": "5E",
+        "ack": false,
+        "ack_time_us": 575076
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 575098,
+    "end_us": 575213,
+    "start_row": 575098,
+    "end_row": 575213,
+    "addr7": "0x2F",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 95,
+        "hex": "5F",
+        "ack": false,
+        "ack_time_us": 575196
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 575246,
+    "end_us": 575361,
+    "start_row": 575246,
+    "end_row": 575361,
+    "addr7": "0x30",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 96,
+        "hex": "60",
+        "ack": false,
+        "ack_time_us": 575345
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 575367,
+    "end_us": 575481,
+    "start_row": 575367,
+    "end_row": 575481,
+    "addr7": "0x30",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 96,
+        "hex": "60",
+        "ack": false,
+        "ack_time_us": 575465
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 575487,
+    "end_us": 575602,
+    "start_row": 575487,
+    "end_row": 575602,
+    "addr7": "0x30",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 96,
+        "hex": "60",
+        "ack": false,
+        "ack_time_us": 575585
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 575607,
+    "end_us": 575722,
+    "start_row": 575607,
+    "end_row": 575722,
+    "addr7": "0x30",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 97,
+        "hex": "61",
+        "ack": false,
+        "ack_time_us": 575705
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 575756,
+    "end_us": 575871,
+    "start_row": 575756,
+    "end_row": 575871,
+    "addr7": "0x31",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 98,
+        "hex": "62",
+        "ack": false,
+        "ack_time_us": 575854
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 575876,
+    "end_us": 575991,
+    "start_row": 575876,
+    "end_row": 575991,
+    "addr7": "0x31",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 98,
+        "hex": "62",
+        "ack": false,
+        "ack_time_us": 575974
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 575996,
+    "end_us": 576111,
+    "start_row": 575996,
+    "end_row": 576111,
+    "addr7": "0x31",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 98,
+        "hex": "62",
+        "ack": false,
+        "ack_time_us": 576095
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 576117,
+    "end_us": 576231,
+    "start_row": 576117,
+    "end_row": 576231,
+    "addr7": "0x31",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 99,
+        "hex": "63",
+        "ack": false,
+        "ack_time_us": 576215
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 576265,
+    "end_us": 576380,
+    "start_row": 576265,
+    "end_row": 576380,
+    "addr7": "0x32",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 100,
+        "hex": "64",
+        "ack": false,
+        "ack_time_us": 576363
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 576385,
+    "end_us": 576500,
+    "start_row": 576385,
+    "end_row": 576500,
+    "addr7": "0x32",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 100,
+        "hex": "64",
+        "ack": false,
+        "ack_time_us": 576484
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 576505,
+    "end_us": 576620,
+    "start_row": 576505,
+    "end_row": 576620,
+    "addr7": "0x32",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 100,
+        "hex": "64",
+        "ack": false,
+        "ack_time_us": 576604
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 576626,
+    "end_us": 576740,
+    "start_row": 576626,
+    "end_row": 576740,
+    "addr7": "0x32",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 101,
+        "hex": "65",
+        "ack": false,
+        "ack_time_us": 576724
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 576774,
+    "end_us": 576889,
+    "start_row": 576774,
+    "end_row": 576889,
+    "addr7": "0x33",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 102,
+        "hex": "66",
+        "ack": false,
+        "ack_time_us": 576872
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 576894,
+    "end_us": 577009,
+    "start_row": 576894,
+    "end_row": 577009,
+    "addr7": "0x33",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 102,
+        "hex": "66",
+        "ack": false,
+        "ack_time_us": 576993
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 577014,
+    "end_us": 577129,
+    "start_row": 577014,
+    "end_row": 577129,
+    "addr7": "0x33",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 102,
+        "hex": "66",
+        "ack": false,
+        "ack_time_us": 577113
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 577135,
+    "end_us": 577249,
+    "start_row": 577135,
+    "end_row": 577249,
+    "addr7": "0x33",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 103,
+        "hex": "67",
+        "ack": false,
+        "ack_time_us": 577233
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 577283,
+    "end_us": 577398,
+    "start_row": 577283,
+    "end_row": 577398,
+    "addr7": "0x34",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 104,
+        "hex": "68",
+        "ack": false,
+        "ack_time_us": 577381
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 577403,
+    "end_us": 577518,
+    "start_row": 577403,
+    "end_row": 577518,
+    "addr7": "0x34",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 104,
+        "hex": "68",
+        "ack": false,
+        "ack_time_us": 577502
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 577524,
+    "end_us": 577638,
+    "start_row": 577524,
+    "end_row": 577638,
+    "addr7": "0x34",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 104,
+        "hex": "68",
+        "ack": false,
+        "ack_time_us": 577622
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 577644,
+    "end_us": 577759,
+    "start_row": 577644,
+    "end_row": 577759,
+    "addr7": "0x34",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 105,
+        "hex": "69",
+        "ack": false,
+        "ack_time_us": 577742
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 577792,
+    "end_us": 577907,
+    "start_row": 577792,
+    "end_row": 577907,
+    "addr7": "0x35",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 106,
+        "hex": "6A",
+        "ack": false,
+        "ack_time_us": 577891
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 577912,
+    "end_us": 578027,
+    "start_row": 577912,
+    "end_row": 578027,
+    "addr7": "0x35",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 106,
+        "hex": "6A",
+        "ack": false,
+        "ack_time_us": 578011
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 578033,
+    "end_us": 578147,
+    "start_row": 578033,
+    "end_row": 578147,
+    "addr7": "0x35",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 106,
+        "hex": "6A",
+        "ack": false,
+        "ack_time_us": 578131
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 578153,
+    "end_us": 578268,
+    "start_row": 578153,
+    "end_row": 578268,
+    "addr7": "0x35",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 107,
+        "hex": "6B",
+        "ack": false,
+        "ack_time_us": 578251
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 578301,
+    "end_us": 578416,
+    "start_row": 578301,
+    "end_row": 578416,
+    "addr7": "0x36",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 108,
+        "hex": "6C",
+        "ack": false,
+        "ack_time_us": 578400
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 578422,
+    "end_us": 578536,
+    "start_row": 578422,
+    "end_row": 578536,
+    "addr7": "0x36",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 108,
+        "hex": "6C",
+        "ack": false,
+        "ack_time_us": 578520
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 578542,
+    "end_us": 578657,
+    "start_row": 578542,
+    "end_row": 578657,
+    "addr7": "0x36",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 108,
+        "hex": "6C",
+        "ack": false,
+        "ack_time_us": 578640
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 578662,
+    "end_us": 578777,
+    "start_row": 578662,
+    "end_row": 578777,
+    "addr7": "0x36",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 109,
+        "hex": "6D",
+        "ack": false,
+        "ack_time_us": 578761
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 578811,
+    "end_us": 578925,
+    "start_row": 578811,
+    "end_row": 578925,
+    "addr7": "0x37",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 110,
+        "hex": "6E",
+        "ack": false,
+        "ack_time_us": 578909
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 578931,
+    "end_us": 579046,
+    "start_row": 578931,
+    "end_row": 579046,
+    "addr7": "0x37",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 110,
+        "hex": "6E",
+        "ack": false,
+        "ack_time_us": 579029
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 579051,
+    "end_us": 579166,
+    "start_row": 579051,
+    "end_row": 579166,
+    "addr7": "0x37",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 110,
+        "hex": "6E",
+        "ack": false,
+        "ack_time_us": 579150
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 579171,
+    "end_us": 579286,
+    "start_row": 579171,
+    "end_row": 579286,
+    "addr7": "0x37",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 111,
+        "hex": "6F",
+        "ack": false,
+        "ack_time_us": 579270
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 579320,
+    "end_us": 579435,
+    "start_row": 579320,
+    "end_row": 579435,
+    "addr7": "0x38",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 112,
+        "hex": "70",
+        "ack": false,
+        "ack_time_us": 579418
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 579440,
+    "end_us": 579555,
+    "start_row": 579440,
+    "end_row": 579555,
+    "addr7": "0x38",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 112,
+        "hex": "70",
+        "ack": false,
+        "ack_time_us": 579538
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 579560,
+    "end_us": 579675,
+    "start_row": 579560,
+    "end_row": 579675,
+    "addr7": "0x38",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 112,
+        "hex": "70",
+        "ack": false,
+        "ack_time_us": 579659
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 579681,
+    "end_us": 579795,
+    "start_row": 579681,
+    "end_row": 579795,
+    "addr7": "0x38",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 113,
+        "hex": "71",
+        "ack": false,
+        "ack_time_us": 579779
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 579829,
+    "end_us": 579944,
+    "start_row": 579829,
+    "end_row": 579944,
+    "addr7": "0x39",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 114,
+        "hex": "72",
+        "ack": false,
+        "ack_time_us": 579927
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 579949,
+    "end_us": 580064,
+    "start_row": 579949,
+    "end_row": 580064,
+    "addr7": "0x39",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 114,
+        "hex": "72",
+        "ack": false,
+        "ack_time_us": 580048
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 580070,
+    "end_us": 580184,
+    "start_row": 580070,
+    "end_row": 580184,
+    "addr7": "0x39",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 114,
+        "hex": "72",
+        "ack": false,
+        "ack_time_us": 580168
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 580190,
+    "end_us": 580305,
+    "start_row": 580190,
+    "end_row": 580305,
+    "addr7": "0x39",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 115,
+        "hex": "73",
+        "ack": false,
+        "ack_time_us": 580288
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 580338,
+    "end_us": 580453,
+    "start_row": 580338,
+    "end_row": 580453,
+    "addr7": "0x3A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 116,
+        "hex": "74",
+        "ack": false,
+        "ack_time_us": 580437
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 580458,
+    "end_us": 580573,
+    "start_row": 580458,
+    "end_row": 580573,
+    "addr7": "0x3A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 116,
+        "hex": "74",
+        "ack": false,
+        "ack_time_us": 580557
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 580579,
+    "end_us": 580693,
+    "start_row": 580579,
+    "end_row": 580693,
+    "addr7": "0x3A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 116,
+        "hex": "74",
+        "ack": false,
+        "ack_time_us": 580677
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 580699,
+    "end_us": 580814,
+    "start_row": 580699,
+    "end_row": 580814,
+    "addr7": "0x3A",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 117,
+        "hex": "75",
+        "ack": false,
+        "ack_time_us": 580797
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 580847,
+    "end_us": 580962,
+    "start_row": 580847,
+    "end_row": 580962,
+    "addr7": "0x3B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 118,
+        "hex": "76",
+        "ack": false,
+        "ack_time_us": 580946
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 580968,
+    "end_us": 581082,
+    "start_row": 580968,
+    "end_row": 581082,
+    "addr7": "0x3B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 118,
+        "hex": "76",
+        "ack": false,
+        "ack_time_us": 581066
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 581088,
+    "end_us": 581203,
+    "start_row": 581088,
+    "end_row": 581203,
+    "addr7": "0x3B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 118,
+        "hex": "76",
+        "ack": false,
+        "ack_time_us": 581186
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 581208,
+    "end_us": 581323,
+    "start_row": 581208,
+    "end_row": 581323,
+    "addr7": "0x3B",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 119,
+        "hex": "77",
+        "ack": false,
+        "ack_time_us": 581307
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 581357,
+    "end_us": 581471,
+    "start_row": 581357,
+    "end_row": 581471,
+    "addr7": "0x3C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 120,
+        "hex": "78",
+        "ack": false,
+        "ack_time_us": 581455
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 581477,
+    "end_us": 581592,
+    "start_row": 581477,
+    "end_row": 581592,
+    "addr7": "0x3C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 120,
+        "hex": "78",
+        "ack": false,
+        "ack_time_us": 581575
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 581597,
+    "end_us": 581712,
+    "start_row": 581597,
+    "end_row": 581712,
+    "addr7": "0x3C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 120,
+        "hex": "78",
+        "ack": false,
+        "ack_time_us": 581695
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 581717,
+    "end_us": 581832,
+    "start_row": 581717,
+    "end_row": 581832,
+    "addr7": "0x3C",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 121,
+        "hex": "79",
+        "ack": false,
+        "ack_time_us": 581816
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 581866,
+    "end_us": 581981,
+    "start_row": 581866,
+    "end_row": 581981,
+    "addr7": "0x3D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 122,
+        "hex": "7A",
+        "ack": false,
+        "ack_time_us": 581964
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 581986,
+    "end_us": 582101,
+    "start_row": 581986,
+    "end_row": 582101,
+    "addr7": "0x3D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 122,
+        "hex": "7A",
+        "ack": false,
+        "ack_time_us": 582084
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 582106,
+    "end_us": 582221,
+    "start_row": 582106,
+    "end_row": 582221,
+    "addr7": "0x3D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 122,
+        "hex": "7A",
+        "ack": false,
+        "ack_time_us": 582205
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 582227,
+    "end_us": 582341,
+    "start_row": 582227,
+    "end_row": 582341,
+    "addr7": "0x3D",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 123,
+        "hex": "7B",
+        "ack": false,
+        "ack_time_us": 582325
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 582375,
+    "end_us": 582490,
+    "start_row": 582375,
+    "end_row": 582490,
+    "addr7": "0x3E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 124,
+        "hex": "7C",
+        "ack": false,
+        "ack_time_us": 582473
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 582495,
+    "end_us": 582610,
+    "start_row": 582495,
+    "end_row": 582610,
+    "addr7": "0x3E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 124,
+        "hex": "7C",
+        "ack": false,
+        "ack_time_us": 582594
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 582615,
+    "end_us": 582730,
+    "start_row": 582615,
+    "end_row": 582730,
+    "addr7": "0x3E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 124,
+        "hex": "7C",
+        "ack": false,
+        "ack_time_us": 582714
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 582736,
+    "end_us": 582850,
+    "start_row": 582736,
+    "end_row": 582850,
+    "addr7": "0x3E",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 125,
+        "hex": "7D",
+        "ack": false,
+        "ack_time_us": 582834
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 582884,
+    "end_us": 582999,
+    "start_row": 582884,
+    "end_row": 582999,
+    "addr7": "0x3F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 126,
+        "hex": "7E",
+        "ack": false,
+        "ack_time_us": 582982
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 583004,
+    "end_us": 583119,
+    "start_row": 583004,
+    "end_row": 583119,
+    "addr7": "0x3F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 126,
+        "hex": "7E",
+        "ack": false,
+        "ack_time_us": 583103
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 583125,
+    "end_us": 583239,
+    "start_row": 583125,
+    "end_row": 583239,
+    "addr7": "0x3F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 126,
+        "hex": "7E",
+        "ack": false,
+        "ack_time_us": 583223
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 583245,
+    "end_us": 583360,
+    "start_row": 583245,
+    "end_row": 583360,
+    "addr7": "0x3F",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 127,
+        "hex": "7F",
+        "ack": false,
+        "ack_time_us": 583343
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 583393,
+    "end_us": 583508,
+    "start_row": 583393,
+    "end_row": 583508,
+    "addr7": "0x40",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 128,
+        "hex": "80",
+        "ack": false,
+        "ack_time_us": 583492
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 583514,
+    "end_us": 583628,
+    "start_row": 583514,
+    "end_row": 583628,
+    "addr7": "0x40",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 128,
+        "hex": "80",
+        "ack": false,
+        "ack_time_us": 583612
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 583634,
+    "end_us": 583749,
+    "start_row": 583634,
+    "end_row": 583749,
+    "addr7": "0x40",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 128,
+        "hex": "80",
+        "ack": false,
+        "ack_time_us": 583732
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 583754,
+    "end_us": 583869,
+    "start_row": 583754,
+    "end_row": 583869,
+    "addr7": "0x40",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 129,
+        "hex": "81",
+        "ack": false,
+        "ack_time_us": 583852
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 583902,
+    "end_us": 584017,
+    "start_row": 583902,
+    "end_row": 584017,
+    "addr7": "0x41",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 130,
+        "hex": "82",
+        "ack": false,
+        "ack_time_us": 584001
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 584023,
+    "end_us": 584137,
+    "start_row": 584023,
+    "end_row": 584137,
+    "addr7": "0x41",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 130,
+        "hex": "82",
+        "ack": false,
+        "ack_time_us": 584121
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 584143,
+    "end_us": 584258,
+    "start_row": 584143,
+    "end_row": 584258,
+    "addr7": "0x41",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 130,
+        "hex": "82",
+        "ack": false,
+        "ack_time_us": 584241
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 584263,
+    "end_us": 584378,
+    "start_row": 584263,
+    "end_row": 584378,
+    "addr7": "0x41",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 131,
+        "hex": "83",
+        "ack": false,
+        "ack_time_us": 584362
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 584412,
+    "end_us": 584526,
+    "start_row": 584412,
+    "end_row": 584526,
+    "addr7": "0x42",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 132,
+        "hex": "84",
+        "ack": false,
+        "ack_time_us": 584510
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 584532,
+    "end_us": 584647,
+    "start_row": 584532,
+    "end_row": 584647,
+    "addr7": "0x42",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 132,
+        "hex": "84",
+        "ack": false,
+        "ack_time_us": 584630
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 584652,
+    "end_us": 584767,
+    "start_row": 584652,
+    "end_row": 584767,
+    "addr7": "0x42",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 132,
+        "hex": "84",
+        "ack": false,
+        "ack_time_us": 584750
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 584772,
+    "end_us": 584887,
+    "start_row": 584772,
+    "end_row": 584887,
+    "addr7": "0x42",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 133,
+        "hex": "85",
+        "ack": false,
+        "ack_time_us": 584871
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 584921,
+    "end_us": 585035,
+    "start_row": 584921,
+    "end_row": 585035,
+    "addr7": "0x43",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 134,
+        "hex": "86",
+        "ack": false,
+        "ack_time_us": 585019
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 585041,
+    "end_us": 585156,
+    "start_row": 585041,
+    "end_row": 585156,
+    "addr7": "0x43",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 134,
+        "hex": "86",
+        "ack": false,
+        "ack_time_us": 585139
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 585161,
+    "end_us": 585276,
+    "start_row": 585161,
+    "end_row": 585276,
+    "addr7": "0x43",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 134,
+        "hex": "86",
+        "ack": false,
+        "ack_time_us": 585260
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 585281,
+    "end_us": 585396,
+    "start_row": 585281,
+    "end_row": 585396,
+    "addr7": "0x43",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 135,
+        "hex": "87",
+        "ack": false,
+        "ack_time_us": 585380
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 585430,
+    "end_us": 585545,
+    "start_row": 585430,
+    "end_row": 585545,
+    "addr7": "0x44",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 136,
+        "hex": "88",
+        "ack": false,
+        "ack_time_us": 585528
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 585550,
+    "end_us": 585665,
+    "start_row": 585550,
+    "end_row": 585665,
+    "addr7": "0x44",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 136,
+        "hex": "88",
+        "ack": false,
+        "ack_time_us": 585648
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 585670,
+    "end_us": 585785,
+    "start_row": 585670,
+    "end_row": 585785,
+    "addr7": "0x44",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 136,
+        "hex": "88",
+        "ack": false,
+        "ack_time_us": 585769
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 585791,
+    "end_us": 585905,
+    "start_row": 585791,
+    "end_row": 585905,
+    "addr7": "0x44",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 137,
+        "hex": "89",
+        "ack": false,
+        "ack_time_us": 585889
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 585939,
+    "end_us": 586054,
+    "start_row": 585939,
+    "end_row": 586054,
+    "addr7": "0x45",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 138,
+        "hex": "8A",
+        "ack": false,
+        "ack_time_us": 586037
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 586059,
+    "end_us": 586174,
+    "start_row": 586059,
+    "end_row": 586174,
+    "addr7": "0x45",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 138,
+        "hex": "8A",
+        "ack": false,
+        "ack_time_us": 586157
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 586179,
+    "end_us": 586294,
+    "start_row": 586179,
+    "end_row": 586294,
+    "addr7": "0x45",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 138,
+        "hex": "8A",
+        "ack": false,
+        "ack_time_us": 586278
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 586300,
+    "end_us": 586414,
+    "start_row": 586300,
+    "end_row": 586414,
+    "addr7": "0x45",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 139,
+        "hex": "8B",
+        "ack": false,
+        "ack_time_us": 586398
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 586448,
+    "end_us": 586563,
+    "start_row": 586448,
+    "end_row": 586563,
+    "addr7": "0x46",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 140,
+        "hex": "8C",
+        "ack": false,
+        "ack_time_us": 586546
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 586568,
+    "end_us": 586683,
+    "start_row": 586568,
+    "end_row": 586683,
+    "addr7": "0x46",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 140,
+        "hex": "8C",
+        "ack": false,
+        "ack_time_us": 586667
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 586688,
+    "end_us": 586803,
+    "start_row": 586688,
+    "end_row": 586803,
+    "addr7": "0x46",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 140,
+        "hex": "8C",
+        "ack": false,
+        "ack_time_us": 586787
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 586809,
+    "end_us": 586923,
+    "start_row": 586809,
+    "end_row": 586923,
+    "addr7": "0x46",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 141,
+        "hex": "8D",
+        "ack": false,
+        "ack_time_us": 586907
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 586957,
+    "end_us": 587072,
+    "start_row": 586957,
+    "end_row": 587072,
+    "addr7": "0x47",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 142,
+        "hex": "8E",
+        "ack": false,
+        "ack_time_us": 587055
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 587077,
+    "end_us": 587192,
+    "start_row": 587077,
+    "end_row": 587192,
+    "addr7": "0x47",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 142,
+        "hex": "8E",
+        "ack": false,
+        "ack_time_us": 587176
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 587198,
+    "end_us": 587312,
+    "start_row": 587198,
+    "end_row": 587312,
+    "addr7": "0x47",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 142,
+        "hex": "8E",
+        "ack": false,
+        "ack_time_us": 587296
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 587318,
+    "end_us": 587433,
+    "start_row": 587318,
+    "end_row": 587433,
+    "addr7": "0x47",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 143,
+        "hex": "8F",
+        "ack": false,
+        "ack_time_us": 587416
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 587466,
+    "end_us": 587581,
+    "start_row": 587466,
+    "end_row": 587581,
+    "addr7": "0x48",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 144,
+        "hex": "90",
+        "ack": false,
+        "ack_time_us": 587565
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 587586,
+    "end_us": 587701,
+    "start_row": 587586,
+    "end_row": 587701,
+    "addr7": "0x48",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 144,
+        "hex": "90",
+        "ack": false,
+        "ack_time_us": 587685
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 587707,
+    "end_us": 587821,
+    "start_row": 587707,
+    "end_row": 587821,
+    "addr7": "0x48",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 144,
+        "hex": "90",
+        "ack": false,
+        "ack_time_us": 587805
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 587827,
+    "end_us": 587942,
+    "start_row": 587827,
+    "end_row": 587942,
+    "addr7": "0x48",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 145,
+        "hex": "91",
+        "ack": false,
+        "ack_time_us": 587925
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 587975,
+    "end_us": 588090,
+    "start_row": 587975,
+    "end_row": 588090,
+    "addr7": "0x49",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 146,
+        "hex": "92",
+        "ack": false,
+        "ack_time_us": 588074
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 588095,
+    "end_us": 588210,
+    "start_row": 588095,
+    "end_row": 588210,
+    "addr7": "0x49",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 146,
+        "hex": "92",
+        "ack": false,
+        "ack_time_us": 588194
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 588216,
+    "end_us": 588331,
+    "start_row": 588216,
+    "end_row": 588331,
+    "addr7": "0x49",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 146,
+        "hex": "92",
+        "ack": false,
+        "ack_time_us": 588314
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 588336,
+    "end_us": 588451,
+    "start_row": 588336,
+    "end_row": 588451,
+    "addr7": "0x49",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 147,
+        "hex": "93",
+        "ack": false,
+        "ack_time_us": 588434
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 588484,
+    "end_us": 588599,
+    "start_row": 588484,
+    "end_row": 588599,
+    "addr7": "0x4A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 148,
+        "hex": "94",
+        "ack": false,
+        "ack_time_us": 588583
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 588605,
+    "end_us": 588719,
+    "start_row": 588605,
+    "end_row": 588719,
+    "addr7": "0x4A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 148,
+        "hex": "94",
+        "ack": false,
+        "ack_time_us": 588703
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 588725,
+    "end_us": 588840,
+    "start_row": 588725,
+    "end_row": 588840,
+    "addr7": "0x4A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 148,
+        "hex": "94",
+        "ack": false,
+        "ack_time_us": 588823
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 588845,
+    "end_us": 588960,
+    "start_row": 588845,
+    "end_row": 588960,
+    "addr7": "0x4A",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 149,
+        "hex": "95",
+        "ack": false,
+        "ack_time_us": 588943
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 588993,
+    "end_us": 589108,
+    "start_row": 588993,
+    "end_row": 589108,
+    "addr7": "0x4B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 150,
+        "hex": "96",
+        "ack": false,
+        "ack_time_us": 589092
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 589114,
+    "end_us": 589228,
+    "start_row": 589114,
+    "end_row": 589228,
+    "addr7": "0x4B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 150,
+        "hex": "96",
+        "ack": false,
+        "ack_time_us": 589212
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 589234,
+    "end_us": 589349,
+    "start_row": 589234,
+    "end_row": 589349,
+    "addr7": "0x4B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 150,
+        "hex": "96",
+        "ack": false,
+        "ack_time_us": 589332
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 589354,
+    "end_us": 589469,
+    "start_row": 589354,
+    "end_row": 589469,
+    "addr7": "0x4B",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 151,
+        "hex": "97",
+        "ack": false,
+        "ack_time_us": 589452
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 589502,
+    "end_us": 589617,
+    "start_row": 589502,
+    "end_row": 589617,
+    "addr7": "0x4C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 152,
+        "hex": "98",
+        "ack": false,
+        "ack_time_us": 589601
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 589623,
+    "end_us": 589737,
+    "start_row": 589623,
+    "end_row": 589737,
+    "addr7": "0x4C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 152,
+        "hex": "98",
+        "ack": false,
+        "ack_time_us": 589721
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 589743,
+    "end_us": 589858,
+    "start_row": 589743,
+    "end_row": 589858,
+    "addr7": "0x4C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 152,
+        "hex": "98",
+        "ack": false,
+        "ack_time_us": 589841
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 589863,
+    "end_us": 589978,
+    "start_row": 589863,
+    "end_row": 589978,
+    "addr7": "0x4C",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 153,
+        "hex": "99",
+        "ack": false,
+        "ack_time_us": 589961
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 590011,
+    "end_us": 590126,
+    "start_row": 590011,
+    "end_row": 590126,
+    "addr7": "0x4D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 154,
+        "hex": "9A",
+        "ack": false,
+        "ack_time_us": 590110
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 590132,
+    "end_us": 590246,
+    "start_row": 590132,
+    "end_row": 590246,
+    "addr7": "0x4D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 154,
+        "hex": "9A",
+        "ack": false,
+        "ack_time_us": 590230
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 590252,
+    "end_us": 590367,
+    "start_row": 590252,
+    "end_row": 590367,
+    "addr7": "0x4D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 154,
+        "hex": "9A",
+        "ack": false,
+        "ack_time_us": 590350
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 590372,
+    "end_us": 590487,
+    "start_row": 590372,
+    "end_row": 590487,
+    "addr7": "0x4D",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 155,
+        "hex": "9B",
+        "ack": false,
+        "ack_time_us": 590471
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 590521,
+    "end_us": 590635,
+    "start_row": 590521,
+    "end_row": 590635,
+    "addr7": "0x4E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 156,
+        "hex": "9C",
+        "ack": false,
+        "ack_time_us": 590619
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 590641,
+    "end_us": 590756,
+    "start_row": 590641,
+    "end_row": 590756,
+    "addr7": "0x4E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 156,
+        "hex": "9C",
+        "ack": false,
+        "ack_time_us": 590739
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 590761,
+    "end_us": 590876,
+    "start_row": 590761,
+    "end_row": 590876,
+    "addr7": "0x4E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 156,
+        "hex": "9C",
+        "ack": false,
+        "ack_time_us": 590859
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 590881,
+    "end_us": 590996,
+    "start_row": 590881,
+    "end_row": 590996,
+    "addr7": "0x4E",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 157,
+        "hex": "9D",
+        "ack": false,
+        "ack_time_us": 590980
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 591030,
+    "end_us": 591144,
+    "start_row": 591030,
+    "end_row": 591144,
+    "addr7": "0x4F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 158,
+        "hex": "9E",
+        "ack": false,
+        "ack_time_us": 591128
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 591150,
+    "end_us": 591265,
+    "start_row": 591150,
+    "end_row": 591265,
+    "addr7": "0x4F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 158,
+        "hex": "9E",
+        "ack": false,
+        "ack_time_us": 591248
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 591270,
+    "end_us": 591385,
+    "start_row": 591270,
+    "end_row": 591385,
+    "addr7": "0x4F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 158,
+        "hex": "9E",
+        "ack": false,
+        "ack_time_us": 591369
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 591390,
+    "end_us": 591505,
+    "start_row": 591390,
+    "end_row": 591505,
+    "addr7": "0x4F",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 159,
+        "hex": "9F",
+        "ack": false,
+        "ack_time_us": 591489
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 591539,
+    "end_us": 591654,
+    "start_row": 591539,
+    "end_row": 591654,
+    "addr7": "0x50",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 160,
+        "hex": "A0",
+        "ack": true,
+        "ack_time_us": 591637
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 591659,
+    "end_us": 591872,
+    "start_row": 591659,
+    "end_row": 591872,
+    "addr7": "0x50",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 161,
+        "hex": "A1",
+        "ack": true,
+        "ack_time_us": 591757
+      },
+      {
+        "byte": 255,
+        "hex": "FF",
+        "ack": false,
+        "ack_time_us": 591856
+      }
+    ],
+    "clocks": 19,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 591909,
+    "end_us": 592024,
+    "start_row": 591909,
+    "end_row": 592024,
+    "addr7": "0x51",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 162,
+        "hex": "A2",
+        "ack": false,
+        "ack_time_us": 592007
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 592029,
+    "end_us": 592144,
+    "start_row": 592029,
+    "end_row": 592144,
+    "addr7": "0x51",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 162,
+        "hex": "A2",
+        "ack": false,
+        "ack_time_us": 592128
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 592150,
+    "end_us": 592264,
+    "start_row": 592150,
+    "end_row": 592264,
+    "addr7": "0x51",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 162,
+        "hex": "A2",
+        "ack": false,
+        "ack_time_us": 592248
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 592270,
+    "end_us": 592385,
+    "start_row": 592270,
+    "end_row": 592385,
+    "addr7": "0x51",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 163,
+        "hex": "A3",
+        "ack": false,
+        "ack_time_us": 592368
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 592418,
+    "end_us": 592533,
+    "start_row": 592418,
+    "end_row": 592533,
+    "addr7": "0x52",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 164,
+        "hex": "A4",
+        "ack": false,
+        "ack_time_us": 592516
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 592538,
+    "end_us": 592653,
+    "start_row": 592538,
+    "end_row": 592653,
+    "addr7": "0x52",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 164,
+        "hex": "A4",
+        "ack": false,
+        "ack_time_us": 592637
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 592659,
+    "end_us": 592773,
+    "start_row": 592659,
+    "end_row": 592773,
+    "addr7": "0x52",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 164,
+        "hex": "A4",
+        "ack": false,
+        "ack_time_us": 592757
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 592779,
+    "end_us": 592894,
+    "start_row": 592779,
+    "end_row": 592894,
+    "addr7": "0x52",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 165,
+        "hex": "A5",
+        "ack": false,
+        "ack_time_us": 592877
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 592927,
+    "end_us": 593042,
+    "start_row": 592927,
+    "end_row": 593042,
+    "addr7": "0x53",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 166,
+        "hex": "A6",
+        "ack": false,
+        "ack_time_us": 593026
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 593047,
+    "end_us": 593162,
+    "start_row": 593047,
+    "end_row": 593162,
+    "addr7": "0x53",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 166,
+        "hex": "A6",
+        "ack": false,
+        "ack_time_us": 593146
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 593168,
+    "end_us": 593282,
+    "start_row": 593168,
+    "end_row": 593282,
+    "addr7": "0x53",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 166,
+        "hex": "A6",
+        "ack": false,
+        "ack_time_us": 593266
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 593288,
+    "end_us": 593403,
+    "start_row": 593288,
+    "end_row": 593403,
+    "addr7": "0x53",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 167,
+        "hex": "A7",
+        "ack": false,
+        "ack_time_us": 593386
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 593436,
+    "end_us": 593551,
+    "start_row": 593436,
+    "end_row": 593551,
+    "addr7": "0x54",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 168,
+        "hex": "A8",
+        "ack": false,
+        "ack_time_us": 593535
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 593557,
+    "end_us": 593671,
+    "start_row": 593557,
+    "end_row": 593671,
+    "addr7": "0x54",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 168,
+        "hex": "A8",
+        "ack": false,
+        "ack_time_us": 593655
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 593677,
+    "end_us": 593792,
+    "start_row": 593677,
+    "end_row": 593792,
+    "addr7": "0x54",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 168,
+        "hex": "A8",
+        "ack": false,
+        "ack_time_us": 593775
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 593797,
+    "end_us": 593912,
+    "start_row": 593797,
+    "end_row": 593912,
+    "addr7": "0x54",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 169,
+        "hex": "A9",
+        "ack": false,
+        "ack_time_us": 593895
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 593945,
+    "end_us": 594060,
+    "start_row": 593945,
+    "end_row": 594060,
+    "addr7": "0x55",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 170,
+        "hex": "AA",
+        "ack": false,
+        "ack_time_us": 594044
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 594066,
+    "end_us": 594180,
+    "start_row": 594066,
+    "end_row": 594180,
+    "addr7": "0x55",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 170,
+        "hex": "AA",
+        "ack": false,
+        "ack_time_us": 594164
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 594186,
+    "end_us": 594301,
+    "start_row": 594186,
+    "end_row": 594301,
+    "addr7": "0x55",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 170,
+        "hex": "AA",
+        "ack": false,
+        "ack_time_us": 594284
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 594306,
+    "end_us": 594421,
+    "start_row": 594306,
+    "end_row": 594421,
+    "addr7": "0x55",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 171,
+        "hex": "AB",
+        "ack": false,
+        "ack_time_us": 594405
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 594454,
+    "end_us": 594569,
+    "start_row": 594454,
+    "end_row": 594569,
+    "addr7": "0x56",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 172,
+        "hex": "AC",
+        "ack": false,
+        "ack_time_us": 594553
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 594575,
+    "end_us": 594689,
+    "start_row": 594575,
+    "end_row": 594689,
+    "addr7": "0x56",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 172,
+        "hex": "AC",
+        "ack": false,
+        "ack_time_us": 594673
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 594695,
+    "end_us": 594810,
+    "start_row": 594695,
+    "end_row": 594810,
+    "addr7": "0x56",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 172,
+        "hex": "AC",
+        "ack": false,
+        "ack_time_us": 594793
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 594815,
+    "end_us": 594930,
+    "start_row": 594815,
+    "end_row": 594930,
+    "addr7": "0x56",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 173,
+        "hex": "AD",
+        "ack": false,
+        "ack_time_us": 594914
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 594964,
+    "end_us": 595078,
+    "start_row": 594964,
+    "end_row": 595078,
+    "addr7": "0x57",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 174,
+        "hex": "AE",
+        "ack": false,
+        "ack_time_us": 595062
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 595084,
+    "end_us": 595199,
+    "start_row": 595084,
+    "end_row": 595199,
+    "addr7": "0x57",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 174,
+        "hex": "AE",
+        "ack": false,
+        "ack_time_us": 595182
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 595204,
+    "end_us": 595319,
+    "start_row": 595204,
+    "end_row": 595319,
+    "addr7": "0x57",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 174,
+        "hex": "AE",
+        "ack": false,
+        "ack_time_us": 595302
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 595324,
+    "end_us": 595439,
+    "start_row": 595324,
+    "end_row": 595439,
+    "addr7": "0x57",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 175,
+        "hex": "AF",
+        "ack": false,
+        "ack_time_us": 595423
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 595473,
+    "end_us": 595587,
+    "start_row": 595473,
+    "end_row": 595587,
+    "addr7": "0x58",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 176,
+        "hex": "B0",
+        "ack": false,
+        "ack_time_us": 595571
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 595593,
+    "end_us": 595708,
+    "start_row": 595593,
+    "end_row": 595708,
+    "addr7": "0x58",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 176,
+        "hex": "B0",
+        "ack": false,
+        "ack_time_us": 595691
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 595713,
+    "end_us": 595828,
+    "start_row": 595713,
+    "end_row": 595828,
+    "addr7": "0x58",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 176,
+        "hex": "B0",
+        "ack": false,
+        "ack_time_us": 595811
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 595833,
+    "end_us": 595948,
+    "start_row": 595833,
+    "end_row": 595948,
+    "addr7": "0x58",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 177,
+        "hex": "B1",
+        "ack": false,
+        "ack_time_us": 595932
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 595982,
+    "end_us": 596097,
+    "start_row": 595982,
+    "end_row": 596097,
+    "addr7": "0x59",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 178,
+        "hex": "B2",
+        "ack": false,
+        "ack_time_us": 596080
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 596102,
+    "end_us": 596217,
+    "start_row": 596102,
+    "end_row": 596217,
+    "addr7": "0x59",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 178,
+        "hex": "B2",
+        "ack": false,
+        "ack_time_us": 596200
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 596222,
+    "end_us": 596337,
+    "start_row": 596222,
+    "end_row": 596337,
+    "addr7": "0x59",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 178,
+        "hex": "B2",
+        "ack": false,
+        "ack_time_us": 596321
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 596343,
+    "end_us": 596457,
+    "start_row": 596343,
+    "end_row": 596457,
+    "addr7": "0x59",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 179,
+        "hex": "B3",
+        "ack": false,
+        "ack_time_us": 596441
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 596491,
+    "end_us": 596606,
+    "start_row": 596491,
+    "end_row": 596606,
+    "addr7": "0x5A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 180,
+        "hex": "B4",
+        "ack": false,
+        "ack_time_us": 596589
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 596611,
+    "end_us": 596726,
+    "start_row": 596611,
+    "end_row": 596726,
+    "addr7": "0x5A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 180,
+        "hex": "B4",
+        "ack": false,
+        "ack_time_us": 596710
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 596731,
+    "end_us": 596846,
+    "start_row": 596731,
+    "end_row": 596846,
+    "addr7": "0x5A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 180,
+        "hex": "B4",
+        "ack": false,
+        "ack_time_us": 596830
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 596852,
+    "end_us": 596967,
+    "start_row": 596852,
+    "end_row": 596967,
+    "addr7": "0x5A",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 181,
+        "hex": "B5",
+        "ack": false,
+        "ack_time_us": 596950
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 597000,
+    "end_us": 597115,
+    "start_row": 597000,
+    "end_row": 597115,
+    "addr7": "0x5B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 182,
+        "hex": "B6",
+        "ack": false,
+        "ack_time_us": 597098
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 597120,
+    "end_us": 597235,
+    "start_row": 597120,
+    "end_row": 597235,
+    "addr7": "0x5B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 182,
+        "hex": "B6",
+        "ack": false,
+        "ack_time_us": 597219
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 597241,
+    "end_us": 597355,
+    "start_row": 597241,
+    "end_row": 597355,
+    "addr7": "0x5B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 182,
+        "hex": "B6",
+        "ack": false,
+        "ack_time_us": 597339
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 597361,
+    "end_us": 597476,
+    "start_row": 597361,
+    "end_row": 597476,
+    "addr7": "0x5B",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 183,
+        "hex": "B7",
+        "ack": false,
+        "ack_time_us": 597459
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 597509,
+    "end_us": 597624,
+    "start_row": 597509,
+    "end_row": 597624,
+    "addr7": "0x5C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 184,
+        "hex": "B8",
+        "ack": false,
+        "ack_time_us": 597607
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 597629,
+    "end_us": 597744,
+    "start_row": 597629,
+    "end_row": 597744,
+    "addr7": "0x5C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 184,
+        "hex": "B8",
+        "ack": false,
+        "ack_time_us": 597728
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 597750,
+    "end_us": 597864,
+    "start_row": 597750,
+    "end_row": 597864,
+    "addr7": "0x5C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 184,
+        "hex": "B8",
+        "ack": false,
+        "ack_time_us": 597848
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 597870,
+    "end_us": 597985,
+    "start_row": 597870,
+    "end_row": 597985,
+    "addr7": "0x5C",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 185,
+        "hex": "B9",
+        "ack": false,
+        "ack_time_us": 597968
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 598018,
+    "end_us": 598133,
+    "start_row": 598018,
+    "end_row": 598133,
+    "addr7": "0x5D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 186,
+        "hex": "BA",
+        "ack": false,
+        "ack_time_us": 598117
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 598138,
+    "end_us": 598253,
+    "start_row": 598138,
+    "end_row": 598253,
+    "addr7": "0x5D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 186,
+        "hex": "BA",
+        "ack": false,
+        "ack_time_us": 598237
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 598259,
+    "end_us": 598373,
+    "start_row": 598259,
+    "end_row": 598373,
+    "addr7": "0x5D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 186,
+        "hex": "BA",
+        "ack": false,
+        "ack_time_us": 598357
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 598379,
+    "end_us": 598494,
+    "start_row": 598379,
+    "end_row": 598494,
+    "addr7": "0x5D",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 187,
+        "hex": "BB",
+        "ack": false,
+        "ack_time_us": 598477
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 598527,
+    "end_us": 598642,
+    "start_row": 598527,
+    "end_row": 598642,
+    "addr7": "0x5E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 188,
+        "hex": "BC",
+        "ack": false,
+        "ack_time_us": 598626
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 598648,
+    "end_us": 598762,
+    "start_row": 598648,
+    "end_row": 598762,
+    "addr7": "0x5E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 188,
+        "hex": "BC",
+        "ack": false,
+        "ack_time_us": 598746
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 598768,
+    "end_us": 598883,
+    "start_row": 598768,
+    "end_row": 598883,
+    "addr7": "0x5E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 188,
+        "hex": "BC",
+        "ack": false,
+        "ack_time_us": 598866
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 598888,
+    "end_us": 599003,
+    "start_row": 598888,
+    "end_row": 599003,
+    "addr7": "0x5E",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 189,
+        "hex": "BD",
+        "ack": false,
+        "ack_time_us": 598986
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 599036,
+    "end_us": 599151,
+    "start_row": 599036,
+    "end_row": 599151,
+    "addr7": "0x5F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 190,
+        "hex": "BE",
+        "ack": false,
+        "ack_time_us": 599135
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 599157,
+    "end_us": 599271,
+    "start_row": 599157,
+    "end_row": 599271,
+    "addr7": "0x5F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 190,
+        "hex": "BE",
+        "ack": false,
+        "ack_time_us": 599255
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 599277,
+    "end_us": 599392,
+    "start_row": 599277,
+    "end_row": 599392,
+    "addr7": "0x5F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 190,
+        "hex": "BE",
+        "ack": false,
+        "ack_time_us": 599375
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 599397,
+    "end_us": 599512,
+    "start_row": 599397,
+    "end_row": 599512,
+    "addr7": "0x5F",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 191,
+        "hex": "BF",
+        "ack": false,
+        "ack_time_us": 599496
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 599546,
+    "end_us": 599660,
+    "start_row": 599546,
+    "end_row": 599660,
+    "addr7": "0x60",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 192,
+        "hex": "C0",
+        "ack": false,
+        "ack_time_us": 599644
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 599666,
+    "end_us": 599781,
+    "start_row": 599666,
+    "end_row": 599781,
+    "addr7": "0x60",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 192,
+        "hex": "C0",
+        "ack": false,
+        "ack_time_us": 599764
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 599786,
+    "end_us": 599901,
+    "start_row": 599786,
+    "end_row": 599901,
+    "addr7": "0x60",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 192,
+        "hex": "C0",
+        "ack": false,
+        "ack_time_us": 599884
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 599906,
+    "end_us": 600021,
+    "start_row": 599906,
+    "end_row": 600021,
+    "addr7": "0x60",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 193,
+        "hex": "C1",
+        "ack": false,
+        "ack_time_us": 600005
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 600055,
+    "end_us": 600170,
+    "start_row": 600055,
+    "end_row": 600170,
+    "addr7": "0x61",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 194,
+        "hex": "C2",
+        "ack": true,
+        "ack_time_us": 600153
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 600175,
+    "end_us": 600388,
+    "start_row": 600175,
+    "end_row": 600388,
+    "addr7": "0x61",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 195,
+        "hex": "C3",
+        "ack": true,
+        "ack_time_us": 600273
+      },
+      {
+        "byte": 63,
+        "hex": "3F",
+        "ack": false,
+        "ack_time_us": 600372
+      }
+    ],
+    "clocks": 19,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 600423,
+    "end_us": 600537,
+    "start_row": 600423,
+    "end_row": 600537,
+    "addr7": "0x62",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 196,
+        "hex": "C4",
+        "ack": false,
+        "ack_time_us": 600521
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 600543,
+    "end_us": 600658,
+    "start_row": 600543,
+    "end_row": 600658,
+    "addr7": "0x62",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 196,
+        "hex": "C4",
+        "ack": false,
+        "ack_time_us": 600641
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 600663,
+    "end_us": 600778,
+    "start_row": 600663,
+    "end_row": 600778,
+    "addr7": "0x62",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 196,
+        "hex": "C4",
+        "ack": false,
+        "ack_time_us": 600762
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 600783,
+    "end_us": 600898,
+    "start_row": 600783,
+    "end_row": 600898,
+    "addr7": "0x62",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 197,
+        "hex": "C5",
+        "ack": false,
+        "ack_time_us": 600882
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 600932,
+    "end_us": 601047,
+    "start_row": 600932,
+    "end_row": 601047,
+    "addr7": "0x63",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 198,
+        "hex": "C6",
+        "ack": false,
+        "ack_time_us": 601030
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 601052,
+    "end_us": 601167,
+    "start_row": 601052,
+    "end_row": 601167,
+    "addr7": "0x63",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 198,
+        "hex": "C6",
+        "ack": false,
+        "ack_time_us": 601150
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 601172,
+    "end_us": 601287,
+    "start_row": 601172,
+    "end_row": 601287,
+    "addr7": "0x63",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 198,
+        "hex": "C6",
+        "ack": false,
+        "ack_time_us": 601271
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 601293,
+    "end_us": 601407,
+    "start_row": 601293,
+    "end_row": 601407,
+    "addr7": "0x63",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 199,
+        "hex": "C7",
+        "ack": false,
+        "ack_time_us": 601391
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 601441,
+    "end_us": 601556,
+    "start_row": 601441,
+    "end_row": 601556,
+    "addr7": "0x64",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 200,
+        "hex": "C8",
+        "ack": false,
+        "ack_time_us": 601539
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 601561,
+    "end_us": 601676,
+    "start_row": 601561,
+    "end_row": 601676,
+    "addr7": "0x64",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 200,
+        "hex": "C8",
+        "ack": false,
+        "ack_time_us": 601660
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 601681,
+    "end_us": 601796,
+    "start_row": 601681,
+    "end_row": 601796,
+    "addr7": "0x64",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 200,
+        "hex": "C8",
+        "ack": false,
+        "ack_time_us": 601780
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 601802,
+    "end_us": 601916,
+    "start_row": 601802,
+    "end_row": 601916,
+    "addr7": "0x64",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 201,
+        "hex": "C9",
+        "ack": false,
+        "ack_time_us": 601900
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 601950,
+    "end_us": 602065,
+    "start_row": 601950,
+    "end_row": 602065,
+    "addr7": "0x65",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 202,
+        "hex": "CA",
+        "ack": false,
+        "ack_time_us": 602048
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 602070,
+    "end_us": 602185,
+    "start_row": 602070,
+    "end_row": 602185,
+    "addr7": "0x65",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 202,
+        "hex": "CA",
+        "ack": false,
+        "ack_time_us": 602169
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 602191,
+    "end_us": 602305,
+    "start_row": 602191,
+    "end_row": 602305,
+    "addr7": "0x65",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 202,
+        "hex": "CA",
+        "ack": false,
+        "ack_time_us": 602289
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 602311,
+    "end_us": 602426,
+    "start_row": 602311,
+    "end_row": 602426,
+    "addr7": "0x65",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 203,
+        "hex": "CB",
+        "ack": false,
+        "ack_time_us": 602409
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 602459,
+    "end_us": 602574,
+    "start_row": 602459,
+    "end_row": 602574,
+    "addr7": "0x66",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 204,
+        "hex": "CC",
+        "ack": false,
+        "ack_time_us": 602558
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 602579,
+    "end_us": 602694,
+    "start_row": 602579,
+    "end_row": 602694,
+    "addr7": "0x66",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 204,
+        "hex": "CC",
+        "ack": false,
+        "ack_time_us": 602678
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 602700,
+    "end_us": 602815,
+    "start_row": 602700,
+    "end_row": 602815,
+    "addr7": "0x66",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 204,
+        "hex": "CC",
+        "ack": false,
+        "ack_time_us": 602798
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 602820,
+    "end_us": 602935,
+    "start_row": 602820,
+    "end_row": 602935,
+    "addr7": "0x66",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 205,
+        "hex": "CD",
+        "ack": false,
+        "ack_time_us": 602918
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 602968,
+    "end_us": 603083,
+    "start_row": 602968,
+    "end_row": 603083,
+    "addr7": "0x67",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 206,
+        "hex": "CE",
+        "ack": false,
+        "ack_time_us": 603067
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 603089,
+    "end_us": 603203,
+    "start_row": 603089,
+    "end_row": 603203,
+    "addr7": "0x67",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 206,
+        "hex": "CE",
+        "ack": false,
+        "ack_time_us": 603187
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 603209,
+    "end_us": 603324,
+    "start_row": 603209,
+    "end_row": 603324,
+    "addr7": "0x67",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 206,
+        "hex": "CE",
+        "ack": false,
+        "ack_time_us": 603307
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 603329,
+    "end_us": 603444,
+    "start_row": 603329,
+    "end_row": 603444,
+    "addr7": "0x67",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 207,
+        "hex": "CF",
+        "ack": false,
+        "ack_time_us": 603427
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 603477,
+    "end_us": 603592,
+    "start_row": 603477,
+    "end_row": 603592,
+    "addr7": "0x68",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 208,
+        "hex": "D0",
+        "ack": false,
+        "ack_time_us": 603576
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 603598,
+    "end_us": 603712,
+    "start_row": 603598,
+    "end_row": 603712,
+    "addr7": "0x68",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 208,
+        "hex": "D0",
+        "ack": false,
+        "ack_time_us": 603696
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 603718,
+    "end_us": 603833,
+    "start_row": 603718,
+    "end_row": 603833,
+    "addr7": "0x68",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 208,
+        "hex": "D0",
+        "ack": false,
+        "ack_time_us": 603816
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 603838,
+    "end_us": 603953,
+    "start_row": 603838,
+    "end_row": 603953,
+    "addr7": "0x68",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 209,
+        "hex": "D1",
+        "ack": false,
+        "ack_time_us": 603937
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 603986,
+    "end_us": 604101,
+    "start_row": 603986,
+    "end_row": 604101,
+    "addr7": "0x69",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 210,
+        "hex": "D2",
+        "ack": false,
+        "ack_time_us": 604085
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 604107,
+    "end_us": 604222,
+    "start_row": 604107,
+    "end_row": 604222,
+    "addr7": "0x69",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 210,
+        "hex": "D2",
+        "ack": false,
+        "ack_time_us": 604205
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 604227,
+    "end_us": 604342,
+    "start_row": 604227,
+    "end_row": 604342,
+    "addr7": "0x69",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 210,
+        "hex": "D2",
+        "ack": false,
+        "ack_time_us": 604325
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 604347,
+    "end_us": 604462,
+    "start_row": 604347,
+    "end_row": 604462,
+    "addr7": "0x69",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 211,
+        "hex": "D3",
+        "ack": false,
+        "ack_time_us": 604446
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 604496,
+    "end_us": 604610,
+    "start_row": 604496,
+    "end_row": 604610,
+    "addr7": "0x6A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 212,
+        "hex": "D4",
+        "ack": false,
+        "ack_time_us": 604594
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 604616,
+    "end_us": 604731,
+    "start_row": 604616,
+    "end_row": 604731,
+    "addr7": "0x6A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 212,
+        "hex": "D4",
+        "ack": false,
+        "ack_time_us": 604714
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 604736,
+    "end_us": 604851,
+    "start_row": 604736,
+    "end_row": 604851,
+    "addr7": "0x6A",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 212,
+        "hex": "D4",
+        "ack": false,
+        "ack_time_us": 604835
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 604856,
+    "end_us": 604971,
+    "start_row": 604856,
+    "end_row": 604971,
+    "addr7": "0x6A",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 213,
+        "hex": "D5",
+        "ack": false,
+        "ack_time_us": 604955
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 605005,
+    "end_us": 605120,
+    "start_row": 605005,
+    "end_row": 605120,
+    "addr7": "0x6B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 214,
+        "hex": "D6",
+        "ack": false,
+        "ack_time_us": 605103
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 605125,
+    "end_us": 605240,
+    "start_row": 605125,
+    "end_row": 605240,
+    "addr7": "0x6B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 214,
+        "hex": "D6",
+        "ack": false,
+        "ack_time_us": 605223
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 605245,
+    "end_us": 605360,
+    "start_row": 605245,
+    "end_row": 605360,
+    "addr7": "0x6B",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 214,
+        "hex": "D6",
+        "ack": false,
+        "ack_time_us": 605344
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 605366,
+    "end_us": 605480,
+    "start_row": 605366,
+    "end_row": 605480,
+    "addr7": "0x6B",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 215,
+        "hex": "D7",
+        "ack": false,
+        "ack_time_us": 605464
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 605514,
+    "end_us": 605629,
+    "start_row": 605514,
+    "end_row": 605629,
+    "addr7": "0x6C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 216,
+        "hex": "D8",
+        "ack": false,
+        "ack_time_us": 605613
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 605635,
+    "end_us": 605749,
+    "start_row": 605635,
+    "end_row": 605749,
+    "addr7": "0x6C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 216,
+        "hex": "D8",
+        "ack": false,
+        "ack_time_us": 605733
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 605755,
+    "end_us": 605870,
+    "start_row": 605755,
+    "end_row": 605870,
+    "addr7": "0x6C",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 216,
+        "hex": "D8",
+        "ack": false,
+        "ack_time_us": 605853
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 605875,
+    "end_us": 605990,
+    "start_row": 605875,
+    "end_row": 605990,
+    "addr7": "0x6C",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 217,
+        "hex": "D9",
+        "ack": false,
+        "ack_time_us": 605973
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 606023,
+    "end_us": 606138,
+    "start_row": 606023,
+    "end_row": 606138,
+    "addr7": "0x6D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 218,
+        "hex": "DA",
+        "ack": false,
+        "ack_time_us": 606122
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 606144,
+    "end_us": 606258,
+    "start_row": 606144,
+    "end_row": 606258,
+    "addr7": "0x6D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 218,
+        "hex": "DA",
+        "ack": false,
+        "ack_time_us": 606242
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 606264,
+    "end_us": 606379,
+    "start_row": 606264,
+    "end_row": 606379,
+    "addr7": "0x6D",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 218,
+        "hex": "DA",
+        "ack": false,
+        "ack_time_us": 606362
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 606384,
+    "end_us": 606499,
+    "start_row": 606384,
+    "end_row": 606499,
+    "addr7": "0x6D",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 219,
+        "hex": "DB",
+        "ack": false,
+        "ack_time_us": 606482
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 606532,
+    "end_us": 606647,
+    "start_row": 606532,
+    "end_row": 606647,
+    "addr7": "0x6E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 220,
+        "hex": "DC",
+        "ack": false,
+        "ack_time_us": 606631
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 606653,
+    "end_us": 606767,
+    "start_row": 606653,
+    "end_row": 606767,
+    "addr7": "0x6E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 220,
+        "hex": "DC",
+        "ack": false,
+        "ack_time_us": 606751
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 606773,
+    "end_us": 606888,
+    "start_row": 606773,
+    "end_row": 606888,
+    "addr7": "0x6E",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 220,
+        "hex": "DC",
+        "ack": false,
+        "ack_time_us": 606871
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 606893,
+    "end_us": 607008,
+    "start_row": 606893,
+    "end_row": 607008,
+    "addr7": "0x6E",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 221,
+        "hex": "DD",
+        "ack": false,
+        "ack_time_us": 606991
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 607041,
+    "end_us": 607156,
+    "start_row": 607041,
+    "end_row": 607156,
+    "addr7": "0x6F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 222,
+        "hex": "DE",
+        "ack": false,
+        "ack_time_us": 607140
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 607162,
+    "end_us": 607276,
+    "start_row": 607162,
+    "end_row": 607276,
+    "addr7": "0x6F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 222,
+        "hex": "DE",
+        "ack": false,
+        "ack_time_us": 607260
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 607282,
+    "end_us": 607397,
+    "start_row": 607282,
+    "end_row": 607397,
+    "addr7": "0x6F",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 222,
+        "hex": "DE",
+        "ack": false,
+        "ack_time_us": 607380
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 607402,
+    "end_us": 607517,
+    "start_row": 607402,
+    "end_row": 607517,
+    "addr7": "0x6F",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 223,
+        "hex": "DF",
+        "ack": false,
+        "ack_time_us": 607501
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 607551,
+    "end_us": 607665,
+    "start_row": 607551,
+    "end_row": 607665,
+    "addr7": "0x70",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 224,
+        "hex": "E0",
+        "ack": true,
+        "ack_time_us": 607649
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 607671,
+    "end_us": 607884,
+    "start_row": 607671,
+    "end_row": 607884,
+    "addr7": "0x70",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 225,
+        "hex": "E1",
+        "ack": true,
+        "ack_time_us": 607769
+      },
+      {
+        "byte": 1,
+        "hex": "01",
+        "ack": false,
+        "ack_time_us": 607868
+      }
+    ],
+    "clocks": 19,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 607921,
+    "end_us": 608035,
+    "start_row": 607921,
+    "end_row": 608035,
+    "addr7": "0x71",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 226,
+        "hex": "E2",
+        "ack": false,
+        "ack_time_us": 608019
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 608041,
+    "end_us": 608156,
+    "start_row": 608041,
+    "end_row": 608156,
+    "addr7": "0x71",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 226,
+        "hex": "E2",
+        "ack": false,
+        "ack_time_us": 608139
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 608161,
+    "end_us": 608276,
+    "start_row": 608161,
+    "end_row": 608276,
+    "addr7": "0x71",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 226,
+        "hex": "E2",
+        "ack": false,
+        "ack_time_us": 608259
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 608281,
+    "end_us": 608396,
+    "start_row": 608281,
+    "end_row": 608396,
+    "addr7": "0x71",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 227,
+        "hex": "E3",
+        "ack": false,
+        "ack_time_us": 608380
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 608430,
+    "end_us": 608544,
+    "start_row": 608430,
+    "end_row": 608544,
+    "addr7": "0x72",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 228,
+        "hex": "E4",
+        "ack": false,
+        "ack_time_us": 608528
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 608550,
+    "end_us": 608665,
+    "start_row": 608550,
+    "end_row": 608665,
+    "addr7": "0x72",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 228,
+        "hex": "E4",
+        "ack": false,
+        "ack_time_us": 608648
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 608670,
+    "end_us": 608785,
+    "start_row": 608670,
+    "end_row": 608785,
+    "addr7": "0x72",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 228,
+        "hex": "E4",
+        "ack": false,
+        "ack_time_us": 608769
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 608791,
+    "end_us": 608905,
+    "start_row": 608791,
+    "end_row": 608905,
+    "addr7": "0x72",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 229,
+        "hex": "E5",
+        "ack": false,
+        "ack_time_us": 608889
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 608939,
+    "end_us": 609054,
+    "start_row": 608939,
+    "end_row": 609054,
+    "addr7": "0x73",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 230,
+        "hex": "E6",
+        "ack": false,
+        "ack_time_us": 609037
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 609059,
+    "end_us": 609174,
+    "start_row": 609059,
+    "end_row": 609174,
+    "addr7": "0x73",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 230,
+        "hex": "E6",
+        "ack": false,
+        "ack_time_us": 609157
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 609179,
+    "end_us": 609294,
+    "start_row": 609179,
+    "end_row": 609294,
+    "addr7": "0x73",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 230,
+        "hex": "E6",
+        "ack": false,
+        "ack_time_us": 609278
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 609300,
+    "end_us": 609414,
+    "start_row": 609300,
+    "end_row": 609414,
+    "addr7": "0x73",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 231,
+        "hex": "E7",
+        "ack": false,
+        "ack_time_us": 609398
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 609448,
+    "end_us": 609563,
+    "start_row": 609448,
+    "end_row": 609563,
+    "addr7": "0x74",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 232,
+        "hex": "E8",
+        "ack": false,
+        "ack_time_us": 609546
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 609568,
+    "end_us": 609683,
+    "start_row": 609568,
+    "end_row": 609683,
+    "addr7": "0x74",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 232,
+        "hex": "E8",
+        "ack": false,
+        "ack_time_us": 609667
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 609688,
+    "end_us": 609803,
+    "start_row": 609688,
+    "end_row": 609803,
+    "addr7": "0x74",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 232,
+        "hex": "E8",
+        "ack": false,
+        "ack_time_us": 609787
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 609809,
+    "end_us": 609924,
+    "start_row": 609809,
+    "end_row": 609924,
+    "addr7": "0x74",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 233,
+        "hex": "E9",
+        "ack": false,
+        "ack_time_us": 609907
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 609957,
+    "end_us": 610072,
+    "start_row": 609957,
+    "end_row": 610072,
+    "addr7": "0x75",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 234,
+        "hex": "EA",
+        "ack": false,
+        "ack_time_us": 610056
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 610077,
+    "end_us": 610192,
+    "start_row": 610077,
+    "end_row": 610192,
+    "addr7": "0x75",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 234,
+        "hex": "EA",
+        "ack": false,
+        "ack_time_us": 610176
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 610198,
+    "end_us": 610312,
+    "start_row": 610198,
+    "end_row": 610312,
+    "addr7": "0x75",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 234,
+        "hex": "EA",
+        "ack": false,
+        "ack_time_us": 610296
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 610318,
+    "end_us": 610433,
+    "start_row": 610318,
+    "end_row": 610433,
+    "addr7": "0x75",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 235,
+        "hex": "EB",
+        "ack": false,
+        "ack_time_us": 610416
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 610467,
+    "end_us": 610582,
+    "start_row": 610467,
+    "end_row": 610582,
+    "addr7": "0x76",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 236,
+        "hex": "EC",
+        "ack": false,
+        "ack_time_us": 610565
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 610587,
+    "end_us": 610702,
+    "start_row": 610587,
+    "end_row": 610702,
+    "addr7": "0x76",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 236,
+        "hex": "EC",
+        "ack": false,
+        "ack_time_us": 610685
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 610707,
+    "end_us": 610822,
+    "start_row": 610707,
+    "end_row": 610822,
+    "addr7": "0x76",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 236,
+        "hex": "EC",
+        "ack": false,
+        "ack_time_us": 610806
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 610828,
+    "end_us": 610942,
+    "start_row": 610828,
+    "end_row": 610942,
+    "addr7": "0x76",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 237,
+        "hex": "ED",
+        "ack": false,
+        "ack_time_us": 610926
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 610976,
+    "end_us": 611091,
+    "start_row": 610976,
+    "end_row": 611091,
+    "addr7": "0x77",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 238,
+        "hex": "EE",
+        "ack": false,
+        "ack_time_us": 611074
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 611096,
+    "end_us": 611211,
+    "start_row": 611096,
+    "end_row": 611211,
+    "addr7": "0x77",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 238,
+        "hex": "EE",
+        "ack": false,
+        "ack_time_us": 611195
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 611216,
+    "end_us": 611331,
+    "start_row": 611216,
+    "end_row": 611331,
+    "addr7": "0x77",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 238,
+        "hex": "EE",
+        "ack": false,
+        "ack_time_us": 611315
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 611337,
+    "end_us": 611452,
+    "start_row": 611337,
+    "end_row": 611452,
+    "addr7": "0x77",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 239,
+        "hex": "EF",
+        "ack": false,
+        "ack_time_us": 611435
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 611513,
+    "end_us": 611726,
+    "start_row": 611513,
+    "end_row": 611726,
+    "addr7": "0x70",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 224,
+        "hex": "E0",
+        "ack": true,
+        "ack_time_us": 611611
+      },
+      {
+        "byte": 0,
+        "hex": "00",
+        "ack": true,
+        "ack_time_us": 611710
+      }
+    ],
+    "clocks": 19,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 4902025,
+    "end_us": 4902238,
+    "start_row": 4902025,
+    "end_row": 4902238,
+    "addr7": "0x70",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 225,
+        "hex": "E1",
+        "ack": true,
+        "ack_time_us": 4902123
+      },
+      {
+        "byte": 1,
+        "hex": "01",
+        "ack": false,
+        "ack_time_us": 4902222
+      }
+    ],
+    "clocks": 19,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 4902265,
+    "end_us": 4902380,
+    "start_row": 4902265,
+    "end_row": 4902380,
+    "addr7": "0x61",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 194,
+        "hex": "C2",
+        "ack": true,
+        "ack_time_us": 4902364
+      }
+    ],
+    "clocks": 10,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 4902386,
+    "end_us": 4902599,
+    "start_row": 4902386,
+    "end_row": 4902599,
+    "addr7": "0x61",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 194,
+        "hex": "C2",
+        "ack": true,
+        "ack_time_us": 4902484
+      },
+      {
+        "byte": 0,
+        "hex": "00",
+        "ack": true,
+        "ack_time_us": 4902582
+      }
+    ],
+    "clocks": 19,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 4902599,
+    "end_us": 4902812,
+    "start_row": 4902599,
+    "end_row": 4902812,
+    "addr7": "0x61",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 195,
+        "hex": "C3",
+        "ack": true,
+        "ack_time_us": 4902697
+      },
+      {
+        "byte": 63,
+        "hex": "3F",
+        "ack": false,
+        "ack_time_us": 4902796
+      }
+    ],
+    "clocks": 19,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 4902818,
+    "end_us": 4903031,
+    "start_row": 4902818,
+    "end_row": 4903031,
+    "addr7": "0x61",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 194,
+        "hex": "C2",
+        "ack": true,
+        "ack_time_us": 4902916
+      },
+      {
+        "byte": 55,
+        "hex": "37",
+        "ack": true,
+        "ack_time_us": 4903014
+      }
+    ],
+    "clocks": 19,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 4903031,
+    "end_us": 4903244,
+    "start_row": 4903031,
+    "end_row": 4903244,
+    "addr7": "0x61",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 195,
+        "hex": "C3",
+        "ack": true,
+        "ack_time_us": 4903129
+      },
+      {
+        "byte": 9,
+        "hex": "09",
+        "ack": false,
+        "ack_time_us": 4903228
+      }
+    ],
+    "clocks": 19,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 4903249,
+    "end_us": 4903463,
+    "start_row": 4903249,
+    "end_row": 4903463,
+    "addr7": "0x61",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 194,
+        "hex": "C2",
+        "ack": true,
+        "ack_time_us": 4903348
+      },
+      {
+        "byte": 56,
+        "hex": "38",
+        "ack": true,
+        "ack_time_us": 4903446
+      }
+    ],
+    "clocks": 19,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 4903463,
+    "end_us": 4903676,
+    "start_row": 4903463,
+    "end_row": 4903676,
+    "addr7": "0x61",
+    "rw": "R",
+    "groups": [
+      {
+        "byte": 195,
+        "hex": "C3",
+        "ack": true,
+        "ack_time_us": 4903561
+      },
+      {
+        "byte": 88,
+        "hex": "58",
+        "ack": false,
+        "ack_time_us": 4903659
+      }
+    ],
+    "clocks": 19,
+    "trailing_bits": 1
+  },
+  {
+    "start_us": 4903710,
+    "end_us": 4903923,
+    "start_row": 4903710,
+    "end_row": 4903923,
+    "addr7": "0x70",
+    "rw": "W",
+    "groups": [
+      {
+        "byte": 224,
+        "hex": "E0",
+        "ack": true,
+        "ack_time_us": 4903808
+      },
+      {
+        "byte": 0,
+        "hex": "00",
+        "ack": true,
+        "ack_time_us": 4903906
+      }
+    ],
+    "clocks": 19,
+    "trailing_bits": 1
+  }
+]

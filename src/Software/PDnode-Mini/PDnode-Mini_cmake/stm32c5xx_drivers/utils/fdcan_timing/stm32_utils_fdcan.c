@@ -99,7 +99,7 @@
   */
 
 /* Private constants ---------------------------------------------------------*/
-/** @defgroup FDCAN_Private_Constants FDCAN Private Constants
+/** @defgroup UTILS_FDCAN_Private_Constants UTILS FDCAN Private Constants
   * @{
   */
 
@@ -124,7 +124,7 @@
   */
 
 /* Private macros -------------------------------------------------------------*/
-/** @defgroup FDCAN_Private_Macros FDCAN Private Macros
+/** @defgroup UTILS_FDCAN_Private_Macros UTILS FDCAN Private Macros
   * @{
   */
 
@@ -148,7 +148,7 @@
   */
 
 /* Private types ------------------------------------------------------------*/
-/** @defgroup FDCAN_Private_Types FDCAN Private Types
+/** @defgroup UTILS_FDCAN_Private_Types UTILS FDCAN Private Types
   * @{
   */
 
@@ -157,7 +157,7 @@
   */
 
 /* Exported functions --------------------------------------------------------*/
-/** @addtogroup FDCAN_Exported_Functions UTILS FDCAN Functions
+/** @addtogroup UTILS_FDCAN_Exported_Functions
   * @{
   */
 
@@ -172,7 +172,7 @@
   *         bus parameters.
   * @note   The given maximum bitrate tolerance takes into account integer rounding, and guarantees that the bitrate
   *         deviation is always below or equal to the maximum given.
-  * @note   The @ref stm32_utils_fdcan_bit_timing_t:sync_jump_width parameter is highly dependent on the specific
+  * @note   The @ref stm32_utils_fdcan_bit_timing_t::sync_jump_width parameter is highly dependent on the specific
   *         characteristics of the CAN network, such as the network's length, the propagation delay, the oscillator
   *         tolerance, etc.
   *         Therefore, this function will always set it to the default minimal value 1. This value can be fine-tuned

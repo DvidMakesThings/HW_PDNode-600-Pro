@@ -1,0 +1,227 @@
+IC11 TCA9548ARGER /Project Architecture/I2C Port Controller/
+  21:VCC_21 -> +3.3V
+  2:SCL0_2 -> /Project Architecture/I2C Port Controller/I2C_SCL_PORT1
+    IC16.10 SCL_10 [SC87580Q], R71.2  [3.3K 1%], TP707.1  [T]
+  4:SCL1_4 -> /Project Architecture/I2C Port Controller/I2C_SCL_PORT2
+    IC17.10 SCL_10 [SC87580Q], R73.2  [3.3K 1%], TP709.1  [T]
+  6:SCL2_6 -> /Project Architecture/I2C Port Controller/I2C_SCL_PORT3
+    IC18.10 SCL_10 [SC87580Q], R76.2  [3.3K 1%], TP711.1  [T]
+  8:SCL3_8 -> /Project Architecture/I2C Port Controller/I2C_SCL_PORT4
+    IC19.10 SCL_10 [SC87580Q], R78.2  [3.3K 1%], TP713.1  [T]
+  11:SCL4_11 -> /Project Architecture/I2C Port Controller/I2C_SCL_PORT5
+    J5.2  [0525592052], R232.2  [3.3K 1%]
+  13:SCL5_13 -> /Project Architecture/I2C Port Controller/I2C_SCL_PORT6
+    J5.7  [0525592052], R234.2  [3.3K 1%]
+  15:SCL6_15 -> /Project Architecture/I2C Port Controller/I2C_SCL_PORT7
+    J5.12  [0525592052], R236.2  [3.3K 1%]
+  17:SCL7_17 -> /Project Architecture/I2C Port Controller/I2C_SCL_PORT8
+    J5.17  [0525592052], R238.2  [3.3K 1%]
+  1:SDA0_1 -> /Project Architecture/I2C Port Controller/I2C_SDA_PORT1
+    IC16.9 SDA_9 [SC87580Q], R70.2  [3.3K 1%], TP706.1  [T]
+  3:SDA1_3 -> /Project Architecture/I2C Port Controller/I2C_SDA_PORT2
+    IC17.9 SDA_9 [SC87580Q], R72.2  [3.3K 1%], TP708.1  [T]
+  5:SDA2_5 -> /Project Architecture/I2C Port Controller/I2C_SDA_PORT3
+    IC18.9 SDA_9 [SC87580Q], R74.2  [3.3K 1%], TP710.1  [T]
+  7:SDA3_7 -> /Project Architecture/I2C Port Controller/I2C_SDA_PORT4
+    IC19.9 SDA_9 [SC87580Q], R77.2  [3.3K 1%], TP712.1  [T]
+  10:SDA4_10 -> /Project Architecture/I2C Port Controller/I2C_SDA_PORT5
+    J5.3  [0525592052], R231.2  [3.3K 1%]
+  12:SDA5_12 -> /Project Architecture/I2C Port Controller/I2C_SDA_PORT6
+    J5.8  [0525592052], R233.2  [3.3K 1%]
+  14:SDA6_14 -> /Project Architecture/I2C Port Controller/I2C_SDA_PORT7
+    J5.13  [0525592052], R235.2  [3.3K 1%]
+  16:SDA7_16 -> /Project Architecture/I2C Port Controller/I2C_SDA_PORT8
+    J5.18  [0525592052], R237.2  [3.3K 1%]
+  19:SCL_19 -> /Project Architecture/I2C Port Controller/TCA_SCL
+    R68.2  [33R 1%]
+  20:SDA_20 -> /Project Architecture/I2C Port Controller/TCA_SDA
+    R67.2  [33R 1%]
+  24:RESET_24 -> /Project Architecture/I2C Port Controller/TCA_nRST
+    IC14.4 Y_4 [74AUP1G97GW,125], R69.2  [4.7K 1%], TP702.1  [T]
+  18:A2_18, 22:A0_22, 23:A1_23, 25:PAD_25, 9:GND_9 -> GND
+IC13 MCP23017T-E/ML /Project Architecture/I2C Port Controller/
+  5:VDD_5 -> +3.3V
+  25:GPB0_25 -> /Project Architecture/I2C Port Controller/ENABLE_PORT1
+    R86.1  [1K 1%], R87.1  [0R 1%], TP714.1  [T]
+  26:GPB1_26 -> /Project Architecture/I2C Port Controller/ENABLE_PORT2
+    R108.1  [1K 1%], R109.1  [0R 1%], TP715.1  [T]
+  27:GPB2_27 -> /Project Architecture/I2C Port Controller/ENABLE_PORT3
+    R130.1  [1K 1%], R131.1  [0R 1%], TP716.1  [T]
+  28:GPB3_28 -> /Project Architecture/I2C Port Controller/ENABLE_PORT4
+    R152.1  [1K 1%], R153.1  [0R 1%], TP717.1  [T]
+  1:GPB4_1 -> /Project Architecture/I2C Port Controller/ENABLE_PORT5
+    J5.4  [0525592052]
+  2:GPB5_2 -> /Project Architecture/I2C Port Controller/ENABLE_PORT6
+    J5.9  [0525592052]
+  3:GPB6_3 -> /Project Architecture/I2C Port Controller/ENABLE_PORT7
+    J5.14  [0525592052]
+  4:GPB7_4 -> /Project Architecture/I2C Port Controller/ENABLE_PORT8
+    J5.19  [0525592052]
+  14:~{RESET}_14 -> /Project Architecture/I2C Port Controller/MCP_nRST
+    IC15.4 Y_4 [74AUP1G97GW,125], TP703.1  [T]
+  20:GPA3_20 -> /Project Architecture/I2C Port Controller/MUX_EN
+    IC12.15 ~{E}_15 [CD74HC4067QRGYRQ1], R75.2  [10K 1%], TP718.1  [T]
+  24:GPA7_24 -> /Project Architecture/I2C Port Controller/MUX_S0
+    IC12.10 S0_10 [CD74HC4067QRGYRQ1], TP722.1  [T]
+  23:GPA6_23 -> /Project Architecture/I2C Port Controller/MUX_S1
+    IC12.11 S1_11 [CD74HC4067QRGYRQ1], TP721.1  [T]
+  22:GPA5_22 -> /Project Architecture/I2C Port Controller/MUX_S2
+    IC12.14 S2_14 [CD74HC4067QRGYRQ1], TP720.1  [T]
+  21:GPA4_21 -> /Project Architecture/I2C Port Controller/MUX_S3
+    IC12.13 S3_13 [CD74HC4067QRGYRQ1], TP719.1  [T]
+  8:SCL_8 -> /Project Architecture/STM32C5 Microcontroller/I2C_SCL
+    IC3.6 SCL_6 [AT24C256C-XHL-T], IC30.92 PB6_92 [STM32C5A3VGT6], R17.2  [2.2K 1%], R68.1  [33R 1%], TP704.1  [T]
+  9:SDA_9 -> /Project Architecture/STM32C5 Microcontroller/I2C_SDA
+    IC3.5 SDA_5 [AT24C256C-XHL-T], IC30.93 PB7_93 [STM32C5A3VGT6], R16.2  [2.2K 1%], R67.1  [33R 1%], TP705.1  [T]
+  11:A0_11, 12:A1_12, 13:A2_13, 29:EP_29, 6:VSS_6 -> GND
+  17:GPA0_17 -> unconnected-(IC13-GPA0-Pad17)
+    
+  18:GPA1_18 -> unconnected-(IC13-GPA1-Pad18)
+    
+  19:GPA2_19 -> unconnected-(IC13-GPA2-Pad19)
+    
+  16:INTA_16 -> unconnected-(IC13-INTA-Pad16)
+    
+  15:INTB_15 -> unconnected-(IC13-INTB-Pad15)
+    
+  7:NC_7 -> unconnected-(IC13-NC-Pad7)
+    
+  10:NC_10 -> unconnected-(IC13-NC-Pad10)
+    
+IC14 74AUP1G97GW,125 /Project Architecture/I2C Port Controller/
+  5:VCC_5 -> +3.3V
+  6:C_6 -> /Project Architecture/I2C Port Controller/TCA_RST
+    IC30.7 PC13_7 [STM32C5A3VGT6], TP304.1  [T]
+  4:Y_4 -> /Project Architecture/I2C Port Controller/TCA_nRST
+    IC11.24 RESET_24 [TCA9548ARGER], R69.2  [4.7K 1%], TP702.1  [T]
+  1:B_1, 2:GND_2 -> GND
+  3:A_3 -> nRST
+    C2.1  [1nF 50V], IC15.3 A_3 [74AUP1G97GW,125], IC2.3 nMR_3 [STM6719SFWB6F], IC4.3 nMR_3 [STM6719SFWB6F], J1.10 SRSTn_10 [FTSH-105-01-L-DV-K], R1.2  [10K 1%], SW1.2  [TPS645-5NC60], TP302.1  [T]
+IC15 74AUP1G97GW,125 /Project Architecture/I2C Port Controller/
+  5:VCC_5 -> +3.3V
+  6:C_6 -> /Project Architecture/I2C Port Controller/MCP_RESET
+    IC30.90 PB4_90 [STM32C5A3VGT6], TP305.1  [T]
+  4:Y_4 -> /Project Architecture/I2C Port Controller/MCP_nRST
+    IC13.14 ~{RESET}_14 [MCP23017T-E/ML], TP703.1  [T]
+  1:B_1, 2:GND_2 -> GND
+  3:A_3 -> nRST
+    C2.1  [1nF 50V], IC14.3 A_3 [74AUP1G97GW,125], IC2.3 nMR_3 [STM6719SFWB6F], IC4.3 nMR_3 [STM6719SFWB6F], J1.10 SRSTn_10 [FTSH-105-01-L-DV-K], R1.2  [10K 1%], SW1.2  [TPS645-5NC60], TP302.1  [T]
+IC16 SC87580Q /Project Architecture/I2C Port Controller/USB-PD Controller #1/
+  1:VIN_1 -> +24V
+  10:SCL_10 -> /Project Architecture/I2C Port Controller/I2C_SCL_PORT1
+    IC11.2 SCL0_2 [TCA9548ARGER], R71.2  [3.3K 1%], TP707.1  [T]
+  9:SDA_9 -> /Project Architecture/I2C Port Controller/I2C_SDA_PORT1
+    IC11.1 SDA0_1 [TCA9548ARGER], R70.2  [3.3K 1%], TP706.1  [T]
+  7:CC1_7 -> /Project Architecture/I2C Port Controller/USB-PD Controller #1/CC1_R
+    R97.1  [33R 1%]
+  4:CC2_4 -> /Project Architecture/I2C Port Controller/USB-PD Controller #1/CC2_R
+    R98.1  [33R 1%]
+  16:HS_G_16 -> /Project Architecture/I2C Port Controller/USB-PD Controller #1/HSG
+    T6.4 S_4 [DMN4008LFG-7]
+  21:ISENS-_21 -> /Project Architecture/I2C Port Controller/USB-PD Controller #1/I_R_N
+    R92.1  [1R 1%], TP808.1  [T]
+  22:ISENS+_22 -> /Project Architecture/I2C Port Controller/USB-PD Controller #1/I_R_P
+    R94.1  [1R 1%], TP807.1  [T]
+  20:GPIO1_20 -> /Project Architecture/I2C Port Controller/USB-PD Controller #1/NTC1
+    R227.2  [20K 1%], R82.1  [NTCG104LH104JT1S], TP805.1  [T]
+  8:GPIO2_8 -> /Project Architecture/I2C Port Controller/USB-PD Controller #1/NTC2
+    R84.2  [20K 1%], R85.1  [NTCG104LH104JT1S], TP806.1  [T]
+  14:SW1_14 -> /Project Architecture/I2C Port Controller/USB-PD Controller #1/SW1
+    C63.2  [100nF 50V], L3.1  [4.7uH 13A], R99.1  [1R 1%], T6.1 S_1 [DMN4008LFG-7], T6.2 S_2 [DMN4008LFG-7], T6.3 S_3 [DMN4008LFG-7], TP810.1  [T]
+  12:SW2_12 -> /Project Architecture/I2C Port Controller/USB-PD Controller #1/SW2
+    C64.2  [100nF 50V], L3.2  [4.7uH 13A], TP811.1  [T]
+  6:DM_6 -> /Project Architecture/I2C Port Controller/USB-PD Controller #1/USB_D_R_N
+    R96.1  [33R 1%]
+  5:DP_5 -> /Project Architecture/I2C Port Controller/USB-PD Controller #1/USB_D_R_P
+    R95.1  [33R 1%]
+  3:VOUT_3 -> /Project Architecture/I2C Port Controller/USB-PD Controller #1/VBUS_PD
+    C56.1  [100nF 50V], C58.1  [100nF 50V], C61.1  [10uF 50V], C62.1  [10uF 50V], C66.1  [10uF 50V], C69.1  [100uF 50V], J6.A4_B9 V_BUS_A4_B9 [UJ20-C-H-G-SMT-1-P16-TR], J6.B4_A9 V_BUS_B4_A9 [UJ20-C-H-G-SMT-1-P16-TR], R100.1  [100K 1%], TP803.1  [T]
+  18:VCC_18 -> /Project Architecture/I2C Port Controller/USB-PD Controller #1/VCC
+    C57.1  [2.2uF 25V], R81.1  [20K 1%], R83.1  [20K 1%], TP802.1  [T]
+  17:AGND_17, 2:PGND_2 -> GND
+  15:BT1_15 -> Net-(IC16-BT1)
+    R90.1  [0R 1%]
+  11:BT2_11 -> Net-(IC16-BT2)
+    R91.1  [0R 1%]
+  13:EN_13 -> Net-(IC16-EN)
+    R87.2  [0R 1%], R88.2  [100K 1%], R89.1  [10K 1%], TP809.1  [T]
+  19:NC_19 -> unconnected-(IC16-NC-Pad19)
+    
+IC2 STM6719SFWB6F /Project Architecture/STM32C5 Microcontroller/
+  6:VCC1_6 -> +3.3V
+  1:nRST_1 -> /Project Architecture/STM32C5 Microcontroller/MCU_nRST
+    IC30.14 NRST_14 [STM32C5A3VGT6], R8.2  [10K 1%], TP301.1  [T]
+  2:VSS_2 -> GND
+  5:RSTIN_5 -> Net-(IC2-RSTIN)
+    R5.1  [5.1K 1%], R6.2  [10K 1%], TP308.1  [T]
+  4:VCC2_4 -> Net-(IC2-VCC2)
+    R3.2  [10K 1%], R4.1  [3.3K 1%], TP307.1  [T]
+  3:nMR_3 -> nRST
+    C2.1  [1nF 50V], IC14.3 A_3 [74AUP1G97GW,125], IC15.3 A_3 [74AUP1G97GW,125], IC4.3 nMR_3 [STM6719SFWB6F], J1.10 SRSTn_10 [FTSH-105-01-L-DV-K], R1.2  [10K 1%], SW1.2  [TPS645-5NC60], TP302.1  [T]
+IC24 74AUP1G97GW,125 /Project Architecture/Power Supply/
+  5:VCC_5 -> +3.3V
+  1:B_1, 2:GND_2 -> GND
+  4:Y_4 -> Net-(IC24-Y)
+    R198.1  [1K 1%], R199.1  [1K 1%]
+  3:A_3 -> PG_3V3
+    IC23.1 PGOOD_1 [AOZ1268AQI], R192.2  [10K 1%], TP1309.1  [T]
+  6:C_6 -> PG_5V
+    IC28.1 PGOOD_1 [AOZ1268AQI], R212.2  [10K 1%], TP1310.1  [T]
+IC4 STM6719SFWB6F /Project Architecture/STM32C5 Microcontroller/Ethernet PHY/
+  6:VCC1_6 -> +3.3V
+  1:nRST_1 -> /Project Architecture/STM32C5 Microcontroller/Ethernet PHY/ETH_nRST
+    D2.1  [Red], IC5.24 nRST_24 [KSZ8081RNACA-TR], R37.2  [10K 1%], TP402.1  [T]
+  2:VSS_2 -> GND
+  5:RSTIN_5 -> Net-(IC4-RSTIN)
+    R25.2  [10K 1%], R26.1  [20K 1%]
+  4:VCC2_4 -> Net-(IC4-VCC2)
+    R27.2  [10K 1%], T2.3 D_3 [BSS138LT1G]
+  3:nMR_3 -> nRST
+    C2.1  [1nF 50V], IC14.3 A_3 [74AUP1G97GW,125], IC15.3 A_3 [74AUP1G97GW,125], IC2.3 nMR_3 [STM6719SFWB6F], J1.10 SRSTn_10 [FTSH-105-01-L-DV-K], R1.2  [10K 1%], SW1.2  [TPS645-5NC60], TP302.1  [T]
+IC5 KSZ8081RNACA-TR /Project Architecture/STM32C5 Microcontroller/Ethernet PHY/
+  1:VDD_1V2_1 -> +1V2
+    C18.1  [100nF 50V], C19.1  [2.2uF 6.3V], R25.1  [10K 1%], TP401.1  [T]
+  14:VDDIO_14 -> +3.3V
+  2:VDDA_3V3_2 -> +3.3V_A_PHY
+    C12.1  [22uF 25V], C14.1  [100nF 50V], L1.2  [600R@100MHz 1A]
+  11:MDC_11 -> /Project Architecture/STM32C5 Microcontroller/ETH_MDC
+    IC30.16 PC1_16 [STM32C5A3VGT6], R22.2  [1K 1%], TP404.1  [T]
+  10:MDIO_10 -> /Project Architecture/STM32C5 Microcontroller/ETH_MDIO
+    IC30.25 PA2_25 [STM32C5A3VGT6], R23.2  [1K 1%], TP403.1  [T]
+  18:INTRP_18 -> /Project Architecture/STM32C5 Microcontroller/ETH_nINT
+    IC30.77 PA15_77 [STM32C5A3VGT6], R12.2  [0R 1%], R35.2  [4.7K 1%], TP405.1  [T]
+  23:LED0/ANEN_SPEED_23 -> /Project Architecture/STM32C5 Microcontroller/Ethernet PHY/ACT
+    J2.12 YELLOW-_12 [ARJM11D7-009-AB-EW2], R38.2  [10K 1%]
+  24:nRST_24 -> /Project Architecture/STM32C5 Microcontroller/Ethernet PHY/ETH_nRST
+    D2.1  [Red], IC4.1 nRST_1 [STM6719SFWB6F], R37.2  [10K 1%], TP402.1  [T]
+  8:XI_8 -> /Project Architecture/STM32C5 Microcontroller/Ethernet PHY/PHY_XI
+    C15.1  [12pF 50V], X1.3  [25MHz 12pF]
+  7:XO_7 -> /Project Architecture/STM32C5 Microcontroller/Ethernet PHY/PHY_XO
+    C13.1  [12pF 50V], X1.1  [25MHz 12pF]
+  3:RXM_3 -> /Project Architecture/STM32C5 Microcontroller/Ethernet PHY/RD_N
+    D3.1  [TPD4EUSB30DQAR], J2.6 RD-_6 [ARJM11D7-009-AB-EW2]
+  4:RXP_4 -> /Project Architecture/STM32C5 Microcontroller/Ethernet PHY/RD_P
+    D3.2  [TPD4EUSB30DQAR], J2.3 RD+_3 [ARJM11D7-009-AB-EW2]
+  15:CRSDV/PHYAD[1:0]_15 -> /Project Architecture/STM32C5 Microcontroller/Ethernet PHY/RMII_CRS_DV_R
+    R28.2  [33R 1%], R34.1  [10K 1%]
+  16:REF_CLK/PHYAD[2]_16 -> /Project Architecture/STM32C5 Microcontroller/Ethernet PHY/RMII_R_REFCLK
+    R31.2  [33R 1%], R33.1  [10K 1%]
+  13:RXD0_13 -> /Project Architecture/STM32C5 Microcontroller/Ethernet PHY/RMII_R_RX0
+    R30.2  [33R 1%]
+  12:RXD1_12 -> /Project Architecture/STM32C5 Microcontroller/Ethernet PHY/RMII_R_RX1
+    R29.2  [33R 1%]
+  5:TXM_5 -> /Project Architecture/STM32C5 Microcontroller/Ethernet PHY/TD_N
+    D3.4  [TPD4EUSB30DQAR], J2.2 TD-_2 [ARJM11D7-009-AB-EW2]
+  6:TXP_6 -> /Project Architecture/STM32C5 Microcontroller/Ethernet PHY/TD_P
+    D3.5  [TPD4EUSB30DQAR], J2.1 TD+_1 [ARJM11D7-009-AB-EW2]
+  20:TXD0_20 -> /Project Architecture/STM32C5 Microcontroller/RMII_TX0
+    R13.2  [33R 1%]
+  21:TXD1_21 -> /Project Architecture/STM32C5 Microcontroller/RMII_TX1
+    R15.2  [33R 1%]
+  19:TXEN_19 -> /Project Architecture/STM32C5 Microcontroller/RMII_TX_EN
+    R14.2  [33R 1%]
+  22:GND_22, 25:EP_25 -> GND
+  9:REXT_9 -> Net-(IC5-REXT)
+    R36.1  [6.49K 1%]
+  17:RXER_17 -> unconnected-(IC5-RXER-Pad17)
+    

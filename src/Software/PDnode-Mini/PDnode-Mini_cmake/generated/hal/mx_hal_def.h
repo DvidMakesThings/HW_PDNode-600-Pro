@@ -32,22 +32,24 @@ extern "C" {
 #include "mx_cortex_debug.h"
 #include "mx_cortex_mpu.h"
 #include "mx_cortex_nvic.h"
+#include "mx_crc.h"
+#include "mx_crs.h"
 #include "mx_eth1.h"
 #include "mx_fdcan1.h"
-#include "mx_fdcan2.h"
+#include "mx_flash.h"
 #include "mx_gpio_default.h"
 #include "mx_usb_drd_fs.h"
 #include "mx_i2c1.h"
 #include "mx_icache.h"
+#include "mx_iwdg.h"
 #include "mx_rcc.h"
+#include "mx_rng.h"
 #include "mx_i2c2.h"
 #include "mx_tim1.h"
 #include "mx_tim2.h"
 #include "mx_xspi1.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */
@@ -83,6 +85,18 @@ extern "C" {
     ************************************************************* */
 
   /* *************************************************************
+    CRC: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_crc_init
+    ************************************************************* */
+
+  /* *************************************************************
+    CRS: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_crs_init
+    ************************************************************* */
+
+  /* *************************************************************
     ETH1: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_eth1_init
@@ -95,9 +109,9 @@ extern "C" {
     ************************************************************* */
 
   /* *************************************************************
-    FDCAN2: No software label has been defined for this peripheral instance
+    FLASH: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
-      As a result, no aliases are generated for mx_fdcan2_init
+      As a result, no aliases are generated for mx_flash_init
     ************************************************************* */
 
   /* *************************************************************
@@ -125,6 +139,12 @@ extern "C" {
     ************************************************************* */
 
   /* *************************************************************
+    IWDG: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_iwdg_init
+    ************************************************************* */
+
+  /* *************************************************************
     USB_DRD_FS_DEVICE: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_usb_drd_fs_device_init
@@ -134,6 +154,12 @@ extern "C" {
     RCC: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_rcc_init
+    ************************************************************* */
+
+  /* *************************************************************
+    RNG: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_rng_init
     ************************************************************* */
 
   /* *************************************************************
@@ -195,6 +221,18 @@ extern "C" {
     ************************************************************* */
 
   /* *************************************************************
+    CRC: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_crc_deinit
+    ************************************************************* */
+
+  /* *************************************************************
+    CRS: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_crs_deinit
+    ************************************************************* */
+
+  /* *************************************************************
     ETH1: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_eth1_deinit
@@ -207,9 +245,9 @@ extern "C" {
     ************************************************************* */
 
   /* *************************************************************
-    FDCAN2: No software label has been defined for this peripheral instance
+    FLASH: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
-      As a result, no aliases are generated for mx_fdcan2_deinit
+      As a result, no aliases are generated for mx_flash_deinit
     ************************************************************* */
 
   /* *************************************************************
@@ -237,9 +275,27 @@ extern "C" {
     ************************************************************* */
 
   /* *************************************************************
+    IWDG: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_iwdg_deinit
+    ************************************************************* */
+
+  /* *************************************************************
     USB_DRD_FS_DEVICE: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_usb_drd_fs_device_deinit
+    ************************************************************* */
+
+  /* *************************************************************
+    RCC: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_rcc_deinit
+    ************************************************************* */
+
+  /* *************************************************************
+    RNG: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_rng_deinit
     ************************************************************* */
 
   /* *************************************************************
@@ -283,6 +339,18 @@ extern "C" {
     ************************************************************* */
 
   /* *************************************************************
+    CRC: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_crc_gethandle
+    ************************************************************* */
+
+  /* *************************************************************
+    CRS: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_crs_gethandle
+    ************************************************************* */
+
+  /* *************************************************************
     ETH1: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_eth1_gethandle
@@ -295,9 +363,9 @@ extern "C" {
     ************************************************************* */
 
   /* *************************************************************
-    FDCAN2: No software label has been defined for this peripheral instance
+    FLASH: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
-      As a result, no aliases are generated for mx_fdcan2_gethandle
+      As a result, no aliases are generated for mx_flash_gethandle
     ************************************************************* */
 
   /* *************************************************************
@@ -319,9 +387,21 @@ extern "C" {
     ************************************************************* */
 
   /* *************************************************************
+    IWDG: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_iwdg_gethandle
+    ************************************************************* */
+
+  /* *************************************************************
     USB_DRD_FS_DEVICE: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_usb_drd_fs_device_gethandle
+    ************************************************************* */
+
+  /* *************************************************************
+    RNG: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_rng_gethandle
     ************************************************************* */
 
   /* *************************************************************

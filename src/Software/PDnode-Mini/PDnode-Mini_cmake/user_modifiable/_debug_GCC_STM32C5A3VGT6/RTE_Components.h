@@ -15,7 +15,7 @@
  */
 #define CMSIS_device_header "stm32c5xx.h"
 
-/* STMicroelectronics::Device:Startup@2.1.0 */
+/* STMicroelectronics::Device:Startup@2.2.0 */
 #define RTE_DEVICE_STARTUP_STM32C5XX    /* Device Startup for STM32C5 */
 
 

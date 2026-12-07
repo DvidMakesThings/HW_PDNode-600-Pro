@@ -1,0 +1,1591 @@
+{
+  "board": {
+    "3dviewports": [],
+    "design_settings": {
+      "defaults": {
+        "apply_defaults_to_fp_barcodes": false,
+        "apply_defaults_to_fp_dimensions": false,
+        "apply_defaults_to_fp_fields": false,
+        "apply_defaults_to_fp_shapes": false,
+        "apply_defaults_to_fp_text": false,
+        "board_outline_line_width": 0.1,
+        "copper_line_width": 0.2,
+        "copper_text_italic": false,
+        "copper_text_size_h": 1.5,
+        "copper_text_size_v": 1.5,
+        "copper_text_thickness": 0.3,
+        "copper_text_upright": false,
+        "courtyard_line_width": 0.05,
+        "dimension_precision": 4,
+        "dimension_units": 3,
+        "dimensions": {
+          "arrow_length": 1270000,
+          "extension_offset": 500000,
+          "keep_text_aligned": true,
+          "suppress_zeroes": false,
+          "text_position": 0,
+          "units_format": 1
+        },
+        "fab_line_width": 0.1,
+        "fab_text_italic": false,
+        "fab_text_size_h": 1.0,
+        "fab_text_size_v": 1.0,
+        "fab_text_thickness": 0.15,
+        "fab_text_upright": false,
+        "other_line_width": 0.15,
+        "other_text_italic": false,
+        "other_text_size_h": 1.0,
+        "other_text_size_v": 1.0,
+        "other_text_thickness": 0.15,
+        "other_text_upright": false,
+        "pads": {
+          "drill": 0.6,
+          "height": 1.7,
+          "width": 1.7
+        },
+        "silk_line_width": 0.15,
+        "silk_text_italic": false,
+        "silk_text_size_h": 1.0,
+        "silk_text_size_v": 1.0,
+        "silk_text_thickness": 0.15,
+        "silk_text_upright": false,
+        "zones": {
+          "border_display_style": 2,
+          "border_hatch_pitch": 0.5,
+          "corner_radius": 0.0,
+          "corner_smoothing": 0,
+          "fill_mode": 0,
+          "hatch_gap": 1.5,
+          "hatch_orientation": 0.0,
+          "hatch_smoothing_level": 0,
+          "hatch_smoothing_value": 0.1,
+          "hatch_thickness": 1.0,
+          "min_clearance": 0.1502,
+          "min_island_area": 10.0,
+          "min_thickness": 0.25,
+          "pad_connection": 2,
+          "remove_islands": 0,
+          "thermal_relief_gap": 0.5,
+          "thermal_relief_spoke_width": 0.5
+        }
+      },
+      "diff_pair_dimensions": [
+        {
+          "gap": 0.0,
+          "via_gap": 0.0,
+          "width": 0.0
+        }
+      ],
+      "drc_exclusions": [
+        [
+          "clearance|257352467|82733146|3267b8ad-320e-4c70-ad81-d2c497afddf8|4e571932-65ad-4aeb-8bf2-e63056df8b58",
+          ""
+        ],
+        [
+          "clearance|257569134|80533146|2ad34300-d6b8-460c-907e-df669c23b344|6612c58e-d1cd-4723-b6f2-c0eae504ed93",
+          ""
+        ],
+        [
+          "clearance|266730000|82576667|43afcc84-9be0-45f4-8c4b-92afe58f2cce|b8cd0bdd-4aea-4847-b2f1-84db20652bde",
+          ""
+        ],
+        [
+          "clearance|267313333|80543333|037429c5-b0b2-4302-bf25-eeec38a7c86f|d17c7588-12d0-4039-abfd-13157d722803",
+          ""
+        ],
+        [
+          "courtyards_overlap|276171533|77203974|94da274c-a787-4d72-b56e-dd78b80af179|d72a5d26-5561-4396-8622-87ea5cb1d73f",
+          ""
+        ],
+        [
+          "track_width|180755000|82117900|fec15c45-ce99-4bd5-8994-5cd85e7bfd7b|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|180755000|83167900|0f7756c5-18bf-4cce-9041-cbd2890f280e|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|234755000|82117900|e6a963c8-a53b-4538-b322-de9739801fb7|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|234755000|83167900|b0d7f1ab-b55b-46d4-a6d6-852d13e6682d|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|290312500|86962500|affa11a0-2dd4-47b7-8e42-c024b5d658ec|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291120000|89387500|1556399f-31c4-4941-8d95-9a75493cc496|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291120000|91132500|892fc874-e200-49e0-941c-e593f0dfd2e6|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291130000|91627500|f796e06e-9bb5-4b26-80eb-4b3e979eecae|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291140000|91870001|eba482e7-bdb5-4291-8fd0-22e342aff0d7|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291176950|87114450|2b8f8da9-1a14-4367-a86c-286ddab91d81|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291224450|89043049|70e05800-281b-42b6-b1bf-57c288de4861|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291234450|92196951|bf6d5858-e7a5-4515-924b-d8db9bfa1524|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291300000|93100000|d38d32ee-8df3-4218-a646-e2c71656a1a2|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291316950|92933050|a2efeb02-4c86-4737-adb7-f0872a597553|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291328900|88102500|98ad9702-8bf2-4d32-b0a5-69e1aa2a82b3|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291328900|92580293|9de2b2a8-1ed5-42da-870f-41bde2a5733b|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291331400|92871684|ff6e486c-0415-4be0-9996-093525654e0f|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291333900|92895142|604767f3-8c49-477c-bd2e-c2b5ddfd16be|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291911100|88107500|e9790b21-f3f0-4cc8-8e7c-4658a5bbe4dc|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291911100|92468895|3d039eda-e111-4592-a787-6be50c67386f|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291913600|92648888|b0486ba1-454d-4b62-a7f3-0cc90c65ae78|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291916100|92783744|c398eae1-516d-4bc0-aa82-501a7fcf0179|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291933050|92933050|3609f4e9-2d00-4ba4-b77d-8e527cff58d3|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|291950000|93100000|8633dcd0-0aac-450e-a307-e4512c2ec3e2|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|292005550|92196951|5f61e168-cce8-4d57-aabc-101b2681b11b|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|292015550|89043049|5c78ca6c-b605-4858-b3a5-6343a228fcb5|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|292043050|87144450|54967337-4d9c-4353-9989-aab7e60786d6|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|292100000|91870001|15cb33d7-b1ef-4015-ba47-a06d8411776b|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|292110000|91627500|44fa404e-7254-4142-b747-8d2b71f3be0b|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|292120000|89387500|5c116a4a-becb-4aef-8369-a7797273ee50|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|292120000|91132500|cc4b2ec4-6196-4289-bbe2-4a32eeaa639d|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "track_width|292875000|87012500|2d9f112d-bffe-41b8-9eea-18ca87d1082d|00000000-0000-0000-0000-000000000000",
+          ""
+        ]
+      ],
+      "meta": {
+        "version": 2
+      },
+      "rule_severities": {
+        "annular_width": "error",
+        "clearance": "error",
+        "connection_width": "warning",
+        "copper_edge_clearance": "error",
+        "copper_sliver": "warning",
+        "courtyards_overlap": "error",
+        "creepage": "error",
+        "diff_pair_gap_out_of_range": "error",
+        "diff_pair_uncoupled_length_too_long": "error",
+        "drill_out_of_range": "error",
+        "duplicate_footprints": "warning",
+        "extra_footprint": "warning",
+        "footprint": "error",
+        "footprint_filters_mismatch": "ignore",
+        "footprint_symbol_field_mismatch": "warning",
+        "footprint_symbol_mismatch": "warning",
+        "footprint_type_mismatch": "ignore",
+        "hole_clearance": "error",
+        "hole_near_hole": "error",
+        "hole_to_hole": "error",
+        "holes_co_located": "warning",
+        "invalid_outline": "error",
+        "isolated_copper": "warning",
+        "item_on_disabled_layer": "error",
+        "items_not_allowed": "error",
+        "length_out_of_range": "error",
+        "lib_footprint_issues": "ignore",
+        "lib_footprint_mismatch": "warning",
+        "malformed_courtyard": "error",
+        "microvia_drill_out_of_range": "error",
+        "mirrored_text_on_front_layer": "warning",
+        "missing_courtyard": "ignore",
+        "missing_footprint": "warning",
+        "missing_tuning_profile": "warning",
+        "net_conflict": "warning",
+        "nonmirrored_text_on_back_layer": "warning",
+        "npth_inside_courtyard": "ignore",
+        "padstack": "warning",
+        "pth_inside_courtyard": "ignore",
+        "shorting_items": "error",
+        "silk_edge_clearance": "warning",
+        "silk_over_copper": "warning",
+        "silk_overlap": "ignore",
+        "skew_out_of_range": "error",
+        "solder_mask_bridge": "warning",
+        "starved_thermal": "error",
+        "text_height": "ignore",
+        "text_on_edge_cuts": "error",
+        "text_thickness": "ignore",
+        "through_hole_pad_without_hole": "error",
+        "too_many_vias": "error",
+        "track_angle": "error",
+        "track_dangling": "warning",
+        "track_not_centered_on_via": "ignore",
+        "track_on_post_machined_layer": "error",
+        "track_segment_length": "error",
+        "track_width": "error",
+        "tracks_crossing": "error",
+        "tuning_profile_track_geometries": "ignore",
+        "unconnected_items": "error",
+        "unresolved_variable": "error",
+        "via_dangling": "warning",
+        "zones_intersect": "error"
+      },
+      "rules": {
+        "max_error": 0.005,
+        "min_clearance": 0.09,
+        "min_connection": 0.0,
+        "min_copper_edge_clearance": 0.3,
+        "min_groove_width": 0.0,
+        "min_hole_clearance": 0.15,
+        "min_hole_to_hole": 0.15,
+        "min_microvia_diameter": 0.2,
+        "min_microvia_drill": 0.1,
+        "min_resolved_spokes": 1,
+        "min_silk_clearance": 0.15,
+        "min_text_height": 1.0,
+        "min_text_thickness": 0.15,
+        "min_through_hole_diameter": 0.15,
+        "min_track_width": 0.09,
+        "min_via_annular_width": 0.05,
+        "min_via_diameter": 0.25,
+        "solder_mask_clearance": 0.0,
+        "solder_mask_min_width": 0.0,
+        "solder_mask_to_copper_clearance": 0.0,
+        "use_height_for_length_calcs": true
+      },
+      "teardrop_options": [
+        {
+          "td_onpthpad": true,
+          "td_onroundshapesonly": false,
+          "td_onsmdpad": true,
+          "td_ontrackend": false,
+          "td_onvia": true
+        }
+      ],
+      "teardrop_parameters": [
+        {
+          "td_allow_use_two_tracks": true,
+          "td_curve_segcount": 1,
+          "td_enabled": false,
+          "td_height_ratio": 1.0,
+          "td_length_ratio": 0.5,
+          "td_maxheight": 2.0,
+          "td_maxlen": 1.0,
+          "td_on_pad_in_zone": false,
+          "td_target_name": "td_round_shape",
+          "td_width_to_size_filter_ratio": 0.9
+        },
+        {
+          "td_allow_use_two_tracks": true,
+          "td_curve_segcount": 1,
+          "td_enabled": false,
+          "td_height_ratio": 1.0,
+          "td_length_ratio": 0.5,
+          "td_maxheight": 2.0,
+          "td_maxlen": 1.0,
+          "td_on_pad_in_zone": false,
+          "td_target_name": "td_rect_shape",
+          "td_width_to_size_filter_ratio": 0.9
+        },
+        {
+          "td_allow_use_two_tracks": true,
+          "td_curve_segcount": 1,
+          "td_enabled": false,
+          "td_height_ratio": 1.0,
+          "td_length_ratio": 0.5,
+          "td_maxheight": 2.0,
+          "td_maxlen": 1.0,
+          "td_on_pad_in_zone": false,
+          "td_target_name": "td_track_end",
+          "td_width_to_size_filter_ratio": 0.9
+        }
+      ],
+      "track_widths": [
+        0.0,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.5,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "tuning_pattern_settings": {
+        "diff_pair_defaults": {
+          "corner_radius_percentage": 80,
+          "corner_style": 1,
+          "max_amplitude": 1.0,
+          "min_amplitude": 0.2,
+          "single_sided": false,
+          "spacing": 1.0
+        },
+        "diff_pair_skew_defaults": {
+          "corner_radius_percentage": 80,
+          "corner_style": 1,
+          "max_amplitude": 1.0,
+          "min_amplitude": 0.2,
+          "single_sided": false,
+          "spacing": 0.6
+        },
+        "single_track_defaults": {
+          "corner_radius_percentage": 80,
+          "corner_style": 1,
+          "max_amplitude": 1.0,
+          "min_amplitude": 0.2,
+          "single_sided": false,
+          "spacing": 0.6
+        }
+      },
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        },
+        {
+          "diameter": 0.35,
+          "drill": 0.2
+        },
+        {
+          "diameter": 0.4,
+          "drill": 0.2
+        },
+        {
+          "diameter": 0.45,
+          "drill": 0.25
+        },
+        {
+          "diameter": 0.6,
+          "drill": 0.3
+        }
+      ],
+      "zones_allow_external_fillets": false
+    },
+    "ipc2581": {
+      "bom_rev": "",
+      "dist": "",
+      "distpn": "",
+      "internal_id": "",
+      "mfg": "",
+      "mpn": "",
+      "sch_revision": "${REVISION}"
+    },
+    "layer_pairs": [],
+    "layer_presets": [],
+    "viewports": []
+  },
+  "boards": [],
+  "component_class_settings": {
+    "assignments": [],
+    "meta": {
+      "version": 0
+    },
+    "sheet_component_classes": {
+      "enabled": false
+    }
+  },
+  "cvpcb": {
+    "equivalence_files": []
+  },
+  "erc": {
+    "erc_exclusions": [],
+    "meta": {
+      "version": 0
+    },
+    "pin_map": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        2
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    ],
+    "rule_severities": {
+      "bus_definition_conflict": "error",
+      "bus_entry_needed": "error",
+      "bus_to_bus_conflict": "error",
+      "bus_to_net_conflict": "error",
+      "conflicting_netclasses": "error",
+      "different_unit_footprint": "error",
+      "different_unit_net": "error",
+      "duplicate_reference": "error",
+      "duplicate_sheet_names": "error",
+      "endpoint_off_grid": "warning",
+      "extra_units": "error",
+      "field_name_whitespace": "warning",
+      "footprint_filter": "ignore",
+      "footprint_link_issues": "warning",
+      "four_way_junction": "ignore",
+      "global_label_dangling": "warning",
+      "ground_pin_not_ground": "warning",
+      "hier_label_mismatch": "error",
+      "isolated_pin_label": "warning",
+      "label_dangling": "error",
+      "label_multiple_wires": "warning",
+      "lib_symbol_issues": "warning",
+      "lib_symbol_mismatch": "warning",
+      "missing_bidi_pin": "warning",
+      "missing_input_pin": "warning",
+      "missing_power_pin": "error",
+      "missing_unit": "warning",
+      "multiple_net_names": "warning",
+      "net_not_bus_member": "warning",
+      "no_connect_connected": "warning",
+      "no_connect_dangling": "warning",
+      "pin_not_connected": "error",
+      "pin_not_driven": "error",
+      "pin_to_pin": "error",
+      "power_pin_not_driven": "error",
+      "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
+      "similar_label_and_power": "warning",
+      "similar_labels": "warning",
+      "similar_power": "warning",
+      "simulation_model_issue": "ignore",
+      "single_global_label": "ignore",
+      "stacked_pin_name": "warning",
+      "unannotated": "error",
+      "unconnected_wire_endpoint": "warning",
+      "undefined_netclass": "error",
+      "unit_value_mismatch": "error",
+      "unresolved_variable": "error",
+      "wire_dangling": "error"
+    }
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "PDNode-Mini_110.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "bus_width": 12,
+        "clearance": 0.1502,
+        "diff_pair_gap": 0.0,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.0,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Default",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.1509,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
+        "name": "+1.2V",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgb(255, 165, 0)",
+        "tuning_profile": "",
+        "wire_width": 12
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
+        "name": "+3.3V",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgb(255, 99, 0)",
+        "tuning_profile": "",
+        "wire_width": 12
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
+        "name": "+5V",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgb(255, 0, 28)",
+        "tuning_profile": "",
+        "wire_width": 12
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1502,
+        "diff_pair_gap": 0.1502,
+        "diff_pair_width": 0.1041,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "100R_DP_NonCoplanar",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 11,
+        "schematic_color": "rgb(144, 123, 182)",
+        "track_width": 0.1041,
+        "tuning_profile": "100R_DP",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1502,
+        "diff_pair_gap": 0.1502,
+        "diff_pair_width": 0.4298,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "50R_DP_NonCoplanar",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 9,
+        "schematic_color": "rgb(111, 110, 255)",
+        "track_width": 0.4298,
+        "tuning_profile": "50R_DP",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1502,
+        "diff_pair_gap": 0.0,
+        "diff_pair_width": 0.0,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "50R_SE_NonCoplanar",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 8,
+        "schematic_color": "rgb(77, 82, 240)",
+        "track_width": 0.1509,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1502,
+        "diff_pair_gap": 0.1502,
+        "diff_pair_width": 0.1356,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "90R_DP_NonCoplanar",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 10,
+        "schematic_color": "rgb(197, 65, 205)",
+        "track_width": 0.1356,
+        "tuning_profile": "90R_DP",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
+        "name": "GND",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 4,
+        "schematic_color": "rgb(55, 55, 55)",
+        "tuning_profile": "",
+        "wire_width": 12
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
+        "name": "UBAT",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 5,
+        "schematic_color": "rgb(42, 130, 166)",
+        "tuning_profile": "",
+        "wire_width": 12
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
+        "name": "VBUS",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgb(255, 0, 28)",
+        "tuning_profile": "",
+        "wire_width": 12
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
+        "name": "VDD",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 6,
+        "schematic_color": "rgb(241, 0, 183)",
+        "tuning_profile": "",
+        "wire_width": 12
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
+        "name": "VSS",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 7,
+        "schematic_color": "rgb(62, 99, 255)",
+        "tuning_profile": "",
+        "wire_width": 12
+      }
+    ],
+    "meta": {
+      "version": 5
+    },
+    "net_colors": {},
+    "netclass_assignments": {},
+    "netclass_patterns": [
+      {
+        "netclass": "GND",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "+3.3V",
+        "pattern": "+3.3V"
+      },
+      {
+        "netclass": "100R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/Ethernet PHY/(RD_N|RD_P|TD_N|TD_P)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/Ethernet PHY/RMII_CRS_DV_R|/Project Architecture/Ethernet PHY/RMII_R_REFCLK|/Project Architecture/Ethernet PHY/RMII_R_RX0|/Project Architecture/Ethernet PHY/RMII_R_RX1|RMII_CRS_DV|RMII_REFCLK|RMII_RX0|RMII_RX1|RMII_TX0|RMII_TX1|RMII_TX_EN"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/RMII_(R_TXD0|R_TXD1|TX_R_EN)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "ETH_MD(C|IO)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "CAN_(RX|TX)"
+      },
+      {
+        "netclass": "90R_DP_NonCoplanar",
+        "pattern": "USB_D_(N|P)"
+      },
+      {
+        "netclass": "+3.3V",
+        "pattern": "+3.3V_A_PHY"
+      },
+      {
+        "netclass": "GND",
+        "pattern": "SHIELD_ETH"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/Ethernet PHY/RMII_(CRS_DV_R|R_REFCLK|R_RX0|R_RX1|TX0|TX1|TX_EN)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/ETH_nINT|/Project Architecture/STM32C5 Microcontroller/ETH_nRST|/Project Architecture/STM32C5 Microcontroller/PHY_LINK_LED|/Project Architecture/STM32C5 Microcontroller/RMII_CRS_DV|/Project Architecture/STM32C5 Microcontroller/RMII_REFCLK|/Project Architecture/STM32C5 Microcontroller/RMII_RX0|/Project Architecture/STM32C5 Microcontroller/RMII_RX1|/Project Architecture/STM32C5 Microcontroller/RMII_TX0|/Project Architecture/STM32C5 Microcontroller/RMII_TX1|/Project Architecture/STM32C5 Microcontroller/RMII_TX_EN|ETH_MDC|ETH_MDIO"
+      },
+      {
+        "netclass": "90R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/USB_D_(N|P)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/CAN_(RX|TX)"
+      },
+      {
+        "netclass": "GND",
+        "pattern": "SHIELD_USB"
+      },
+      {
+        "netclass": "+5V",
+        "pattern": "VBUS_D"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/Ethernet PHY/nETH_RESET_MCU"
+      },
+      {
+        "netclass": "100R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/Ethernet PHY/(RD_N|RD_P|TD_N|TD_P)"
+      },
+      {
+        "netclass": "90R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/Management USB/USBC_D_(N|P)"
+      },
+      {
+        "netclass": "90R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/Management USB/USBA_D_(N|P)"
+      },
+      {
+        "netclass": "GND",
+        "pattern": "SHIELD_USBC"
+      },
+      {
+        "netclass": "GND",
+        "pattern": "SHIELD_USBA"
+      },
+      {
+        "netclass": "+5V",
+        "pattern": "VBUS_USBC"
+      },
+      {
+        "netclass": "+5V",
+        "pattern": "VBUS_USBA"
+      },
+      {
+        "netclass": "+5V",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/I2C_S(CL_PORT1|CL_PORT2|CL_PORT3|CL_PORT4|CL_PORT5|CL_PORT6|CL_PORT7|CL_PORT8|DA_PORT1|DA_PORT2|DA_PORT3|DA_PORT4|DA_PORT5|DA_PORT6|DA_PORT7|DA_PORT8)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/(I2C Port Controller/TCA_SCL|I2C Port Controller/TCA_SDA|STM32C5 Microcontroller/I2C_SCL|STM32C5 Microcontroller/I2C_SDA)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/ETH_MDIO|ETH_MDC"
+      },
+      {
+        "netclass": "VBUS",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #1/VBUS"
+      },
+      {
+        "netclass": "UBAT",
+        "pattern": "+24V"
+      },
+      {
+        "netclass": "UBAT",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #1/SW1"
+      },
+      {
+        "netclass": "GND",
+        "pattern": "SHIELD_USBPD"
+      },
+      {
+        "netclass": "VBUS",
+        "pattern": "VBUS"
+      },
+      {
+        "netclass": "90R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #1/USB_D_(N|P)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #1/CC(1|2)"
+      },
+      {
+        "netclass": "90R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #1/USB_D_R_(N|P)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/SMBUS_S(CL|DA)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/ETH_MDC"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/USB-A Ports/PAC_SM(CLK|DAT)"
+      },
+      {
+        "netclass": "50R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/USB-A Ports/PORT(1_N|1_P|2_N|2_P)"
+      },
+      {
+        "netclass": "50R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/USB-A Ports/IPORT(1_N|1_P|2_N|2_P)"
+      },
+      {
+        "netclass": "+5V",
+        "pattern": "VBUS_USBB"
+      },
+      {
+        "netclass": "UBAT",
+        "pattern": "+24V_IN"
+      },
+      {
+        "netclass": "50R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/Power Supply/24VIN_(N|P|R_N|R_P)"
+      },
+      {
+        "netclass": "UBAT",
+        "pattern": "/Project Architecture/Power Supply/+24V_FUSED"
+      },
+      {
+        "netclass": "100R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/CAN PHY/(CAN_TERM_N|CAN_TERM_P|IC_CAN_N|IC_CAN_P)"
+      },
+      {
+        "netclass": "100R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/CAN PHY/CAN_(N|P)"
+      },
+      {
+        "netclass": "VBUS",
+        "pattern": "VBUS_PD"
+      },
+      {
+        "netclass": "VBUS",
+        "pattern": "V_BUS"
+      },
+      {
+        "netclass": "UBAT",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #2/SW1"
+      },
+      {
+        "netclass": "90R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #2/USB_D_(N|P)"
+      },
+      {
+        "netclass": "90R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #2/USB_D_R_(N|P)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #2/CC(1|2)"
+      },
+      {
+        "netclass": "90R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #3/USB_D_(N|P|R_N|R_P)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #3/CC(1|2)"
+      },
+      {
+        "netclass": "UBAT",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #3/SW1"
+      },
+      {
+        "netclass": "UBAT",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #4/SW1"
+      },
+      {
+        "netclass": "90R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #4/USB_D_(N|P)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #4/CC(1|2)"
+      },
+      {
+        "netclass": "+5V",
+        "pattern": "VBUS_USBP(1|2)"
+      },
+      {
+        "netclass": "90R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #4/USB_D_R_(N|P)"
+      },
+      {
+        "netclass": "VBUS",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #1/VBUS_PD"
+      },
+      {
+        "netclass": "50R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #1/I_(N|P|R_N|R_P)"
+      },
+      {
+        "netclass": "50R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #2/I_(N|P|R_N|R_P)"
+      },
+      {
+        "netclass": "50R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #3/I_(N|P|R_N|R_P)"
+      },
+      {
+        "netclass": "50R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #4/I_(N|P|R_N|R_P)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #4/CC(1_R|2_R)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #3/CC(1_R|2_R)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #2/CC(1_R|2_R)"
+      },
+      {
+        "netclass": "50R_SE_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #1/CC(1_R|2_R)"
+      },
+      {
+        "netclass": "+5V",
+        "pattern": "/Project Architecture/USB-A Ports/VBUS_P(1_OUT|2_OUT)"
+      },
+      {
+        "netclass": "GND",
+        "pattern": "SHIELD_CAN"
+      },
+      {
+        "netclass": "UBAT",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/CAN PHY/V_CAN"
+      },
+      {
+        "netclass": "UBAT",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/CAN PHY/V_CAN_FET"
+      },
+      {
+        "netclass": "50R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/STM32C5 Microcontroller/CAN PHY/24V_CAN_(N|P|R_N|R_P)"
+      },
+      {
+        "netclass": "GND",
+        "pattern": "SHIELD_USBAH"
+      },
+      {
+        "netclass": "50R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #1/PDCURR_R_(N|P)"
+      },
+      {
+        "netclass": "50R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #2/PDCURR_R_(N|P)"
+      },
+      {
+        "netclass": "50R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #3/PDCURR_R_(N|P)"
+      },
+      {
+        "netclass": "50R_DP_NonCoplanar",
+        "pattern": "/Project Architecture/I2C Port Controller/USB-PD Controller #4/PDCURR_R_(N|P)"
+      }
+    ]
+  },
+  "pcbnew": {
+    "last_paths": {
+      "gencad": "",
+      "idf": "",
+      "netlist": "template_6_layer_1.6mm_JLC06161H-3313_dbg.net",
+      "plot": "Doc/",
+      "pos_files": "",
+      "specctra_dsn": "",
+      "step": "../../../../../HW_Christmas-tree/src/HardwareDesign/v2.0.0/Doc/PDNode_Mini.step",
+      "svg": "",
+      "vrml": ""
+    },
+    "page_layout_descr_file": "kicad-embed://Template_PCB_GIT_A3.kicad_wks"
+  },
+  "schematic": {
+    "annotate_start_num": 0,
+    "annotation": {
+      "method": 0,
+      "sort_order": 0
+    },
+    "bom_export_filename": "Manufacturing/Assembly/KDT_Hierarchical_KiBot-bom-k8.csv",
+    "bom_fmt_presets": [],
+    "bom_fmt_settings": {
+      "field_delimiter": ",",
+      "keep_line_breaks": false,
+      "keep_tabs": false,
+      "name": "CSV",
+      "ref_delimiter": ",",
+      "ref_range_delimiter": "",
+      "string_delimiter": "\""
+    },
+    "bom_presets": [],
+    "bom_settings": {
+      "exclude_dnp": true,
+      "fields_ordered": [
+        {
+          "group_by": false,
+          "label": "#",
+          "name": "${ITEM_NUMBER}",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Qty",
+          "name": "${QUANTITY}",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Reference",
+          "name": "Reference",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Value",
+          "name": "Value",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Datasheet",
+          "name": "Datasheet",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Footprint",
+          "name": "Footprint",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Description",
+          "name": "Description",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "DNP",
+          "name": "${DNP}",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Manufacturer",
+          "name": "Manufacturer",
+          "show": true
+        },
+        {
+          "group_by": true,
+          "label": "Manufacturer Part Number",
+          "name": "Manufacturer Part Number",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Config",
+          "name": "Config",
+          "show": false
+        }
+      ],
+      "filter_string": "",
+      "group_symbols": true,
+      "include_excluded_from_bom": false,
+      "name": "",
+      "sort_asc": true,
+      "sort_field": "Footprint"
+    },
+    "bus_aliases": {},
+    "connection_grid_size": 50.0,
+    "drawing": {
+      "dashed_lines_dash_length_ratio": 12.0,
+      "dashed_lines_gap_length_ratio": 3.0,
+      "default_line_thickness": 6.0,
+      "default_text_size": 50.0,
+      "field_names": [],
+      "hop_over_size_choice": 0,
+      "intersheets_ref_own_page": false,
+      "intersheets_ref_prefix": "",
+      "intersheets_ref_short": false,
+      "intersheets_ref_show": false,
+      "intersheets_ref_suffix": "",
+      "junction_size_choice": 3,
+      "label_size_ratio": 0.375,
+      "operating_point_overlay_i_precision": 3,
+      "operating_point_overlay_i_range": "~A",
+      "operating_point_overlay_v_precision": 3,
+      "operating_point_overlay_v_range": "~V",
+      "overbar_offset_ratio": 1.23,
+      "pin_symbol_size": 25.0,
+      "text_offset_ratio": 0.15
+    },
+    "legacy_lib_dir": "",
+    "legacy_lib_list": [],
+    "meta": {
+      "version": 1
+    },
+    "net_format_name": "KiCad",
+    "page_layout_descr_file": "kicad-embed://Template_SCH_GIT_A3.kicad_wks",
+    "plot_directory": "Schematic/",
+    "reuse_designators": true,
+    "space_save_all_events": true,
+    "spice_current_sheet_as_root": false,
+    "spice_external_command": "spice \"%I\"",
+    "spice_model_current_sheet_as_root": true,
+    "spice_save_all_currents": false,
+    "spice_save_all_dissipations": false,
+    "spice_save_all_voltages": false,
+    "subpart_first_id": 65,
+    "subpart_id_separator": 0,
+    "top_level_sheets": [
+      {
+        "filename": "PDNode-Mini_110.kicad_sch",
+        "name": "PDNode-Mini_110",
+        "uuid": "f9e05184-c88b-4a88-ae9c-ab2bdb32be7c"
+      }
+    ],
+    "used_designators": "#FLG1-16,#PWR1-380,#SHIELD1-4,C1-205,D1-19,D24-25,F1,H1-6,IC1-34,J1-11,J20,J22,L1-9,L22,R1-250,R258,SHIELD1-14,SW1,T1-12,TP1-17,TP100-104,TP109,TP117,TP125,TP133,TP141,TP149-152,TP157-160,TP165-168,TP173-176,TP181,TP189,TP197,TP205,TP213,TP302-316,TP406-407,TP502-506,TP601-611,TP705-727,TP801-855,TP1202-1211,TP1302-1323,U1,USB1-4,X1-2",
+    "variants": []
+  },
+  "sheets": [
+    [
+      "f9e05184-c88b-4a88-ae9c-ab2bdb32be7c",
+      "PDNode-Mini_110"
+    ],
+    [
+      "c5103ceb-5325-4a84-a025-9638a412984e",
+      "Project Architecture"
+    ],
+    [
+      "2109c31c-8242-4a90-bfae-ed35d62bd30b",
+      "STM32C5 Microcontroller"
+    ],
+    [
+      "43c64203-ca44-43aa-958b-bcaf659ac3b2",
+      "Ethernet PHY"
+    ],
+    [
+      "8a74b8d5-340f-486a-b172-39f21aaa5065",
+      "Management USB"
+    ],
+    [
+      "5f03224a-a418-46a6-82d3-07d2a1d24878",
+      "CAN PHY"
+    ],
+    [
+      "b68362de-aa65-4d24-8475-ced3bfd02bad",
+      "I2C Port Controller"
+    ],
+    [
+      "58c0407e-e4b2-4b06-9745-3b5e9862406d",
+      "USB-PD Controller #1"
+    ],
+    [
+      "630705d1-f9dd-48b9-9895-2ce15f82a646",
+      "USB-PD Controller #2"
+    ],
+    [
+      "286c103f-a5c6-4a4a-9615-3465567f8bb8",
+      "USB-PD Controller #3"
+    ],
+    [
+      "f3c18741-c500-44c8-9984-7971a1bf2f5a",
+      "USB-PD Controller #4"
+    ],
+    [
+      "de6049f0-9132-4f5d-806e-f3c1147bb997",
+      "USB-A Ports"
+    ],
+    [
+      "c9beb4a8-082f-4387-92a5-588c04813eb9",
+      "Power Supply"
+    ],
+    [
+      "d8783e2f-fc63-4dee-a161-cfc2e4506624",
+      "Power Sequencing"
+    ],
+    [
+      "6e125bd6-2f99-4e5d-b3ea-4899f4540739",
+      "Revision History"
+    ]
+  ],
+  "text_variables": {
+    "ASSEMBLY_NOTES": "ASSEMBLY NOTES",
+    "BOARD_NAME": "PDNode-Mini",
+    "COMPANY": "DMT-Hardware",
+    "DESIGNER": "David Sipos",
+    "DOCUMENT_ID": "DMT-HW-PDNM-SCH-V100",
+    "DOCUMENT_ID_PCB": "DMT-HW-PDNM-PCB-V100",
+    "FABRICATION_NOTES": "FABRICATION NOTES",
+    "GIT_HASH_PCB": "",
+    "GIT_HASH_SCH": "",
+    "GIT_URL": "",
+    "PROJECT_NAME": "PDNode",
+    "RELEASE_BODY_1.0.0": "",
+    "RELEASE_BODY_1.0.1": "",
+    "RELEASE_BODY_1.0.2": "",
+    "RELEASE_BODY_1.1.0": "",
+    "RELEASE_BODY_UNRELEASED": "",
+    "RELEASE_DATE_NUM": "06-12-2026",
+    "RELEASE_TITLE_1.0.0": "",
+    "RELEASE_TITLE_1.0.1": "",
+    "RELEASE_TITLE_1.0.2": "",
+    "RELEASE_TITLE_1.1.0": "",
+    "RELEASE_TITLE_UNRELEASED": "",
+    "REVIEWER": "",
+    "REVISION": "1.1.0",
+    "SHEET_NAME_1": "Cover Page",
+    "SHEET_NAME_10": "USB-PD Controller #3",
+    "SHEET_NAME_11": "USB-PD Controller #4",
+    "SHEET_NAME_12": "USB-A Ports",
+    "SHEET_NAME_13": "Power Supply",
+    "SHEET_NAME_14": "Power Sequencing",
+    "SHEET_NAME_15": "Revision History",
+    "SHEET_NAME_16": "......................................",
+    "SHEET_NAME_17": "......................................",
+    "SHEET_NAME_18": "......................................",
+    "SHEET_NAME_19": "......................................",
+    "SHEET_NAME_2": "Project Architecture",
+    "SHEET_NAME_20": "......................................",
+    "SHEET_NAME_3": "STM32C5 Microcontroller",
+    "SHEET_NAME_4": "Ethernet PHY",
+    "SHEET_NAME_5": "Management USB",
+    "SHEET_NAME_6": "CAN PHY",
+    "SHEET_NAME_7": "I2C Port Controller",
+    "SHEET_NAME_8": "USB-PD Controller #1",
+    "SHEET_NAME_9": "USB-PD Controller #2",
+    "VARIANT": "A"
+  },
+  "tuning_profiles": {
+    "meta": {
+      "version": 0
+    },
+    "tuning_profiles_impedance_geometric": [
+      {
+        "enable_time_domain_tuning": false,
+        "layer_entries": [
+          {
+            "bottom_reference_layer": "In1.Cu",
+            "delay": 0,
+            "diff_pair_gap": 0,
+            "signal_layer": "F.Cu",
+            "top_reference_layer": "UNDEFINED",
+            "width": 150900
+          },
+          {
+            "bottom_reference_layer": "In4.Cu",
+            "delay": 0,
+            "diff_pair_gap": 0,
+            "signal_layer": "In2.Cu",
+            "top_reference_layer": "In1.Cu",
+            "width": 547900
+          },
+          {
+            "bottom_reference_layer": "In4.Cu",
+            "delay": 0,
+            "diff_pair_gap": 0,
+            "signal_layer": "In3.Cu",
+            "top_reference_layer": "In3.Cu",
+            "width": 547900
+          },
+          {
+            "bottom_reference_layer": "In4.Cu",
+            "delay": 0,
+            "diff_pair_gap": 0,
+            "signal_layer": "B.Cu",
+            "top_reference_layer": "In2.Cu",
+            "width": 150900
+          }
+        ],
+        "profile_name": "50R_SE",
+        "target_impedance": 0.0,
+        "type": 0,
+        "via_overrides": [],
+        "via_prop_delay": 0
+      },
+      {
+        "enable_time_domain_tuning": false,
+        "layer_entries": [
+          {
+            "bottom_reference_layer": "In1.Cu",
+            "delay": 0,
+            "diff_pair_gap": 0,
+            "signal_layer": "F.Cu",
+            "top_reference_layer": "UNDEFINED",
+            "width": 420400
+          },
+          {
+            "bottom_reference_layer": "UNDEFINED",
+            "delay": 0,
+            "diff_pair_gap": 0,
+            "signal_layer": "B.Cu",
+            "top_reference_layer": "In4.Cu",
+            "width": 420400
+          }
+        ],
+        "profile_name": "50R_DP",
+        "target_impedance": 0.0,
+        "type": 0,
+        "via_overrides": [],
+        "via_prop_delay": 0
+      },
+      {
+        "enable_time_domain_tuning": false,
+        "layer_entries": [
+          {
+            "bottom_reference_layer": "In1.Cu",
+            "delay": 0,
+            "diff_pair_gap": 0,
+            "signal_layer": "F.Cu",
+            "top_reference_layer": "UNDEFINED",
+            "width": 135600
+          },
+          {
+            "bottom_reference_layer": "UNDEFINED",
+            "delay": 0,
+            "diff_pair_gap": 0,
+            "signal_layer": "B.Cu",
+            "top_reference_layer": "In4.Cu",
+            "width": 135600
+          }
+        ],
+        "profile_name": "90R_DP",
+        "target_impedance": 0.0,
+        "type": 0,
+        "via_overrides": [],
+        "via_prop_delay": 0
+      },
+      {
+        "enable_time_domain_tuning": false,
+        "layer_entries": [
+          {
+            "bottom_reference_layer": "In1.Cu",
+            "delay": 0,
+            "diff_pair_gap": 0,
+            "signal_layer": "F.Cu",
+            "top_reference_layer": "UNDEFINED",
+            "width": 104100
+          },
+          {
+            "bottom_reference_layer": "UNDEFINED",
+            "delay": 0,
+            "diff_pair_gap": 0,
+            "signal_layer": "B.Cu",
+            "top_reference_layer": "In4.Cu",
+            "width": 104100
+          }
+        ],
+        "profile_name": "100R_DP",
+        "target_impedance": 0.0,
+        "type": 0,
+        "via_overrides": [],
+        "via_prop_delay": 0
+      }
+    ]
+  }
+}

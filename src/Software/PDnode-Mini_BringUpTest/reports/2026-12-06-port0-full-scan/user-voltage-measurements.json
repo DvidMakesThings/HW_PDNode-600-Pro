@@ -1,0 +1,14 @@
+{
+  "date_local": "2026-12-06",
+  "timezone": "Europe/Vienna",
+  "source": "User multimeter measurements, reported in chat",
+  "voltage_V": {
+    "TP801": 24.01,
+    "TP809": 3.3,
+    "TP802": 4.96,
+    "TP706": 3.3,
+    "TP707": 3.3
+  },
+  "interpretation": "Supply and EN present; internal VCC operating. I2C reachability still to be resolved.",
+  "population": "Only first PD controller populated, per user; TCA channel 0, MCP GPB0."
+}

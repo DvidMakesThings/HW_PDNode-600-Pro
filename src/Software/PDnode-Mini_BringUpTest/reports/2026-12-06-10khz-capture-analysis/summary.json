@@ -1,0 +1,1577 @@
+{
+  "source": "Capture\\10khz_test.csv",
+  "sha256": "78487360252c026425d2f89a8c93fab1406b3a8e747397d1ea7a42af197b43f7",
+  "samples": 6124810,
+  "duration_us": 6124809,
+  "timestamp_delta_histogram": {
+    "0": 74902,
+    "1": 5975005,
+    "2": 74902
+  },
+  "timestamp_error_vs_1us_rows_range": [
+    -1,
+    0
+  ],
+  "columns": {
+    "1": "SCL inferred by protocol",
+    "2": "SDA inferred by protocol"
+  },
+  "transactions": 452,
+  "address_counts": [
+    {
+      "address": "0x08",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x08",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x09",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x09",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x0A",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x0A",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x0B",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x0B",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x0C",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x0C",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x0D",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x0D",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x0E",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x0E",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x0F",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x0F",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x10",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x10",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x11",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x11",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x12",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x12",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x13",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x13",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x14",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x14",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x15",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x15",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x16",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x16",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x17",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x17",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x18",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x18",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x19",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x19",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x1A",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x1A",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x1B",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x1B",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x1C",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x1C",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x1D",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x1D",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x1E",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x1E",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x1F",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x1F",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x20",
+      "rw": "R",
+      "address_ack": true,
+      "count": 1
+    },
+    {
+      "address": "0x20",
+      "rw": "W",
+      "address_ack": true,
+      "count": 1
+    },
+    {
+      "address": "0x21",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x21",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x22",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x22",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x23",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x23",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x24",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x24",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x25",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x25",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x26",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x26",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x27",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x27",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x28",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x28",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x29",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x29",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x2A",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x2A",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x2B",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x2B",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x2C",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x2C",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x2D",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x2D",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x2E",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x2E",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x2F",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x2F",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x30",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x30",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x31",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x31",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x32",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x32",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x33",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x33",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x34",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x34",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x35",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x35",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x36",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x36",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x37",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x37",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x38",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x38",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x39",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x39",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x3A",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x3A",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x3B",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x3B",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x3C",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x3C",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x3D",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x3D",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x3E",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x3E",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x3F",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x3F",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x40",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x40",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x41",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x41",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x42",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x42",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x43",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x43",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x44",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x44",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x45",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x45",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x46",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x46",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x47",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x47",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x48",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x48",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x49",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x49",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x4A",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x4A",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x4B",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x4B",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x4C",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x4C",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x4D",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x4D",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x4E",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x4E",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x4F",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x4F",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x50",
+      "rw": "R",
+      "address_ack": true,
+      "count": 1
+    },
+    {
+      "address": "0x50",
+      "rw": "W",
+      "address_ack": true,
+      "count": 1
+    },
+    {
+      "address": "0x51",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x51",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x52",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x52",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x53",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x53",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x54",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x54",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x55",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x55",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x56",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x56",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x57",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x57",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x58",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x58",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x59",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x59",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x5A",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x5A",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x5B",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x5B",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x5C",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x5C",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x5D",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x5D",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x5E",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x5E",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x5F",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x5F",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x60",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x60",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x61",
+      "rw": "R",
+      "address_ack": true,
+      "count": 4
+    },
+    {
+      "address": "0x61",
+      "rw": "W",
+      "address_ack": true,
+      "count": 5
+    },
+    {
+      "address": "0x62",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x62",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x63",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x63",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x64",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x64",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x65",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x65",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x66",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x66",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x67",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x67",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x68",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x68",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x69",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x69",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x6A",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x6A",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x6B",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x6B",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x6C",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x6C",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x6D",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x6D",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x6E",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x6E",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x6F",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x6F",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x70",
+      "rw": "R",
+      "address_ack": true,
+      "count": 3
+    },
+    {
+      "address": "0x70",
+      "rw": "W",
+      "address_ack": true,
+      "count": 4
+    },
+    {
+      "address": "0x71",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x71",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x72",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x72",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x73",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x73",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x74",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x74",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x75",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x75",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x76",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x76",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    },
+    {
+      "address": "0x77",
+      "rw": "R",
+      "address_ack": false,
+      "count": 1
+    },
+    {
+      "address": "0x77",
+      "rw": "W",
+      "address_ack": false,
+      "count": 3
+    }
+  ],
+  "clock_period_histogram_us": {
+    "10": 258,
+    "11": 3358
+  },
+  "median_clock_period_us": 11.0,
+  "pd_transactions": [
+    {
+      "start_us": 600055,
+      "end_us": 600170,
+      "start_row": 600055,
+      "end_row": 600170,
+      "addr7": "0x61",
+      "rw": "W",
+      "groups": [
+        {
+          "byte": 194,
+          "hex": "C2",
+          "ack": true,
+          "ack_time_us": 600153
+        }
+      ],
+      "clocks": 10,
+      "trailing_bits": 1
+    },
+    {
+      "start_us": 600175,
+      "end_us": 600388,
+      "start_row": 600175,
+      "end_row": 600388,
+      "addr7": "0x61",
+      "rw": "R",
+      "groups": [
+        {
+          "byte": 195,
+          "hex": "C3",
+          "ack": true,
+          "ack_time_us": 600273
+        },
+        {
+          "byte": 63,
+          "hex": "3F",
+          "ack": false,
+          "ack_time_us": 600372
+        }
+      ],
+      "clocks": 19,
+      "trailing_bits": 1
+    },
+    {
+      "start_us": 4902265,
+      "end_us": 4902380,
+      "start_row": 4902265,
+      "end_row": 4902380,
+      "addr7": "0x61",
+      "rw": "W",
+      "groups": [
+        {
+          "byte": 194,
+          "hex": "C2",
+          "ack": true,
+          "ack_time_us": 4902364
+        }
+      ],
+      "clocks": 10,
+      "trailing_bits": 1
+    },
+    {
+      "start_us": 4902386,
+      "end_us": 4902599,
+      "start_row": 4902386,
+      "end_row": 4902599,
+      "addr7": "0x61",
+      "rw": "W",
+      "groups": [
+        {
+          "byte": 194,
+          "hex": "C2",
+          "ack": true,
+          "ack_time_us": 4902484
+        },
+        {
+          "byte": 0,
+          "hex": "00",
+          "ack": true,
+          "ack_time_us": 4902582
+        }
+      ],
+      "clocks": 19,
+      "trailing_bits": 1
+    },
+    {
+      "start_us": 4902599,
+      "end_us": 4902812,
+      "start_row": 4902599,
+      "end_row": 4902812,
+      "addr7": "0x61",
+      "rw": "R",
+      "groups": [
+        {
+          "byte": 195,
+          "hex": "C3",
+          "ack": true,
+          "ack_time_us": 4902697
+        },
+        {
+          "byte": 63,
+          "hex": "3F",
+          "ack": false,
+          "ack_time_us": 4902796
+        }
+      ],
+      "clocks": 19,
+      "trailing_bits": 1
+    },
+    {
+      "start_us": 4902818,
+      "end_us": 4903031,
+      "start_row": 4902818,
+      "end_row": 4903031,
+      "addr7": "0x61",
+      "rw": "W",
+      "groups": [
+        {
+          "byte": 194,
+          "hex": "C2",
+          "ack": true,
+          "ack_time_us": 4902916
+        },
+        {
+          "byte": 55,
+          "hex": "37",
+          "ack": true,
+          "ack_time_us": 4903014
+        }
+      ],
+      "clocks": 19,
+      "trailing_bits": 1
+    },
+    {
+      "start_us": 4903031,
+      "end_us": 4903244,
+      "start_row": 4903031,
+      "end_row": 4903244,
+      "addr7": "0x61",
+      "rw": "R",
+      "groups": [
+        {
+          "byte": 195,
+          "hex": "C3",
+          "ack": true,
+          "ack_time_us": 4903129
+        },
+        {
+          "byte": 9,
+          "hex": "09",
+          "ack": false,
+          "ack_time_us": 4903228
+        }
+      ],
+      "clocks": 19,
+      "trailing_bits": 1
+    },
+    {
+      "start_us": 4903249,
+      "end_us": 4903463,
+      "start_row": 4903249,
+      "end_row": 4903463,
+      "addr7": "0x61",
+      "rw": "W",
+      "groups": [
+        {
+          "byte": 194,
+          "hex": "C2",
+          "ack": true,
+          "ack_time_us": 4903348
+        },
+        {
+          "byte": 56,
+          "hex": "38",
+          "ack": true,
+          "ack_time_us": 4903446
+        }
+      ],
+      "clocks": 19,
+      "trailing_bits": 1
+    },
+    {
+      "start_us": 4903463,
+      "end_us": 4903676,
+      "start_row": 4903463,
+      "end_row": 4903676,
+      "addr7": "0x61",
+      "rw": "R",
+      "groups": [
+        {
+          "byte": 195,
+          "hex": "C3",
+          "ack": true,
+          "ack_time_us": 4903561
+        },
+        {
+          "byte": 88,
+          "hex": "58",
+          "ack": false,
+          "ack_time_us": 4903659
+        }
+      ],
+      "clocks": 19,
+      "trailing_bits": 1
+    }
+  ]
+}

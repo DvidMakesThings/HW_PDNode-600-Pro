@@ -18337,7 +18337,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "6d5e89a3-62e9-4118-9d89-2d7a65e2c6aa")
 		(property "Reference" "R23"
 			(at 52.07 138.4299 0)

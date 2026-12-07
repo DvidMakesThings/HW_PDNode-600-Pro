@@ -6,6 +6,8 @@
 
 #include "CONFIG.h"
 
+static bool s_heartbeat_ready;
+
 static bool board_clock_init(void)
 {
   hal_rcc_bus_clk_config_t bus;
@@ -142,12 +144,31 @@ bool board_init(void)
     return false;
   }
   board_control_gpio_init();
+  HAL_RCC_TIM2_EnableClock();
+  HAL_RCC_TIM2_Reset();
+  board_gpio_af(CFG_HEARTBEAT_PORT, CFG_HEARTBEAT_PIN, CFG_HEARTBEAT_AF,
+                HAL_GPIO_OUTPUT_PUSHPULL, HAL_GPIO_PULL_NO, HAL_GPIO_SPEED_FREQ_LOW);
+  TIM2->PSC = CFG_SYSCLK_HZ / (CFG_HEARTBEAT_PWM_HZ * CFG_HEARTBEAT_PWM_STEPS) - 1U;
+  TIM2->ARR = CFG_HEARTBEAT_PWM_STEPS - 1U;
+  TIM2->CCR4 = 0U;
+  TIM2->CCMR2 = (6U << TIM_CCMR2_OC4M_Pos) | TIM_CCMR2_OC4PE;
+  TIM2->CCER = TIM_CCER_CC4E;
+  TIM2->EGR = TIM_EGR_UG;
+  TIM2->CR1 = TIM_CR1_ARPE | TIM_CR1_CEN;
+  s_heartbeat_ready = true;
   return true;
 }
 
 void SysTick_Handler(void)
 {
   HAL_IncTick();
+  if (s_heartbeat_ready)
+  {
+    uint32_t phase = HAL_GetTick() % (2U * CFG_HEARTBEAT_FADE_HALF_MS);
+    uint32_t ramp = phase < CFG_HEARTBEAT_FADE_HALF_MS ? phase : 2U * CFG_HEARTBEAT_FADE_HALF_MS - phase;
+    uint32_t linear = ramp * CFG_HEARTBEAT_PWM_STEPS / CFG_HEARTBEAT_FADE_HALF_MS;
+    TIM2->CCR4 = linear * linear / CFG_HEARTBEAT_PWM_STEPS;
+  }
 }
 
 void HardFault_Handler(void)

@@ -1,0 +1,251 @@
+/***************************************************************************
+ * Copyright (c) 2024 Microsoft Corporation
+ * Copyright (c) 2026-present Eclipse ThreadX contributors
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the MIT License which is available at
+ * https://opensource.org/licenses/MIT.
+ *
+ * SPDX-License-Identifier: MIT
+ **************************************************************************/
+
+
+/**************************************************************************/
+/**************************************************************************/
+/**                                                                       */
+/** USBX Component                                                        */
+/**                                                                       */
+/**   Storage Class                                                       */
+/**                                                                       */
+/**************************************************************************/
+/**************************************************************************/
+
+
+/* Include necessary system files.  */
+
+#define UX_SOURCE_CODE
+
+#include "ux_api.h"
+#include "ux_host_class_storage.h"
+#include "ux_host_stack.h"
+
+
+/**************************************************************************/
+/*                                                                        */
+/*  FUNCTION                                               RELEASE        */
+/*                                                                        */
+/*    _ux_host_class_storage_activate                     PORTABLE C      */
+/*                                                           6.3.0        */
+/*  AUTHOR                                                                */
+/*                                                                        */
+/*    Chaoqiong Xiao, Microsoft Corporation                               */
+/*                                                                        */
+/*  DESCRIPTION                                                           */
+/*                                                                        */
+/*    This function activates an instance of the storage class.           */
+/*                                                                        */
+/*  INPUT                                                                 */
+/*                                                                        */
+/*    command                               Pointer to class command      */
+/*                                                                        */
+/*  OUTPUT                                                                */
+/*                                                                        */
+/*    Completion Status                                                   */
+/*                                                                        */
+/*  CALLS                                                                 */
+/*                                                                        */
+/*    _ux_host_class_storage_configure      Configure storage device      */
+/*    _ux_host_class_storage_device_support_check                         */
+/*                                          Check protocol support        */
+/*    _ux_host_class_storage_endpoints_get  Get all endpoints             */
+/*    _ux_host_class_storage_device_initialize                            */
+/*                                          Initialize storage device     */
+/*    _ux_host_stack_class_instance_create  Create class instance         */
+/*    _ux_host_stack_class_instance_destroy Destroy class instance        */
+/*    _ux_utility_memory_allocate           Allocate memory block         */
+/*    _ux_utility_memory_free               Free memory block             */
+/*    _ux_host_semaphore_create             Create semaphore              */
+/*    _ux_host_semaphore_delete             Delete semaphore              */
+/*                                                                        */
+/*  CALLED BY                                                             */
+/*                                                                        */
+/*    Storage Class                                                       */
+/*                                                                        */
+/**************************************************************************/
+UINT  _ux_host_class_storage_activate(UX_HOST_CLASS_COMMAND *command)
+{
+
+UX_INTERFACE            *interface_ptr;
+UX_HOST_CLASS_STORAGE   *storage;
+UINT                    status;
+#if !defined(UX_HOST_STANDALONE)
+UINT                    cleanup_status;
+UX_HOST_CLASS_STORAGE_EXT   *class_ext;
+#endif
+
+
+    /* The storage is always activated by the interface descriptor and not the
+       device descriptor.  */
+    interface_ptr =  (UX_INTERFACE *) command -> ux_host_class_command_container;
+
+    /* Obtain memory for this class instance.  The memory used MUST BE allocated from a CACHE SAFE memory
+       since the buffer for the CSW is an array contained within each storage instance. */
+    storage =  _ux_utility_memory_allocate(UX_SAFE_ALIGN, UX_CACHE_SAFE_MEMORY, sizeof(UX_HOST_CLASS_STORAGE));
+    if (storage == UX_NULL)
+        return(UX_MEMORY_INSUFFICIENT);
+
+    /* Store the class container into this instance */
+    storage -> ux_host_class_storage_class =  command -> ux_host_class_command_class_ptr;
+
+    /* Store the interface container into the storage class instance.  */
+    storage -> ux_host_class_storage_interface =  interface_ptr;
+
+    /* Store the device container into the storage class instance.  */
+    storage -> ux_host_class_storage_device =  interface_ptr -> ux_interface_configuration -> ux_configuration_device;
+
+#if !defined(UX_HOST_STANDALONE)
+
+    /* Initialize the instance before publishing it to the storage thread.  */
+    storage -> ux_host_class_storage_state =  UX_HOST_CLASS_INSTANCE_MOUNTING;
+    storage -> ux_host_class_storage_thread_scan_number =  0;
+    storage -> ux_host_class_storage_thread_active =  UX_FALSE;
+    storage -> ux_host_class_storage_thread_exit_waiting =  UX_FALSE;
+#endif
+
+    /* Check class,sub class, protocol.  */
+    status =  _ux_host_class_storage_device_support_check(storage);
+    if (status != UX_SUCCESS)
+    {
+        _ux_utility_memory_free(storage);
+        return(status);
+    }
+
+    /* Search all the endpoints for the storage interface (Bulk Out, Bulk in,
+       and optional Interrupt endpoint).  */
+    status =  _ux_host_class_storage_endpoints_get(storage);
+    if (status != UX_SUCCESS)
+    {
+        _ux_utility_memory_free(storage);
+        return(status);
+    }
+
+    /* Serialize publication of this class instance with the storage thread.  */
+#if !defined(UX_HOST_STANDALONE)
+    class_ext =  (UX_HOST_CLASS_STORAGE_EXT *) storage -> ux_host_class_storage_class -> ux_host_class_ext;
+    status =  _ux_host_semaphore_get(&class_ext -> ux_host_class_storage_thread_protection_semaphore, UX_WAIT_FOREVER);
+    if (status != UX_SUCCESS)
+    {
+        _ux_utility_memory_free(storage);
+        return(status);
+    }
+#endif
+
+    /* Create this class instance.  */
+    _ux_host_stack_class_instance_create(command -> ux_host_class_command_class_ptr, (VOID *) storage);
+
+#if !defined(UX_HOST_STANDALONE)
+
+    /* Allow the storage thread to examine the class instance list.  */
+    _ux_host_semaphore_put(&class_ext -> ux_host_class_storage_thread_protection_semaphore);
+#endif
+
+    /* This instance of the device must also be stored in the interface container.  */
+    interface_ptr -> ux_interface_class_instance =  (VOID *) storage;
+
+#if defined(UX_HOST_STANDALONE)
+
+    /* Activate storage class task function.  */
+    storage -> ux_host_class_storage_class -> ux_host_class_task_function = _ux_host_class_storage_tasks_run;
+
+    /* Mark the storage as live now (media mounts in task).  */
+    storage -> ux_host_class_storage_state = UX_HOST_CLASS_INSTANCE_MOUNTING;
+
+    /* Keep storage locked before it's initialized.  */
+    storage -> ux_host_class_storage_flags |= UX_HOST_CLASS_STORAGE_FLAG_LOCK;
+#else
+
+    /* Configure the USB storage device.  */
+    status =  _ux_host_class_storage_configure(storage);
+
+    /* Create the semaphore to protect multiple threads from accessing the same storage instance.  */
+    if (status == UX_SUCCESS)
+    {
+        status = _ux_host_semaphore_create(&storage -> ux_host_class_storage_semaphore, "ux_host_class_storage_semaphore", 1);
+        if (status != UX_SUCCESS)
+            status = UX_SEMAPHORE_ERROR;
+    }
+
+    /* Create the semaphore that acknowledges storage thread instance release.  */
+    if (status == UX_SUCCESS)
+    {
+        status = _ux_host_semaphore_create(&storage -> ux_host_class_storage_thread_exit_semaphore,
+                                           "ux_host_class_storage_thread_exit_semaphore", 0);
+        if (status != UX_SUCCESS)
+            status = UX_SEMAPHORE_ERROR;
+    }
+
+    /* Error case, free resources.  */
+    if (status != UX_SUCCESS)
+    {
+
+        /* Remove the instance before releasing its synchronization resources.  */
+        cleanup_status =  _ux_host_semaphore_get(&class_ext -> ux_host_class_storage_thread_protection_semaphore, UX_WAIT_FOREVER);
+        if (cleanup_status != UX_SUCCESS)
+            return(cleanup_status);
+
+        /* Error, destroy the class instance.  */
+        _ux_host_stack_class_instance_destroy(storage -> ux_host_class_storage_class, (VOID *) storage);
+
+        /* Allow the storage thread to examine the class instance list.  */
+        _ux_host_semaphore_put(&class_ext -> ux_host_class_storage_thread_protection_semaphore);
+
+        /* Release semaphores that were created before the error.  */
+        if (_ux_utility_semaphore_created(&storage -> ux_host_class_storage_thread_exit_semaphore) != 0)
+            _ux_host_semaphore_delete(&storage -> ux_host_class_storage_thread_exit_semaphore);
+        if (_ux_utility_semaphore_created(&storage -> ux_host_class_storage_semaphore) != 0)
+            _ux_host_semaphore_delete(&storage -> ux_host_class_storage_semaphore);
+
+        /* This instance of the device must also be removed in the interface container.  */
+        interface_ptr -> ux_interface_class_instance =  (VOID *) UX_NULL;
+
+        /* Free memory for class instance.  */
+        _ux_utility_memory_free(storage);
+
+        return(status);
+    }
+
+    /* Initialize the USB storage device.  We do not check the status at this stage. We let the instance of this
+       class live even if there was a failure. Because the storage class has many media instance, we will let the
+       disconnection signal clean the instance at a later stage.  */
+    _ux_host_class_storage_device_initialize(storage);
+
+    /* Publish the fully initialized storage instance to the storage thread.  */
+    status =  _ux_host_semaphore_get(&class_ext -> ux_host_class_storage_thread_protection_semaphore, UX_WAIT_FOREVER);
+    if (status != UX_SUCCESS)
+        return(status);
+
+    storage -> ux_host_class_storage_state =  UX_HOST_CLASS_INSTANCE_LIVE;
+
+    /* Allow the storage thread to examine the class instance list.  */
+    _ux_host_semaphore_put(&class_ext -> ux_host_class_storage_thread_protection_semaphore);
+
+#endif
+
+    /* If all is fine and the device is mounted, we may need to inform the application
+       if a function has been programmed in the system structure.  */
+    if (_ux_system_host -> ux_system_host_change_function != UX_NULL)
+    {
+
+        /* Call system change function.  */
+        _ux_system_host ->  ux_system_host_change_function(UX_DEVICE_INSERTION, storage -> ux_host_class_storage_class, (VOID *) storage);
+    }
+
+    /* If trace is enabled, insert this event into the trace buffer.  */
+    UX_TRACE_IN_LINE_INSERT(UX_TRACE_HOST_CLASS_STORAGE_ACTIVATE, storage, 0, 0, 0, UX_TRACE_HOST_CLASS_EVENTS, 0, 0)
+
+    /* If trace is enabled, register this object.  */
+    UX_TRACE_OBJECT_REGISTER(UX_TRACE_HOST_OBJECT_TYPE_INTERFACE, storage, 0, 0, 0)
+
+    /* Return completion status. Force it to success. */
+    return(UX_SUCCESS);
+}
