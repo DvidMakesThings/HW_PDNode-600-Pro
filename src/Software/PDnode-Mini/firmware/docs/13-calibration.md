@@ -28,6 +28,10 @@ The calculation uses 64-bit integer arithmetic. The calibration is applied insid
 | 6 | USB-A port 1 current | mA | PAC1720 channel 1 sense voltage / 20 mOhm + 500 mA |
 | 7 | USB-A port 2 voltage | mV | PAC1720 channel 2 source voltage |
 | 8 | USB-A port 2 current | mA | PAC1720 channel 2 sense voltage / 20 mOhm + 500 mA |
+| 9 | PD-Port1 voltage | mV | V(PDB_ADC, multiplexer input 7) x 11 |
+| 10 | PD-Port2 voltage | mV | V(PDB_ADC, multiplexer input 6) x 11 |
+| 11 | PD-Port3 voltage | mV | V(PDB_ADC, multiplexer input 5) x 11 |
+| 12 | PD-Port4 voltage | mV | V(PDB_ADC, multiplexer input 4) x 11 |
 
 Notes on the raw values:
 
@@ -38,7 +42,9 @@ Notes on the raw values:
 
 Derived values use the calibrated values: `in.power` = `in.voltage` x `in.current`, `usba.power` = voltage x current, `can.power` = `in.voltage` x `can.current`.
 
-**Not calibrated**: the VBUS voltage of the USB-C PD ports (`pd.measured_voltage`, measured through the same divider and multiplexer as the supply voltage, with the nominal factor 11) and all values reported by the MPQ4242 controllers (contract power, requested current, output voltage setting), which are passed on as the controllers deliver them.
+The PD port voltages (channels 9 to 12) are `pd.measured_voltage`; the VBUS value in a recorded PD fault (`pd.fault_vbus`) is calibrated as well.
+
+**Not calibrated**: all values reported by the MPQ4242 controllers (contract power, requested current, output voltage setting), which are passed on as the controllers deliver them.
 
 ## 3. Access
 

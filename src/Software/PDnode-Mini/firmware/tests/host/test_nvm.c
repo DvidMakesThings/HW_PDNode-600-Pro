@@ -450,7 +450,7 @@ int main(void)
        follows them. */
     static settings_t old;
     nvm_store_t st = { CFG_SETTINGS_ADDR_COPY_A, CFG_SETTINGS_ADDR_COPY_B, CFG_SETTINGS_AREA_SIZE, 0x4D4E4450UL, 4,
-                       (uint16_t)sizeof(settings_t) };
+                       (uint16_t)offsetof(settings_t, cal_pd) };
 
     memset(g_ee + CFG_SETTINGS_ADDR_COPY_A, 0xFF, 2 * CFG_SETTINGS_AREA_SIZE);
     settings_get(&old);
@@ -460,6 +460,7 @@ int main(void)
     }
     strcpy(old.pd_library_name[2], "Laptop");
     old.pd_profile_source[1] = 4;
+    old.cal_pd[0].gain_ppm = 123;
     CHECK("version 4 record written", nvm_store_save(&st, &old));
     reboot();
     settings_get(&s);
@@ -467,6 +468,8 @@ int main(void)
           strcmp(s.pd_library_name[0], "Default") == 0 && s.pd_library_name[1][0] == '\0' &&
           strcmp(s.pd_library_name[2], "Laptop") == 0 && strcmp(s.pd_library_name[3], "Profile 4") == 0 &&
           s.pd_profile_source[1] == 4);
+    CHECK("version 4: PD voltage calibration gets gain 1 and offset 0",
+          s.cal_pd[0].gain_ppm == 1000000 && s.cal_pd[0].offset == 0 && s.cal_pd[3].gain_ppm == 1000000);
   }
 
   /* Calibration coefficients and factory calibration. */
@@ -480,15 +483,41 @@ int main(void)
   CHECK("gain outside the limits refused",
         !calibration_set(CAL_VIN, 100, 0) && !calibration_set(CAL_VIN, 1000000, 200000) &&
         calibration_apply(CAL_VIN, 18000) == 18130);
+  CHECK("PD voltage calibration set", calibration_set(CAL_PD2_VOLTAGE, 1000000, 60));
   save();
   reboot();
   CHECK("calibration persists", calibration_apply(CAL_VIN, 18000) == 18130);
+  CHECK("PD voltage calibration persists", calibration_apply(CAL_PD2_VOLTAGE, 4890) == 4950 &&
+        calibration_apply(CAL_PD1_VOLTAGE, 4890) == 4890);
   CHECK("no factory calibration yet", !calibration_factory_present());
   CHECK("store factory calibration", calibration_store_factory() && calibration_factory_present());
   calibration_set(CAL_VIN, 1200000, 0);
   CHECK("user adjustment", calibration_apply(CAL_VIN, 10000) == 12000);
   calibration_restore_factory();
   CHECK("restore factory calibration", calibration_apply(CAL_VIN, 18000) == 18130);
+  {
+    /* Factory calibration of record version 1: the first 8 channels only. */
+    settings_cal_t old[SETTINGS_CAL_BASE_CHANNELS];
+    nvm_store_t st = { CFG_NVM_ADDR_FACTORY_CAL_A, CFG_NVM_ADDR_FACTORY_CAL_B, CFG_NVM_SMALL_AREA_SIZE, 0x4C41434EUL,
+                       1, (uint16_t)sizeof(old) };
+
+    for (unsigned i = 0; i < SETTINGS_CAL_BASE_CHANNELS; i++)
+    {
+      old[i].gain_ppm = 1000000;
+      old[i].offset = 0;
+    }
+    old[CAL_VIN].offset = 70;
+    memset(g_ee + CFG_NVM_ADDR_FACTORY_CAL_A, 0xFF, 2 * CFG_NVM_SMALL_AREA_SIZE);
+    CHECK("version 1 factory calibration written", nvm_store_save(&st, old));
+    reboot();
+    calibration_restore_factory();
+    CHECK("version 1 factory calibration accepted, PD channels neutral",
+          calibration_factory_present() && calibration_apply(CAL_VIN, 18000) == 18070 &&
+          calibration_apply(CAL_PD2_VOLTAGE, 4890) == 4890);
+    /* The following tests expect the factory calibration stored above. */
+    CHECK("factory calibration stored again",
+          calibration_set(CAL_VIN, 1010000, -50) && calibration_store_factory());
+  }
 
   /* Factory information. */
   identity_derive(123456, text, mac);

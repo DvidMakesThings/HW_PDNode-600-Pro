@@ -132,6 +132,7 @@ DESCRIPTIONS = {
     "pd.profile_apply": "Write 1: put the stored profile mode and profile into effect.",
     "pd.profile_copy": "Write 1: copy the objects read from the controller into the stored profile.",
     "pd.restart": "Write 1: restart the controller through its enable input.",
+    "pd.hard_reset": "Write 1: the controller sends a USB PD hard reset to the attached device, which then negotiates again. VBUS drops to 0 V for a short time.",
     "pd.fault_recovery": "Recovery after a fault reported by the controller: 0 manual (the output stays off "
                          "until the fault is cleared), 1 automatic (the output is switched on again after "
                          "the retry delay). Stored.",

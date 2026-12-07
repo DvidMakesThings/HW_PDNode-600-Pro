@@ -21,6 +21,8 @@
  *    active coefficients; calibration_store_factory() writes the active
  *    coefficients as the new factory calibration (manufacturing step).
  *
+ * The VBUS voltage of the USB-PD ports 1..4, which the MCU measures through
+ * the analog multiplexer, is calibrated (CAL_PD1_VOLTAGE..CAL_PD4_VOLTAGE).
  * Values delivered by the USB-PD controllers are not calibrated; they are
  * passed on as the controllers report them.
  */
@@ -46,6 +48,10 @@ typedef enum
   CAL_USBA1_CURRENT,     /**< Rear USB-A port 1 current, mA. */
   CAL_USBA2_VOLTAGE,     /**< Rear USB-A port 2 voltage, mV. */
   CAL_USBA2_CURRENT,     /**< Rear USB-A port 2 current, mA. */
+  CAL_PD1_VOLTAGE,       /**< VBUS of USB-PD port 1 measured by the ADC, mV. Ports 2..4 follow. */
+  CAL_PD2_VOLTAGE,       /**< VBUS of USB-PD port 2, mV. */
+  CAL_PD3_VOLTAGE,       /**< VBUS of USB-PD port 3, mV. */
+  CAL_PD4_VOLTAGE,       /**< VBUS of USB-PD port 4, mV. */
   CAL_CHANNEL_COUNT      /**< Number of channels. */
 } cal_channel_t;
 

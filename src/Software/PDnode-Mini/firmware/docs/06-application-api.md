@@ -68,7 +68,7 @@ Adding a parameter: one row in `g_param_table` (kept sorted by identifier), one 
 - **Measurements** are taken by the power task every 250 ms. A read returns the result of the last cycle and never starts a measurement.
 - **Output control** (`pd.enable`, `usba.enable`, `can.supply`, `can.termination`) takes effect immediately and is stored in the configuration, so the state is restored after a restart.
 - **Configuration** changes are written to the EEPROM 2 s after the last change; `sys.unsaved` is 1 in between and `sys.save` writes at once. Network address settings, the host name, mDNS and the CAN bit rates take effect after a restart; `sys.restart_required` is 1 from such a change until the restart. All other settings take effect immediately, with one exception: the power profile of a USB-C PD port takes effect with `pd.profile_apply`.
-- **Actions**: `sys.save`, `sys.reboot`, `sys.factory_reset`, `pd.profile_apply`, `pd.profile_copy`, `pd.restart`, `fw.install`, `fw.capture`, `cal.restore_factory`. A restart requested through an action is executed after the reply has been sent and the configuration has been stored.
+- **Actions**: `sys.save`, `sys.reboot`, `sys.factory_reset`, `pd.profile_apply`, `pd.profile_copy`, `pd.restart`, `pd.hard_reset`, `fw.install`, `fw.capture`, `cal.restore_factory`. A restart requested through an action is executed after the reply has been sent and the configuration has been stored.
 - **Values that are not available.** A read of a value that has no source at present returns the status `PARAM_ERR_UNAVAILABLE`; no number is delivered, in particular not 0. Every interface passes this on in its own form:
 
 | Interface | Form |

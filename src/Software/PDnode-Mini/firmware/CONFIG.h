@@ -313,6 +313,17 @@
  *  firmware write the profile again. */
 #define CFG_PD_PROFILE_CHECK_MS         2000U
 #define CFG_PD_PROFILE_RETRY_MS         5000U               /**< Pause between two attempts to write a profile. */
+/** While a device is attached without a contract, the controller is made to
+ *  send its source capabilities again every CFG_PD_CAPS_RESEND_PERIOD_MS (at
+ *  most once per poll), from CFG_PD_CAPS_RESEND_START_MS after attachment
+ *  until a contract exists or CFG_PD_CAPS_RESEND_WINDOW_MS after attachment.
+ *  The MPQ4242 itself sends them for about 2.6 s only; USB PD allows 50
+ *  messages 100 to 200 ms apart (5 to 10 s), and the Raspberry Pi 5 answers
+ *  after about 5.2 s. A device that negotiates within the first 3 s is not
+ *  affected. */
+#define CFG_PD_CAPS_RESEND_START_MS     3000U
+#define CFG_PD_CAPS_RESEND_PERIOD_MS    200U
+#define CFG_PD_CAPS_RESEND_WINDOW_MS    20000U
 /** A fault is classified as reported during attach or during a voltage change
  *  when the sink attached or the selected object changed less than this time
  *  before (pd.fault_phase). */
@@ -473,6 +484,11 @@
  *  set in OTP). With CFG_PD_SHUNT_UOHM above it, the converter limits at
  *  setting x CFG_MPQ4242_RSENS_UOHM / CFG_PD_SHUNT_UOHM. */
 #define CFG_MPQ4242_RSENS_UOHM          10000U
+/** Voltage of PDO1 written with a stored profile (CTL_SYS17.VBUS_VOLTAGE):
+ *  0 = 5.00 V, 1 = 5.05 V, 2 = 5.10 V, 3 = 5.15 V. 3 is the value the
+ *  MPQ4242-0001 starts with, so a stored profile behaves like the factory
+ *  profile; 5.00 V was tested with the Raspberry Pi 5 and made no difference. */
+#define CFG_PD_PDO1_VOLTAGE_CODE        3U
 #define CFG_RESET_PULSE_MS              2U                  /**< Low time applied to MCP_RESET and TCA_RST. */
 #define CFG_RESET_RECOVERY_MS           5U                  /**< Wait after releasing MCP_RESET and TCA_RST. */
 

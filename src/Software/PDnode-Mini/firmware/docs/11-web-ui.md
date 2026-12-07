@@ -12,7 +12,7 @@ Open `http://<address>/` or, where mDNS is available and switched on, `http://<h
 | `app.css` | Style sheet | 14398 | 4180 |
 | `app.js` | Core: requests, formatting, input fields, login, navigation, refresh | 35916 | 10761 |
 | `dashboard.js` | Outputs page | 12315 | 3633 |
-| `ports.js` | Port setup page | 35246 | 9254 |
+| `ports.js` | Port setup page | 35475 | 9330 |
 | `system.js` | Settings page | 8185 | 2907 |
 | `maintenance.js` | Maintenance page | 7860 | 2819 |
 | `diagnostics.js` | Diagnostics page | 17361 | 5850 |
@@ -91,7 +91,7 @@ A profile table has seven rows (power data objects). Columns: type (Off, Fixed, 
 | Tab / card | Content | Parameters |
 |---|---|---|
 | Profiles | One button per profile in use and "+ New profile" while fewer than four exist; name and table of the selected profile, Save profile, Delete profile; the PD ports with a check box each and the profile they use now, Apply to the selected ports | `pdlib.*`, `pd.profile_source`, `pd.profile_mode`, `pd.profile_apply` |
-| PD port: general | Name, state at power-up, fault recovery (manual or automatic), retries, delay, fault recovery state; buttons Clear fault and Restart port; link "Protection" to the Advanced options page | `pd.name`, `pd.startup`, `pd.fault_recovery`, `pd.fault_retry_limit`, `pd.fault_retry_delay`, `pd.fault_state`, `pd.fault_retries`, `pd.fault_clear`, `pd.restart` |
+| PD port: general | Name, state at power-up, fault recovery (manual or automatic), retries, delay, fault recovery state; buttons Clear fault, Renegotiate (USB PD hard reset to the device) and Restart port; link "Protection" to the Advanced options page | `pd.name`, `pd.startup`, `pd.fault_recovery`, `pd.fault_retry_limit`, `pd.fault_retry_delay`, `pd.fault_state`, `pd.fault_retries`, `pd.fault_clear`, `pd.hard_reset`, `pd.restart` |
 | PD port: offered voltages | "The port offers": Factory profile (45 W), one of the library profiles, or Own table; state, markers "saved, not sent to the port", "edited, not saved" and "above 45 W: not validated"; highest power set and offered; the table (editable for Own table only; for a library profile a copy of the profile; for the factory profile the objects the controller offers, or the factory profile of the MPQ4242-0001 while the controller cannot be read); Save and apply, Fill the table from the port | `pd.profile_mode`, `pd.profile_source`, `pd.profile_state`, `pd.profile_modified`, `pd.profile_max_power`, `pd.advertised_max_power`, `pd.pdo<k>_*`, `pd.advertised<k>`, `pd.profile_apply`, `pd.profile_copy` |
 | USB-A port: general | Name, state at power-up, fault recovery, retries, delay, fault recovery state; button Clear fault; link "Measurement" to the Advanced options page | `usba.name`, `usba.startup`, `usba.fault_recovery`, `usba.fault_retry_limit`, `usba.fault_retry_delay`, `usba.fault_state`, `usba.fault_retries`, `usba.fault_clear` |
 | USB-A port: warning limits | Limits that raise a warning, upper and lower voltage limit in V, upper and lower current limit in A | `usba.alert_enable`, `usba.voltage_high`, `usba.voltage_low`, `usba.current_high`, `usba.current_low` |

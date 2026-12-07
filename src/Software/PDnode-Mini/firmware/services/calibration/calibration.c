@@ -16,10 +16,11 @@
 #include "task.h"
 
 #define RECORD_MAGIC    0x4C41434EUL  /**< "NCAL", marks the factory calibration record. */
-#define RECORD_VERSION  1U            /**< Layout version of the record. */
+#define RECORD_VERSION  2U            /**< Layout version of the record; version 1 had the first 8 channels. */
 #define GAIN_UNITY      1000000       /**< Gain 1.0 in ppm. */
 
 _Static_assert((size_t)CAL_CHANNEL_COUNT == SETTINGS_CAL_CHANNELS, "calibration channels and settings do not match");
+_Static_assert((size_t)CAL_PD1_VOLTAGE == SETTINGS_CAL_BASE_CHANNELS, "PD channels must follow the stored cal[] block");
 
 /** Factory calibration record as stored in the EEPROM. */
 typedef struct
@@ -42,6 +43,10 @@ static const struct
   [CAL_USBA1_CURRENT] = { "USB-A 1 current",     "mA" },
   [CAL_USBA2_VOLTAGE] = { "USB-A 2 voltage",     "mV" },
   [CAL_USBA2_CURRENT] = { "USB-A 2 current",     "mA" },
+  [CAL_PD1_VOLTAGE]   = { "PD-Port1 voltage",    "mV" },
+  [CAL_PD2_VOLTAGE]   = { "PD-Port2 voltage",    "mV" },
+  [CAL_PD3_VOLTAGE]   = { "PD-Port3 voltage",    "mV" },
+  [CAL_PD4_VOLTAGE]   = { "PD-Port4 voltage",    "mV" },
 };
 
 /** Storage of the factory calibration record. */
@@ -92,6 +97,7 @@ static void activate(const settings_cal_t cal[CAL_CHANNEL_COUNT])
 
   settings = settings_edit();
   (void)memcpy(settings->cal, cal, sizeof(settings->cal));
+  (void)memcpy(settings->cal_pd, &cal[SETTINGS_CAL_BASE_CHANNELS], sizeof(settings->cal_pd));
   settings_unlock(true);
 }
 
@@ -109,7 +115,8 @@ void calibration_start(void)
   cal_record_t record;
 
   settings = settings_lock();
-  (void)memcpy(cal, settings->cal, sizeof(cal));
+  (void)memcpy(cal, settings->cal, sizeof(settings->cal));
+  (void)memcpy(&cal[SETTINGS_CAL_BASE_CHANNELS], settings->cal_pd, sizeof(settings->cal_pd));
   settings_unlock(false);
   for (size_t i = 0U; i < (size_t)CAL_CHANNEL_COUNT; i++)
   {
@@ -126,7 +133,13 @@ void calibration_start(void)
   s_started = true;
   taskEXIT_CRITICAL();
 
-  (void)memset(&record, 0, sizeof(record));
+  /* A record of version 1 holds the first channels only; the others keep
+     gain 1 and offset 0. */
+  for (size_t i = 0U; i < (size_t)CAL_CHANNEL_COUNT; i++)
+  {
+    record.cal[i].gain_ppm = GAIN_UNITY;
+    record.cal[i].offset = 0;
+  }
   s_factory_present = nvm_store_load(&s_store, &record);
   if (s_factory_present)
   {

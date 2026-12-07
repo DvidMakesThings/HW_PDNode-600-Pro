@@ -20,13 +20,15 @@
 #include "task.h"
 
 #define RECORD_MAGIC    0x4D4E4450UL  /**< "PDNM", marks the user configuration record. */
-#define RECORD_VERSION  4U            /**< Layout version of ::settings_t. */
+#define RECORD_VERSION  5U            /**< Layout version of ::settings_t. */
 
 _Static_assert(SETTINGS_PD_PROFILE_BYTES == MPQ4242_PDO_IMAGE_BYTES, "stored profile size differs from the register block");
 _Static_assert(SETTINGS_PD_PROTECTION_COUNT == MPQ4242_PROTECTION_COUNT, "stored protection settings differ from the driver");
 _Static_assert((sizeof(settings_t) % 4U) == 0U, "settings_t must not end with padding");
 _Static_assert((sizeof(settings_t) + 16U) <= CFG_SETTINGS_AREA_SIZE, "configuration record exceeds its EEPROM area");
 _Static_assert((sizeof(settings_t) + 16U) <= CFG_NVM_RECORD_MAX_BYTES, "configuration record exceeds the work buffer");
+_Static_assert((SETTINGS_CAL_BASE_CHANNELS + SETTINGS_CAL_PD_CHANNELS) == SETTINGS_CAL_CHANNELS,
+               "calibration channel counts do not add up");
 
 /** Storage of the user configuration record. */
 static nvm_store_t s_store =
@@ -116,7 +118,7 @@ static void load_defaults(settings_t *out)
   {
     (void)snprintf(out->usba_name[i], sizeof(out->usba_name[i]), "USBA-Port%u", (unsigned)(i + 1U));
   }
-  for (size_t i = 0U; i < SETTINGS_CAL_CHANNELS; i++)
+  for (size_t i = 0U; i < SETTINGS_CAL_BASE_CHANNELS; i++)
   {
     out->cal[i].gain_ppm = 1000000;
     out->cal[i].offset = 0;
@@ -185,6 +187,13 @@ static void load_defaults(settings_t *out)
   for (size_t i = 0U; i < CFG_PD_LIBRARY_COUNT; i++)
   {
     (void)memcpy(out->pd_library[i], out->pd_profile[0], SETTINGS_PD_PROFILE_BYTES);
+  }
+
+  /* Layout version 5 */
+  for (size_t i = 0U; i < SETTINGS_CAL_PD_CHANNELS; i++)
+  {
+    out->cal_pd[i].gain_ppm = 1000000;
+    out->cal_pd[i].offset = 0;
   }
 }
 

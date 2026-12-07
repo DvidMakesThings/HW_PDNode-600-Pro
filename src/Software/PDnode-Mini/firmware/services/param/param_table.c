@@ -218,6 +218,7 @@ const param_desc_t g_param_table[] = {
   { PARAM_ID(PG_PD, 91U),  "pd.prot_state",       "",    T_U,  R,   PD_N, 0, 0 },
   { PARAM_ID(PG_PD, 92U),  "pd.prot_copy",        "",    T_B,  ACT, PD_N, 0, 1 },
   { PARAM_ID(PG_PD, 93U),  "pd.fault_setpoint",   "",    T_S,  R,   PD_N, 0, 0 },
+  { PARAM_ID(PG_PD, 94U),  "pd.hard_reset",       "",    T_B,  ACT, PD_N, 0, 1 },
   { PARAM_ID(PG_PD, 100U), "pd.prot_otp_threshold", "", T_U, RW, PD_N, 0, 3 },
   { PARAM_ID(PG_PD, 101U), "pd.prot_otw1_threshold", "", T_U, RW, PD_N, 0, 7 },
   { PARAM_ID(PG_PD, 102U), "pd.prot_otw2_threshold", "", T_U, RW, PD_N, 0, 7 },
@@ -1586,6 +1587,8 @@ static param_status_t write_pd(uint8_t item, uint8_t instance, const param_value
       return (!on || pd_ports_profile_copy(instance)) ? PARAM_OK : PARAM_ERR_FAILED;
     case 31U:
       return (!on || pd_ports_restart(instance)) ? PARAM_OK : PARAM_ERR_FAILED;
+    case 94U:
+      return (!on || pd_ports_hard_reset(instance)) ? PARAM_OK : PARAM_ERR_FAILED;
     case 80U:
       settings = settings_edit();
       settings->pd_fault_recovery[instance - 1U] = (uint8_t)value->u32;

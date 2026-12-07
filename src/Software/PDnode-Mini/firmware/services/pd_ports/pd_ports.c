@@ -13,6 +13,7 @@
 #include "CONFIG.h"
 #include "bsp_i2c.h"
 #include "bsp_system.h"
+#include "calibration.h"
 #include "health.h"
 #include "mcp23017.h"
 #include "power_mon.h"
@@ -38,6 +39,9 @@ typedef struct
   bool     write_tried;     /**< write_ms is valid. */
   bool     apply_request;   /**< Write the profile at the next poll, also when it matches. */
   bool     restart_request; /**< Restart of the controller requested. */
+  bool     hard_reset_request; /**< USB PD hard reset to the device requested. */
+  uint16_t caps_resends;    /**< Source capabilities sent again since the device attached without a contract. */
+  uint32_t caps_ms;         /**< bsp_millis() when the source capabilities were last sent again. */
   bool     restart_active;  /**< The enable output is held low for a restart. */
   uint32_t restart_ms;      /**< bsp_millis() when the restart drove the output low. */
   bool     failure_logged;  /**< The profile failure was written to the log. */
@@ -335,6 +339,79 @@ static void restart_step(uint8_t index, bool requested, uint32_t now)
 }
 
 /**
+ * @brief  Send a requested USB PD hard reset to the device on a port. The
+ *         bus must be open on the port and the controller must answer.
+ * @param  index  Port index.
+ * @return None
+ */
+static void hard_reset_step(uint8_t index)
+{
+  port_work_t *work = &s_work[index];
+  bool start;
+
+  (void)xSemaphoreTake(s_mutex, portMAX_DELAY);
+  start = work->hard_reset_request;
+  work->hard_reset_request = false;
+  (void)xSemaphoreGive(s_mutex);
+
+  if (start)
+  {
+    bool ok = mpq4242_send_hard_reset();
+
+    syslog_write(ok ? SYSLOG_INFO : SYSLOG_ERROR, "PD port %u: hard reset %s", (unsigned)(index + 1U),
+                 ok ? "sent" : "could not be sent");
+  }
+}
+
+/**
+ * @brief  Keep offering the source capabilities to a device that is attached
+ *         without a contract. The MPQ4242 sends them for about 2.6 s after
+ *         attachment and then stops; USB PD allows up to 50 messages 100 to
+ *         200 ms apart, and some sinks (Raspberry Pi 5: after about 5.2 s)
+ *         answer later. From CFG_PD_CAPS_RESEND_START_MS after attachment,
+ *         when the controller has stopped, the capabilities are sent again
+ *         every CFG_PD_CAPS_RESEND_PERIOD_MS until a contract exists, at most
+ *         until CFG_PD_CAPS_RESEND_WINDOW_MS after attachment. The bus must be
+ *         open on the port.
+ * @param  index   Port index.
+ * @param  status  Status read in this poll.
+ * @param  now     bsp_millis().
+ * @return None
+ */
+static void caps_resend_step(uint8_t index, const mpq4242_status_t *status, uint32_t now)
+{
+  port_work_t *work = &s_work[index];
+  /* work->attached and work->attach_ms are updated after this step. */
+  uint32_t attached_for = work->attached ? (now - work->attach_ms) : 0U;
+
+  if (!status->attached || (status->pdo_index != 0U) || (attached_for >= CFG_PD_CAPS_RESEND_WINDOW_MS))
+  {
+    if ((work->caps_resends != 0U) && status->attached)
+    {
+      syslog_write(SYSLOG_INFO, "PD port %u: %s after %u repeated offers", (unsigned)(index + 1U),
+                   (status->pdo_index != 0U) ? "contract" : "no contract", (unsigned)work->caps_resends);
+    }
+    work->caps_resends = 0U;
+    return;
+  }
+  /* The controller sends its own offers first; a device that negotiates in
+     that time is never interrupted. */
+  if ((attached_for < CFG_PD_CAPS_RESEND_START_MS) ||
+      ((work->caps_resends != 0U) && ((now - work->caps_ms) < CFG_PD_CAPS_RESEND_PERIOD_MS)))
+  {
+    return;
+  }
+  if (mpq4242_send_source_capabilities())
+  {
+    work->caps_ms = now;
+    if (work->caps_resends < UINT16_MAX)
+    {
+      work->caps_resends++;
+    }
+  }
+}
+
+/**
  * @brief  Keep the power data objects of a controller in line with the
  *         configuration of its port. The bus must be open on the port.
  *
@@ -354,6 +431,7 @@ static uint8_t profile_step(uint8_t index, uint32_t now, uint8_t *advertised, ui
 {
   port_work_t *work = &s_work[index];
   uint8_t profile[MPQ4242_PDO_IMAGE_BYTES];
+  uint8_t pdo1_code = 0U;
   bool custom;
   bool requested;
 
@@ -369,7 +447,11 @@ static uint8_t profile_step(uint8_t index, uint32_t now, uint8_t *advertised, ui
     work->failure_logged = false;
     return (uint8_t)PD_PROFILE_STATE_FACTORY;
   }
-  if (mpq4242_pdo_image_equal(advertised, profile) && !requested)
+  if (!mpq4242_get_pdo1_voltage(&pdo1_code))
+  {
+    pdo1_code = UINT8_MAX;
+  }
+  if (mpq4242_pdo_image_equal(advertised, profile) && (pdo1_code == CFG_PD_PDO1_VOLTAGE_CODE) && !requested)
   {
     work->failure_logged = false;
     return (uint8_t)PD_PROFILE_STATE_APPLIED;
@@ -381,12 +463,14 @@ static uint8_t profile_step(uint8_t index, uint32_t now, uint8_t *advertised, ui
 
   work->write_ms = now;
   work->write_tried = true;
-  if (mpq4242_write_pdo_image(profile) && mpq4242_send_source_capabilities() && mpq4242_read_pdo_image(advertised))
+  if (mpq4242_write_pdo_image(profile) && mpq4242_set_pdo1_voltage(CFG_PD_PDO1_VOLTAGE_CODE) &&
+      mpq4242_send_source_capabilities() && mpq4242_read_pdo_image(advertised))
   {
     (*writes)++;
     work->failure_logged = false;
-    syslog_write(SYSLOG_INFO, "PD port %u: power profile written (%lu mW max)", (unsigned)(index + 1U),
-                 (unsigned long)mpq4242_pdo_image_max_power_mw(profile));
+    syslog_write(SYSLOG_INFO, "PD port %u: power profile written (%lu mW max, PDO1 %lu mV)", (unsigned)(index + 1U),
+                 (unsigned long)mpq4242_pdo_image_max_power_mw(profile),
+                 (unsigned long)(5000U + (50U * CFG_PD_PDO1_VOLTAGE_CODE)));
     return (uint8_t)PD_PROFILE_STATE_APPLIED;
   }
   if (!work->failure_logged)
@@ -768,6 +852,8 @@ static bool poll_port(uint8_t index, uint32_t now, uint8_t pins, poll_summary_t 
       if (comm_ok)
       {
         port.protection_state = protection_step(index, now);
+        hard_reset_step(index);
+        caps_resend_step(index, &status, now);
       }
       port_close();
     }
@@ -866,6 +952,12 @@ static bool poll_port(uint8_t index, uint32_t now, uint8_t pins, poll_summary_t 
   if (s_vbus_mux_channel[index] <= 15U)
   {
     vbus_ok = power_mon_mux_read_mv(s_vbus_mux_channel[index], &vbus_mv);
+    if (vbus_ok && (index < SETTINGS_CAL_PD_CHANNELS))
+    {
+      int32_t calibrated = calibration_apply((cal_channel_t)((uint32_t)CAL_PD1_VOLTAGE + index), (int32_t)vbus_mv);
+
+      vbus_mv = (calibrated > 0) ? (uint32_t)calibrated : 0U;
+    }
   }
   if (captured)
   {
@@ -1156,6 +1248,25 @@ bool pd_ports_restart(uint8_t port)
   }
   (void)xSemaphoreTake(s_mutex, portMAX_DELAY);
   s_work[port - 1U].restart_request = true;
+  (void)xSemaphoreGive(s_mutex);
+  return true;
+}
+
+/**
+ * @brief  Send a USB PD hard reset to the device on a port: the device starts
+ *         the negotiation again. Sent at the next poll while the controller
+ *         answers; this function only requests it.
+ * @param  port  Port number 1..pd_ports_count().
+ * @return true when the request was accepted.
+ */
+bool pd_ports_hard_reset(uint8_t port)
+{
+  if ((port < 1U) || (port > CFG_PD_PORT_COUNT) || !s_hardware_ok)
+  {
+    return false;
+  }
+  (void)xSemaphoreTake(s_mutex, portMAX_DELAY);
+  s_work[port - 1U].hard_reset_request = true;
   (void)xSemaphoreGive(s_mutex);
   return true;
 }

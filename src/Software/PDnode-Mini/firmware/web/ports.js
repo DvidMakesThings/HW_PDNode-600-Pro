@@ -569,6 +569,8 @@ function portsPdHtml(port) {
   const name = item => 'pd.' + item + '.' + port;
   return '<div class="card">' + portsHeadHtml('pd', 'Protection') + portsGeneralHtml('pd', port) +
     '<div class="btns"><button class="btn" data-act="' + name('fault_clear') + '">Clear fault</button>' +
+    '<button class="btn" data-act="' + name('hard_reset') + '" data-confirm="Send a PD hard reset to the device on ' +
+    portLabel('pd', port) + '? It negotiates again; its supply drops for a moment.">Renegotiate</button>' +
     '<button class="btn danger" data-act="' + name('restart') + '" data-confirm="Restart ' + portLabel('pd', port) +
     '? The output is switched off for a moment.">Restart port</button></div></div>' +
 

@@ -47,6 +47,8 @@
 #define VOUT_MV_PER_LSB            10U    /**< VOUT resolution. */
 #define VOUT_OFFSET_MV             2500U  /**< VOUT = V / 100 + 2.5 V (datasheet equation 2). */
 #define CTL_SYS1_SEND_SRC_CAP       0x80U  /**< CTL_SYS1 D7: send the source capabilities again. */
+#define PD_CTL2_HDRST               0x80U  /**< PD_CTL2 D7: send a hard reset; cleared by the controller. */
+#define CTL_SYS17_VBUS_VOLTAGE_MASK 0x03U  /**< CTL_SYS17 D1..D0: voltage of PDO1, 5.00 V + code x 50 mV. */
 #define PDO_SET_MASK               0x3FU  /**< Bits of PDO_SET1/PDO_SET2 in use; D7..D6 are reserved. */
 
 /**
@@ -339,4 +341,60 @@ bool mpq4242_send_source_capabilities(void)
   }
   value |= CTL_SYS1_SEND_SRC_CAP;
   return bsp_i2c_write_reg(CFG_MPQ4242_I2C_ADDR, MPQ4242_REG_CTL_SYS1, &value, 1U);
+}
+
+/**
+ * @brief  Send a USB PD hard reset to the attached device
+ *         (PD_CTL2.HDRST). The other bits of the register are kept; the
+ *         controller clears HDRST when the message is sent.
+ * @param  None
+ * @return true on success.
+ */
+bool mpq4242_send_hard_reset(void)
+{
+  uint8_t value = 0U;
+
+  if (!mpq4242_read_reg(MPQ4242_REG_PD_CTL2, &value))
+  {
+    return false;
+  }
+  return mpq4242_write_reg(MPQ4242_REG_PD_CTL2, (uint8_t)(value | PD_CTL2_HDRST));
+}
+
+/**
+ * @brief  Read the voltage of PDO1 of the reachable controller
+ *         (CTL_SYS17.VBUS_VOLTAGE).
+ * @param  code  Receives the field: 0 = 5.00 V, 1 = 5.05 V, 2 = 5.10 V, 3 = 5.15 V.
+ * @return true on success.
+ */
+bool mpq4242_get_pdo1_voltage(uint8_t *code)
+{
+  uint8_t value = 0U;
+
+  if ((code == NULL) || !mpq4242_read_reg(MPQ4242_REG_CTL_SYS17, &value))
+  {
+    return false;
+  }
+  *code = value & CTL_SYS17_VBUS_VOLTAGE_MASK;
+  return true;
+}
+
+/**
+ * @brief  Set the voltage of PDO1 of the reachable controller
+ *         (CTL_SYS17.VBUS_VOLTAGE). The other bits of the register are kept.
+ *         Takes effect with the next source capabilities.
+ * @param  code  0 = 5.00 V, 1 = 5.05 V, 2 = 5.10 V, 3 = 5.15 V.
+ * @return true when written and read back.
+ */
+bool mpq4242_set_pdo1_voltage(uint8_t code)
+{
+  uint8_t value = 0U;
+
+  if ((code > CTL_SYS17_VBUS_VOLTAGE_MASK) || !mpq4242_read_reg(MPQ4242_REG_CTL_SYS17, &value))
+  {
+    return false;
+  }
+  value = (uint8_t)((value & (uint8_t)~CTL_SYS17_VBUS_VOLTAGE_MASK) | code);
+  return mpq4242_write_reg(MPQ4242_REG_CTL_SYS17, value) && mpq4242_read_reg(MPQ4242_REG_CTL_SYS17, &value) &&
+         ((value & CTL_SYS17_VBUS_VOLTAGE_MASK) == code);
 }

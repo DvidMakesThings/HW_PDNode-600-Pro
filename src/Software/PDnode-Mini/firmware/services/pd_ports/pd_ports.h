@@ -203,6 +203,15 @@ bool pd_ports_set_enable(uint8_t port, bool enable);
 bool pd_ports_restart(uint8_t port);
 
 /**
+ * @brief  Send a USB PD hard reset to the device on a port: the device starts
+ *         the negotiation again. Sent at the next poll while the controller
+ *         answers; this function only requests it.
+ * @param  port  Port number 1..pd_ports_count().
+ * @return true when the request was accepted.
+ */
+bool pd_ports_hard_reset(uint8_t port);
+
+/**
  * @brief  Clear the fault of a port (manual recovery): the output returns to
  *         the requested state at the next poll and the retry counter starts
  *         at 0. Switching the port with pd_ports_set_enable() does the same.

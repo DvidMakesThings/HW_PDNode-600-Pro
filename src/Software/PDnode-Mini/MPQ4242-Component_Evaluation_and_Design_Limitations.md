@@ -185,24 +185,101 @@ For a remotely managed and instrumented power distribution system, these restric
 
 The device already contains an analog current-sensing circuit, but the absence of a digital conversion and readback mechanism transfers the measurement acquisition requirements to the host system.
 
+
+### Thermal Monitoring and Temperature Telemetry
+
+The MPQ4242 incorporates internal die temperature sensing and supports two external NTC thermistors through its configurable GPIO interfaces.
+
+The device provides two programmable over-temperature warning thresholds (OTW1 and OTW2), an over-temperature shutdown threshold and autonomous thermal power derating.
+
+According to the MPQ4242 datasheet, pages 42, 43 and 48, the following thermal protection parameters are configurable through the I2C interface:
+
+| Register | Parameter | Configurable thresholds | Default |
+|---|---|---|---|
+| `0x19[5:3]` | OTW1_THRESHOLD | 105°C to 165°C, 10°C steps | 135°C |
+| `0x2D[3:1]` | OTW2_THRESHOLD | 105°C to 165°C, 10°C steps | 155°C |
+| `0x19[2:0]` | OTP_THRESHOLD | 155°C, 165°C, 175°C, 185°C | 175°C |
+
+All three internal thermal protection thresholds have a recovery hysteresis of 20°C. Both OTW functions can also be disabled individually.
+
+The listed default values correspond to the MPQ4242-0000 configuration and are not necessarily identical to those of other ordering variants.
+
+Following an OTW event, the controller autonomously reduces the available PD power according to the configured power derating parameters. Recovery to the normal PD power rating is delayed by 16 seconds after the OTW condition has been removed.
+
+#### Available Thermal Diagnostic Information
+
+Despite the integrated temperature sensing capabilities, the documented I2C register interface provides only threshold-based status information.
+
+| Register | Field | Diagnostic information |
+|---|---|---|
+| `0x30[6]` | NTC2_ENTER | External NTC2 threshold event |
+| `0x30[3]` | FAULT | Combined protection event, including thermal shutdown |
+| `0x30[0]` | NTC_ENTER | External NTC threshold event |
+| `0x31[5]` | OTW1 | First internal thermal warning |
+| `0x31[4]` | OTW2 | Second internal thermal warning |
+
+Neither the actual internal junction temperature nor the measured voltage of either external NTC input is exposed through the documented register interface.
+
+Furthermore, thermal shutdown is reported through the generic FAULT bit rather than through a dedicated over-temperature shutdown indicator.
+
+#### System-Level Limitations
+
+The absence of quantitative temperature telemetry prevents the host firmware from implementing several advanced thermal management functions using the controller's integrated sensors:
+
+- Continuous temperature monitoring.
+- Temperature trend analysis and historical logging.
+- Predictive thermal power derating.
+- Temperature-dependent cooling control.
+- Thermal comparison between individual PD channels.
+- Quantitative thermal diagnostics during hardware validation.
+
+Although the controller can autonomously respond to excessive temperatures, the host cannot independently evaluate the thermal operating conditions leading to these events.
+
+Implementing these functions requires additional temperature sensors or independent acquisition of external thermistor signals, despite the existing thermal sensing circuitry within the MPQ4242.
+
+### Overall Telemetry Limitations
+
+The absence of temperature readback further emphasizes the limitations of the MPQ4242 as a digitally managed power conversion device.
+
+| Electrical quantity | Internal sensing | Digital measurement readback |
+|---|---|---|
+| Output voltage | Yes | Not available |
+| Output current | Yes | Not available |
+| Output power | Derived from voltage and current | Not available |
+| Input voltage | Yes | Not available |
+| Junction temperature | Yes | Not available |
+| External NTC temperature | Yes, threshold detection | Not available |
+
+The integrated I2C interface primarily provides configuration, negotiation information and threshold-based diagnostic indications rather than actual measurement telemetry.
+
+For intelligent power distribution systems such as PDNode-Mini, this distinction is particularly significant. Autonomous protection mechanisms provide essential operational safeguards but cannot replace continuous, quantitative monitoring.
+
+Consequently, a considerable portion of the measurement architecture must be implemented externally, reducing the system-level benefits of the controller's high functional integration.
+
+
+
 ### Impact on PDNode-Mini Measurement Architecture
 
-Due to the absence of digital voltage and current telemetry, PDNode-Mini must maintain a strict distinction between:
+Due to the absence of digital voltage, current and temperature telemetry, PDNode-Mini must maintain a strict distinction between:
 
 - Configured operating setpoints.
 - Advertised source capabilities.
 - Negotiated PD contracts.
 - Actual electrical measurements.
+- Thermal protection states.
+- Actual temperature measurements.
 
 Hardware revision 1.0.0 provides independent output voltage measurement through the STM32 ADC subsystem.
 
-Actual per-port USB-C current and power measurements are not available on this hardware revision.
+Actual per-port USB-C current, power and temperature measurements are not available on this hardware revision.
 
-The management interfaces explicitly identify these quantities as unavailable rather than displaying configured current limits or negotiated contract values as measured electrical quantities.
+The management interfaces explicitly identify unavailable measurement quantities rather than displaying configured current limits or negotiated contract values as measured electrical quantities.
 
-Subsequent hardware revisions require additional current acquisition circuitry or integration of the controller's analog current monitor output.
+Hardware revision 1.1.0 introduces independent current acquisition circuitry for all four USB-C PD outputs, using INA190A1IDCK current-sense amplifiers connected to the existing low-side Kelvin shunts. This enables actual current measurement and output power calculation while preserving both external NTC protection functions of the PD controller.
 
-Digital measurement registers would eliminate the need for host-side analog acquisition of these quantities and reduce the associated calibration, PCB routing and firmware requirements.
+Quantitative temperature monitoring remains unavailable and would require additional independent measurement circuitry.
+
+Digital measurement registers would eliminate the need for host-side analog acquisition of these quantities and reduce the associated component count, calibration, PCB routing and firmware requirements.
 
 ### Fault Reporting and Diagnostic Capabilities
 
@@ -292,8 +369,12 @@ The identified limitations resulted in the following project-specific consequenc
 - Reduction of the nominal prototype input voltage from 24V to 18V due to the factory-enabled 22.4V typical input OVP threshold.
 - Implementation of runtime PD profile configuration to override the factory 45W configuration.
 - Additional firmware logic for digital clock activation and control-mode management.
+- Hardware dependency on the factory-programmed current-sense resistor configuration.
 - Implementation of independent output voltage acquisition.
-- Additional hardware requirements for actual output current and power measurement.
+- Introduction of four independent current-sense amplifiers in hardware revision 1.1.0.
+- Additional analog signal routing, acquisition and calibration requirements.
+- Absence of quantitative internal junction and external NTC temperature measurements.
+- Reliance on threshold-based thermal protection indications instead of continuous temperature telemetry.
 - Centralized handling and preservation of clear-on-read status registers.
 - Extended fault logging and diagnostic functionality.
 - Increased hardware bring-up and fault isolation effort.
@@ -307,23 +388,32 @@ The MPQ4242 provides a high level of functional integration and represents a tec
 
 However, functional integration does not necessarily translate into reduced system-level complexity.
 
-The combination of factory-dependent electrical restrictions, limited runtime configurability, analog-only current monitoring and insufficient quantitative diagnostic information transfers a considerable portion of the implementation complexity to external circuitry, host firmware and hardware validation.
+The combination of factory-dependent electrical restrictions, limited runtime configurability, analog-only current monitoring, absent temperature telemetry and insufficient quantitative diagnostic information transfers a considerable portion of the implementation complexity to external circuitry, host firmware and hardware validation.
+
+Despite incorporating voltage, current and temperature sensing for internal regulation and protection, the device does not expose any of these quantities as actual measured values through its documented I2C register interface.
+
+As a result, the MPQ4242 functions primarily as a digitally configurable, autonomously protected power converter rather than a fully instrumented digital power management device.
 
 For standalone automotive charging applications, factory-programmed operating profiles and autonomous protection mechanisms may represent a suitable design approach.
 
-For software-defined, remotely managed and instrumented power distribution systems such as PDNode-Mini, comprehensive runtime configuration and digital measurement readback are considerably more important.
+For software-defined, remotely managed and instrumented power distribution systems such as PDNode-Mini, comprehensive runtime configuration and quantitative measurement telemetry are considerably more important.
 
 The most relevant improvements for future devices of this category would be:
 
 - Runtime configuration of input protection parameters.
 - Runtime configuration of current-sense resistor scaling.
-- Digital output voltage and current measurement registers.
+- Digital input and output voltage measurement registers.
+- Digital output current measurement registers.
+- Internal junction temperature readback.
+- External NTC measurement readback.
 - Individually identifiable protection events.
 - Dedicated measurement and fault-history registers.
 - Explicit documentation of ordering-variant restrictions.
-- Clear separation between factory defaults, runtime setpoints and measured electrical quantities.
+- Clear separation between factory defaults, runtime setpoints, negotiated operating parameters and measured electrical quantities.
 
-The MPQ4242 remains a capable integrated power conversion device. Its primary limitations in the PDNode-Mini application are not related to the converter topology itself, but to configuration flexibility, diagnostic visibility and the transparency of variant-specific operating restrictions.
+The development of PDNode-Mini demonstrates that the absence of accessible measurement telemetry can directly influence hardware architecture, component count, PCB routing, firmware complexity and validation effort, even when the underlying power conversion device already incorporates the necessary sensing functions for autonomous operation.
+
+The MPQ4242 remains a capable integrated power conversion device. Its primary limitations in the PDNode-Mini application are not related to the converter topology itself, but to configuration flexibility, the absence of quantitative electrical and thermal telemetry, diagnostic visibility and the transparency of variant-specific operating restrictions.
 
 ### References
 

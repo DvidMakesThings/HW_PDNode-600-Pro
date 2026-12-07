@@ -31,7 +31,9 @@ extern "C" {
 #define SETTINGS_HOSTNAME_MAX   32U  /**< Hostname including terminator. */
 #define SETTINGS_COMMUNITY_MAX  24U  /**< SNMP community including terminator. */
 #define SETTINGS_NAME_MAX       16U  /**< Port name including terminator. */
-#define SETTINGS_CAL_CHANNELS   8U   /**< Number of calibration channels (see calibration.h). */
+#define SETTINGS_CAL_CHANNELS   12U  /**< Number of calibration channels (see calibration.h): cal[], then cal_pd[]. */
+#define SETTINGS_CAL_BASE_CHANNELS 8U /**< Calibration channels stored in cal[] (layout version 1). */
+#define SETTINGS_CAL_PD_CHANNELS 4U  /**< Calibration channels stored in cal_pd[] (layout version 5): VBUS of PD ports 1..4. */
 #define SETTINGS_PD_PROFILE_BYTES 22U /**< Stored power profile of one port: MPQ4242 registers 00h..15h. */
 #define SETTINGS_PD_PROTECTION_COUNT 13U /**< Stored protection settings of one port, see mpq4242_protection_t. */
 
@@ -75,7 +77,7 @@ typedef struct
   uint8_t  reserved1[3];                           /**< 0; keeps the following members aligned. */
   char     pd_name[CFG_PD_PORT_MAX][SETTINGS_NAME_MAX];     /**< Names of the USB-PD ports. */
   char     usba_name[CFG_USBA_PORT_COUNT][SETTINGS_NAME_MAX]; /**< Names of the rear USB-A ports. */
-  settings_cal_t cal[SETTINGS_CAL_CHANNELS];       /**< Active calibration coefficients. */
+  settings_cal_t cal[SETTINGS_CAL_BASE_CHANNELS];  /**< Active calibration coefficients of the first channels. */
 
   /* Layout version 2 */
   uint8_t  pd_startup[CFG_PD_PORT_MAX];            /**< Start-up behaviour of the USB-PD ports: 0 off, 1 on, 2 last state. */
@@ -113,6 +115,9 @@ typedef struct
   char     pd_library_name[CFG_PD_LIBRARY_COUNT][SETTINGS_NAME_MAX]; /**< Names of the library profiles. */
   uint8_t  pd_library[CFG_PD_LIBRARY_COUNT][SETTINGS_PD_PROFILE_BYTES]; /**< Library profiles in register form. */
   uint8_t  pd_profile_source[CFG_PD_PORT_MAX];     /**< Library profile a port's stored profile was taken from, 1..CFG_PD_LIBRARY_COUNT; 0 = own table. */
+
+  /* Layout version 5 */
+  settings_cal_t cal_pd[SETTINGS_CAL_PD_CHANNELS]; /**< Active calibration coefficients of the PD port VBUS channels. */
 } settings_t;
 
 /**

@@ -53,9 +53,9 @@ Layout changes: a payload only grows at its end and its version is incremented. 
 | Record | Magic | Version | Payload size |
 |---|---|---:|---:|
 | Factory information | 0x59544346 ("FCTY") | 1 | 40 |
-| Factory calibration | 0x4C41434E ("NCAL") | 1 | 64 |
+| Factory calibration | 0x4C41434E ("NCAL") | 2 | 96 (version 1: 64) |
 | Authentication | 0x41444E50 ("PNDA") | 1 | 56 |
-| User configuration | 0x4D4E4450 ("PDNM") | 4 | 912 (version 1: 364, version 2: 600, version 3: 752) |
+| User configuration | 0x4D4E4450 ("PDNM") | 5 | 944 (version 1: 364, version 2: 600, version 3: 752, version 4: 912) |
 
 ## 4. Factory information (payload 40 bytes)
 
@@ -70,9 +70,9 @@ At the first start, and whenever no valid record is found, the record is created
 
 The Ethernet controller gets the stored MAC address before the network interface is added. Not verified on the board.
 
-## 5. Factory calibration (payload 64 bytes)
+## 5. Factory calibration (payload 96 bytes)
 
-Eight channels, 8 bytes each, in the order of the calibration channels (see Calibration specification):
+Twelve channels, 8 bytes each, in the order of the calibration channels (see Calibration specification). A record of version 1 holds the first eight channels (64 bytes); it is loaded and the channels 9 to 12 (PD port voltages) get gain 1, offset 0:
 
 | Offset in channel | Size | Type | Field | Valid range |
 |---:|---:|---|---|---|
@@ -94,9 +94,9 @@ A record with a coefficient outside the range is treated as absent.
 
 The password itself is never stored. The record is independent of the user configuration: restart, firmware update and factory reset do not change it. Switching the protection off keeps salt and hash.
 
-## 7. User configuration (payload 912 bytes)
+## 7. User configuration (payload 944 bytes)
 
-Structure `settings_t` in `firmware/services/settings/settings.h`. Defaults: `CONFIG.h` part A. The record with payload and frame is 928 bytes of the 1024 bytes of a copy; the work buffer of the storage code (`CFG_NVM_RECORD_MAX_BYTES`) is 1024 bytes.
+Structure `settings_t` in `firmware/services/settings/settings.h`. Defaults: `CONFIG.h` part A. The record with payload and frame is 960 bytes of the 1024 bytes of a copy; the work buffer of the storage code (`CFG_NVM_RECORD_MAX_BYTES`) is 1024 bytes.
 
 Layout version 1 (offsets 0 to 363):
 
@@ -169,6 +169,12 @@ Layout version 4 adds the offsets 752 to 911, the profile library:
 | 752 | 4 x 16 | text | Names of library profiles 1..4; empty = profile not in use | "Default", then empty | 0..15 characters each |
 | 816 | 4 x 22 | bytes | Library profiles 1..4: image of the MPQ4242 registers 00h..15h, as the stored profile of a port | the default profile (offset 380) | every object valid for `mpq4242_pdo_encode()` |
 | 904 | 8 x 1 | u8 | Library profile PD ports 1..8 follow | 0 | 0 own table, 1..4 library profile |
+
+Layout version 5 adds the offsets 912 to 943:
+
+| Offset | Size | Type | Field | Default | Valid range |
+|---|---:|---|---|---|---|
+| 912 | 4 x 8 | i32 pairs | Active calibration of the VBUS voltage of PD ports 1..4 (calibration channels 9 to 12): gain (ppm), offset (mV) | 1000000, 0 | as factory calibration |
 
 A record of an earlier version is loaded as it is and the members it does not contain get their defaults. Values that are still the default of an earlier firmware are replaced by the present default when the record is loaded; values the user chose are kept: port names "USB-C n" and "USB-A n"; USB-A warning limits that are exactly the power-on limits of the PAC1720 (39843 mV, 0 mV, 3970 mA, -4002 mA); library profile names "Profile 1" (becomes "Default") and "Profile 2" to "Profile 4" when no port follows them (removed). A port that follows a profile without a name uses its own table.
 

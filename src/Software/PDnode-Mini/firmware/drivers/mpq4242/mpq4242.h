@@ -42,6 +42,7 @@ extern "C" {
 #define MPQ4242_REG_PDO_I1      0x03U  /**< PDO1 current, 20 mA per LSB. */
 #define MPQ4242_REG_PDO_V2_L    0x04U  /**< First of 3 registers of PDO2: V_L, V_H, I. PDO3..7 follow. */
 #define MPQ4242_REG_PDO_I7      0x15U  /**< Last register of the PDO block. */
+#define MPQ4242_REG_PD_CTL2     0x17U  /**< D7 = HDRST: send a hard reset to the sink. */
 #define MPQ4242_REG_PWR_CTL1    0x18U  /**< D7 = EN. */
 #define MPQ4242_REG_PWR_CTL2    0x19U  /**< D7 = EN_VBUS, over-temperature thresholds. */
 #define MPQ4242_REG_VOUT_L      0x1AU  /**< VOUT[2:0]. */
@@ -223,6 +224,32 @@ bool mpq4242_write_pdo_image(const uint8_t *image);
  * @return true on success.
  */
 bool mpq4242_send_source_capabilities(void);
+
+/**
+ * @brief  Send a USB PD hard reset to the attached device
+ *         (PD_CTL2.HDRST). The other bits of the register are kept; the
+ *         controller clears HDRST when the message is sent.
+ * @param  None
+ * @return true on success.
+ */
+bool mpq4242_send_hard_reset(void);
+
+/**
+ * @brief  Read the voltage of PDO1 of the reachable controller
+ *         (CTL_SYS17.VBUS_VOLTAGE).
+ * @param  code  Receives the field: 0 = 5.00 V, 1 = 5.05 V, 2 = 5.10 V, 3 = 5.15 V.
+ * @return true on success.
+ */
+bool mpq4242_get_pdo1_voltage(uint8_t *code);
+
+/**
+ * @brief  Set the voltage of PDO1 of the reachable controller
+ *         (CTL_SYS17.VBUS_VOLTAGE). The other bits of the register are kept.
+ *         Takes effect with the next source capabilities.
+ * @param  code  0 = 5.00 V, 1 = 5.05 V, 2 = 5.10 V, 3 = 5.15 V.
+ * @return true when written and read back.
+ */
+bool mpq4242_set_pdo1_voltage(uint8_t code);
 
 /* -- Power data objects (no bus access) ------------------------------------- */
 
