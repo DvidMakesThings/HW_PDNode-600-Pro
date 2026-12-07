@@ -88,6 +88,23 @@
   { PARAM_ID(PG_PD, PDO_ITEM(k, 2U)), "pd.pdo" #k "_min_voltage", "mV", T_U, RW, PD_N, 0, PDO_V_MAX }, \
   { PARAM_ID(PG_PD, PDO_ITEM(k, 3U)), "pd.pdo" #k "_current",     "mA", T_U, RW, PD_N, 0, PDO_I_MAX }
 
+/** Number of library profiles. */
+#define LIB_N ((uint8_t)CFG_PD_LIBRARY_COUNT)
+/** Item of pd.profile_source. */
+#define PD_ITEM_SOURCE      43U
+/** Items that the library profiles share with the stored profile of a port:
+ *  largest power (35U in the table) and current of PDO1 (40U). */
+#define PDO_ITEM_MAX_POWER  35U
+#define PDO_ITEM_PDO1_CURRENT 40U
+
+/** Table rows of the four fields of one power data object (2..7) of a
+ *  library profile; same item numbers as for a port. */
+#define LIB_PDO_ROWS(k) \
+  { PARAM_ID(PG_PDLIB, PDO_ITEM(k, 0U)), "pdlib.pdo" #k "_type",        "",   T_U, RW, LIB_N, 0, 2 }, \
+  { PARAM_ID(PG_PDLIB, PDO_ITEM(k, 1U)), "pdlib.pdo" #k "_voltage",     "mV", T_U, RW, LIB_N, 0, PDO_V_MAX }, \
+  { PARAM_ID(PG_PDLIB, PDO_ITEM(k, 2U)), "pdlib.pdo" #k "_min_voltage", "mV", T_U, RW, LIB_N, 0, PDO_V_MAX }, \
+  { PARAM_ID(PG_PDLIB, PDO_ITEM(k, 3U)), "pdlib.pdo" #k "_current",     "mA", T_U, RW, LIB_N, 0, PDO_I_MAX }
+
 const param_desc_t g_param_table[] = {
   /* id                          name                  unit   type  flags count min max */
   /* -- Group 1: system ------------------------------------------------------ */
@@ -122,6 +139,8 @@ const param_desc_t g_param_table[] = {
   { PARAM_ID(PG_SYS, 27U), "sys.smbus_errors",    "",    T_U,  R,   0U,   0, 0 },
   { PARAM_ID(PG_SYS, 28U), "sys.watchdog",        "",    T_B,  R,   0U,   0, 0 },
   { PARAM_ID(PG_SYS, 29U), "sys.heap_size",       "B",   T_U,  R,   0U,   0, 0 },
+  { PARAM_ID(PG_SYS, 30U), "sys.fault_detail",    "",    T_S,  R | NS, HF_N, 0, 0 },
+  { PARAM_ID(PG_SYS, 31U), "sys.clear_fault_history", "", T_B, ACT, 0U,   0, 1 },
   /* -- Group 2: supply input ------------------------------------------------ */
   { PARAM_ID(PG_IN, 1U),   "in.voltage",          "mV",  T_U,  R,   0U,   0, 0 },
   { PARAM_ID(PG_IN, 2U),   "in.current",          "mA",  T_I,  R,   0U,   0, 0 },
@@ -171,6 +190,7 @@ const param_desc_t g_param_table[] = {
   { PARAM_ID(PG_PD, 40U),  "pd.pdo1_current",     "mA",  T_U,  RW,  PD_N, (int32_t)MPQ4242_FIXED_CURRENT_STEP_MA, PDO_I_MAX },
   { PARAM_ID(PG_PD, 41U),  "pd.ntc_event",        "",    T_B,  R,   PD_N, 0, 0 },
   { PARAM_ID(PG_PD, 42U),  "pd.input_low",        "",    T_U,  R,   PD_N, 0, 0 },
+  { PARAM_ID(PG_PD, 43U),  "pd.profile_source",   "",    T_U,  RW,  PD_N, 0, (int32_t)CFG_PD_LIBRARY_COUNT },
   PDO_ROWS(2),
   PDO_ROWS(3),
   PDO_ROWS(4),
@@ -190,9 +210,14 @@ const param_desc_t g_param_table[] = {
   { PARAM_ID(PG_PD, 83U),  "pd.fault_state",      "",    T_U,  R,   PD_N, 0, 0 },
   { PARAM_ID(PG_PD, 84U),  "pd.fault_retries",    "",    T_U,  R,   PD_N, 0, 0 },
   { PARAM_ID(PG_PD, 85U),  "pd.fault_clear",      "",    T_B,  ACT, PD_N, 0, 1 },
+  { PARAM_ID(PG_PD, 86U),  "pd.fault_registers",  "",    T_S,  R,   PD_N, 0, 0 },
+  { PARAM_ID(PG_PD, 87U),  "pd.fault_phase",      "",    T_S,  R,   PD_N, 0, 0 },
+  { PARAM_ID(PG_PD, 88U),  "pd.fault_vbus",       "mV",  T_U,  R,   PD_N, 0, 0 },
+  { PARAM_ID(PG_PD, 89U),  "pd.fault_time",       "s",   T_U,  R,   PD_N, 0, 0 },
   { PARAM_ID(PG_PD, 90U),  "pd.prot_mode",        "",    T_U,  RW,  PD_N, 0, 1 },
   { PARAM_ID(PG_PD, 91U),  "pd.prot_state",       "",    T_U,  R,   PD_N, 0, 0 },
   { PARAM_ID(PG_PD, 92U),  "pd.prot_copy",        "",    T_B,  ACT, PD_N, 0, 1 },
+  { PARAM_ID(PG_PD, 93U),  "pd.fault_setpoint",   "",    T_S,  R,   PD_N, 0, 0 },
   { PARAM_ID(PG_PD, 100U), "pd.prot_otp_threshold", "", T_U, RW, PD_N, 0, 3 },
   { PARAM_ID(PG_PD, 101U), "pd.prot_otw1_threshold", "", T_U, RW, PD_N, 0, 7 },
   { PARAM_ID(PG_PD, 102U), "pd.prot_otw2_threshold", "", T_U, RW, PD_N, 0, 7 },
@@ -330,6 +355,22 @@ const param_desc_t g_param_table[] = {
      the USB command line. */
   { PARAM_ID(PG_AUTH, 1U), "auth.enabled",        "",    T_B,  R,   0U,   0, 0 },
   { PARAM_ID(PG_AUTH, 2U), "auth.password_set",   "",    T_B,  R,   0U,   0, 0 },
+
+  /* -- Group 12: USB-PD profile library ---------------------------------- */
+  /* Instance = profile number. A port takes a profile with
+     pd.profile_source; pdlib.apply copies a changed profile to the ports
+     that use it and applies it there. */
+  { PARAM_ID(PG_PDLIB, 1U),  "pdlib.count",       "",    T_U,  R,   0U,    0, 0 },
+  { PARAM_ID(PG_PDLIB, 2U),  "pdlib.name",        "",    T_S,  RW,  LIB_N, 0, NAME_MAX },
+  { PARAM_ID(PG_PDLIB, 3U),  "pdlib.apply",       "",    T_B,  ACT, LIB_N, 0, 1 },
+  { PARAM_ID(PG_PDLIB, 35U), "pdlib.max_power",   "mW",  T_U,  R,   LIB_N, 0, PDO_P_MAX },
+  { PARAM_ID(PG_PDLIB, 40U), "pdlib.pdo1_current", "mA", T_U,  RW,  LIB_N, (int32_t)MPQ4242_FIXED_CURRENT_STEP_MA, PDO_I_MAX },
+  LIB_PDO_ROWS(2),
+  LIB_PDO_ROWS(3),
+  LIB_PDO_ROWS(4),
+  LIB_PDO_ROWS(5),
+  LIB_PDO_ROWS(6),
+  LIB_PDO_ROWS(7),
 };
 
 const size_t g_param_table_count = sizeof(g_param_table) / sizeof(g_param_table[0]);
@@ -397,6 +438,15 @@ static param_status_t read_sys(uint8_t item, uint8_t instance, param_value_t *va
         }
         value->u32 = event.cleared_s;
         break;
+    }
+    return PARAM_OK;
+  }
+  if (item == 30U)
+  {
+    /* Empty text = no cause recorded for the flag. */
+    if ((instance == 0U) || !health_detail_get((uint32_t)instance - 1U, value->str, sizeof(value->str)))
+    {
+      return PARAM_ERR_INSTANCE;
     }
     return PARAM_OK;
   }
@@ -505,6 +555,45 @@ static void put_pdo(param_value_t *value, const uint8_t *image, uint8_t index)
 }
 
 /**
+ * @brief  Read a field of a stored profile: largest power, current of PDO1 or
+ *         a field of PDO2..PDO7. Used for the profile of a port and for the
+ *         library profiles, which share the item numbers.
+ * @param  image  Profile in register form.
+ * @param  item   Item number.
+ * @param  value  Receives the value.
+ * @return true when the item is a profile field.
+ */
+static bool pdo_field_get(const uint8_t *image, uint8_t item, param_value_t *value)
+{
+  mpq4242_pdo_t pdo;
+
+  if (item == PDO_ITEM_MAX_POWER)
+  {
+    value->u32 = mpq4242_pdo_image_max_power_mw(image);
+    return true;
+  }
+  if (item == PDO_ITEM_PDO1_CURRENT)
+  {
+    (void)mpq4242_pdo_decode(image, 1U, &pdo);
+    value->u32 = pdo.current_ma;
+    return true;
+  }
+  if ((item < PD_ITEM_PDO2) || (item > PD_ITEM_PDO7_LAST))
+  {
+    return false;
+  }
+  (void)mpq4242_pdo_decode(image, (uint8_t)(2U + ((item - PD_ITEM_PDO2) / 4U)), &pdo);
+  switch ((item - PD_ITEM_PDO2) % 4U)
+  {
+    case 0U: value->u32 = pdo.type; break;
+    case 1U: value->u32 = pdo.voltage_mv; break;
+    case 2U: value->u32 = pdo.min_voltage_mv; break;
+    default: value->u32 = pdo.current_ma; break;
+  }
+  return true;
+}
+
+/**
  * @brief  Read a USB-PD parameter that is part of the stored configuration.
  * @param  item      Item number.
  * @param  instance  Port number.
@@ -516,7 +605,6 @@ static param_status_t read_pd_settings(uint8_t item, uint8_t instance, param_val
   const settings_t *settings = settings_lock();
   uint8_t index = (uint8_t)(instance - 1U);
   param_status_t status = PARAM_OK;
-  mpq4242_pdo_t pdo;
 
   if (item == 15U)
   {
@@ -525,6 +613,10 @@ static param_status_t read_pd_settings(uint8_t item, uint8_t instance, param_val
   else if (item == 17U)
   {
     value->u32 = settings->pd_startup[index];
+  }
+  else if (item == PD_ITEM_SOURCE)
+  {
+    value->u32 = settings->pd_profile_source[index];
   }
   else if (item == 90U)
   {
@@ -550,34 +642,52 @@ static param_status_t read_pd_settings(uint8_t item, uint8_t instance, param_val
   {
     value->u32 = settings->pd_profile_mode[index];
   }
-  else if (item == 35U)
-  {
-    value->u32 = mpq4242_pdo_image_max_power_mw(settings->pd_profile[index]);
-  }
-  else if (item == 40U)
-  {
-    (void)mpq4242_pdo_decode(settings->pd_profile[index], 1U, &pdo);
-    value->u32 = pdo.current_ma;
-  }
-  else if ((item >= PD_ITEM_PDO2) && (item <= PD_ITEM_PDO7_LAST))
-  {
-    uint8_t field = (uint8_t)((item - PD_ITEM_PDO2) % 4U);
-
-    (void)mpq4242_pdo_decode(settings->pd_profile[index], (uint8_t)(2U + ((item - PD_ITEM_PDO2) / 4U)), &pdo);
-    switch (field)
-    {
-      case 0U: value->u32 = pdo.type; break;
-      case 1U: value->u32 = pdo.voltage_mv; break;
-      case 2U: value->u32 = pdo.min_voltage_mv; break;
-      default: value->u32 = pdo.current_ma; break;
-    }
-  }
-  else
+  else if (!pdo_field_get(settings->pd_profile[index], item, value))
   {
     status = PARAM_ERR_FAILED;
   }
+  else
+  {
+    /* Profile field, read above. */
+  }
   settings_unlock(false);
   return status;
+}
+
+/**
+ * @brief  Read a parameter of the fault recorded for a port: the status
+ *         registers with the fault bit and of the poll before, the phase of
+ *         the connection, the measured VBUS, the uptime, and the output
+ *         voltage and current limit settings with the profile in effect.
+ * @param  item   Item number 86..89 or 93.
+ * @param  fault  Recorded fault of the port.
+ * @param  value  Receives the value.
+ * @return ::PARAM_OK, or ::PARAM_ERR_UNAVAILABLE while no fault was recorded
+ *         (VBUS: or not measured).
+ */
+static param_status_t read_pd_fault(uint8_t item, const pd_fault_snapshot_t *fault, param_value_t *value)
+{
+  if (!fault->valid || ((item == 88U) && !fault->vbus_valid))
+  {
+    return PARAM_ERR_UNAVAILABLE;
+  }
+  switch (item)
+  {
+    case 86U:
+      (void)snprintf(value->str, sizeof(value->str), "S1 %02X S2 %02X S3 %02X, before %02X %02X, %ux",
+                     (unsigned)fault->status[0], (unsigned)fault->status[1], (unsigned)fault->status[2],
+                     (unsigned)fault->previous[0], (unsigned)fault->previous[1], (unsigned)fault->consecutive);
+      break;
+    case 87U: pd_ports_fault_phase_text(fault, value->str, sizeof(value->str)); break;
+    case 88U: value->u32 = fault->vbus_mv; break;
+    case 93U:
+      (void)snprintf(value->str, sizeof(value->str), "VOUT %lu mV, limit %lu mA, %s profile",
+                     (unsigned long)fault->vout_set_mv, (unsigned long)fault->iout_limit_ma,
+                     fault->custom_profile ? "own" : "factory");
+      break;
+    default:  value->u32 = fault->uptime_s; break;
+  }
+  return PARAM_OK;
 }
 
 /**
@@ -604,7 +714,7 @@ static param_status_t read_pd(uint8_t item, uint8_t instance, param_value_t *val
     return PARAM_OK;
   }
   if ((item == 15U) || (item == 17U) || (item == 27U) || (item == 35U) || (item == 40U) ||
-      ((item >= 80U) && (item <= 82U)) || (item == 90U) ||
+      (item == PD_ITEM_SOURCE) || ((item >= 80U) && (item <= 82U)) || (item == 90U) ||
       ((item >= PD_ITEM_PROT) && (item < (PD_ITEM_PROT + MPQ4242_PROTECTION_COUNT))) ||
       ((item >= PD_ITEM_PDO2) && (item <= PD_ITEM_PDO7_LAST)))
   {
@@ -631,6 +741,12 @@ static param_status_t read_pd(uint8_t item, uint8_t instance, param_value_t *val
     case 83U: value->u32 = port.fault_state; return PARAM_OK;
     case 84U: value->u32 = port.fault_retries; return PARAM_OK;
     case 85U: value->u32 = 0U; return PARAM_OK;
+    case 86U:
+    case 87U:
+    case 88U:
+    case 89U:
+    case 93U:
+      return read_pd_fault(item, &port.last_fault, value);
     case 91U: value->u32 = port.protection_state; return PARAM_OK;
     case 92U: value->u32 = 0U; return PARAM_OK;
     case 13U: value->u32 = port.comm_ok ? 1U : 0U; return PARAM_OK;
@@ -1124,6 +1240,45 @@ static param_status_t read_cal(uint8_t item, uint8_t instance, param_value_t *va
 }
 
 /**
+ * @brief  Read a parameter of the profile library group.
+ * @param  item      Item number.
+ * @param  instance  Profile number, 0 for pdlib.count.
+ * @param  value     Receives the value.
+ * @return ::PARAM_OK or ::PARAM_ERR_FAILED.
+ */
+static param_status_t read_pdlib(uint8_t item, uint8_t instance, param_value_t *value)
+{
+  const settings_t *settings;
+  param_status_t status = PARAM_OK;
+
+  if (item == 1U)
+  {
+    value->u32 = CFG_PD_LIBRARY_COUNT;
+    return PARAM_OK;
+  }
+  if (item == 3U)
+  {
+    value->u32 = 0U;
+    return PARAM_OK;
+  }
+  settings = settings_lock();
+  if (item == 2U)
+  {
+    put_str(value, settings->pd_library_name[instance - 1U]);
+  }
+  else if (!pdo_field_get(settings->pd_library[instance - 1U], item, value))
+  {
+    status = PARAM_ERR_FAILED;
+  }
+  else
+  {
+    /* Profile field, read above. */
+  }
+  settings_unlock(false);
+  return status;
+}
+
+/**
  * @brief  Read a value from the device function behind a parameter.
  * @param  desc      Parameter.
  * @param  instance  Instance number, already checked.
@@ -1147,6 +1302,7 @@ param_status_t param_table_read(const param_desc_t *desc, uint8_t instance, para
     case PG_SNMP: return read_snmp(item, value);
     case PG_FW:   return read_fw(item, instance, value);
     case PG_CAL:  return read_cal(item, instance, value);
+    case PG_PDLIB: return read_pdlib(item, instance, value);
     case PG_AUTH:
       value->u32 = ((item == 1U) ? auth_enabled() : auth_password_is_set()) ? 1U : 0U;
       return PARAM_OK;
@@ -1194,9 +1350,42 @@ static bool hostname_ok(const char *name)
 }
 
 /**
+ * @brief  Change one field of a power data object in a stored profile. The
+ *         object is checked as a whole (mpq4242_pdo_encode()); a change that
+ *         makes it invalid is rejected and the profile is not changed.
+ * @param  stored  Profile in register form; changed on success.
+ * @param  index   PDO number 1..MPQ4242_PDO_COUNT.
+ * @param  field   0 type, 1 voltage, 2 minimum voltage, 3 current.
+ * @param  number  New value of the field.
+ * @return true when the change was stored.
+ */
+static bool pdo_field_set(uint8_t *stored, uint8_t index, uint8_t field, uint32_t number)
+{
+  uint8_t image[MPQ4242_PDO_IMAGE_BYTES];
+  mpq4242_pdo_t pdo;
+  bool ok;
+
+  (void)memcpy(image, stored, sizeof(image));
+  ok = mpq4242_pdo_decode(image, index, &pdo);
+  switch (field)
+  {
+    case 0U: pdo.type = (uint8_t)number; break;
+    case 1U: pdo.voltage_mv = (uint16_t)number; break;
+    case 2U: pdo.min_voltage_mv = (uint16_t)number; break;
+    default: pdo.current_ma = (uint16_t)number; break;
+  }
+  ok = ok && mpq4242_pdo_encode(image, index, &pdo);
+  if (ok)
+  {
+    (void)memcpy(stored, image, sizeof(image));
+  }
+  return ok;
+}
+
+/**
  * @brief  Change one field of a power data object in the stored profile of a
- *         port. The object is checked as a whole (mpq4242_pdo_encode()); a
- *         change that makes it invalid is rejected and nothing is stored.
+ *         port, see pdo_field_set(). A changed table no longer follows a
+ *         library profile (pd.profile_source becomes 0).
  *
  * The change does not reach the controller before pd.profile_apply is
  * written. To change the kind of an object, switch it off first (type 0),
@@ -1211,23 +1400,130 @@ static bool hostname_ok(const char *name)
 static param_status_t write_pd_pdo(uint8_t instance, uint8_t index, uint8_t field, uint32_t number)
 {
   settings_t *settings = settings_edit();
-  uint8_t image[MPQ4242_PDO_IMAGE_BYTES];
-  mpq4242_pdo_t pdo;
-  bool ok;
+  bool ok = pdo_field_set(settings->pd_profile[instance - 1U], index, field, number);
 
-  (void)memcpy(image, settings->pd_profile[instance - 1U], sizeof(image));
-  ok = mpq4242_pdo_decode(image, index, &pdo);
-  switch (field)
-  {
-    case 0U: pdo.type = (uint8_t)number; break;
-    case 1U: pdo.voltage_mv = (uint16_t)number; break;
-    case 2U: pdo.min_voltage_mv = (uint16_t)number; break;
-    default: pdo.current_ma = (uint16_t)number; break;
-  }
-  ok = ok && mpq4242_pdo_encode(image, index, &pdo);
   if (ok)
   {
-    (void)memcpy(settings->pd_profile[instance - 1U], image, sizeof(image));
+    settings->pd_profile_source[instance - 1U] = 0U;
+  }
+  settings_unlock(ok);
+  return ok ? PARAM_OK : PARAM_ERR_VALUE;
+}
+
+/**
+ * @brief  Let a port follow a library profile: the profile is copied into
+ *         the stored profile of the port and the port is switched to its
+ *         stored profile. 0 only ends the link; the table stays as it is.
+ *         The copy reaches the controller with pd.profile_apply.
+ * @param  instance  Port number.
+ * @param  source    Library profile 1..CFG_PD_LIBRARY_COUNT, or 0.
+ * @return ::PARAM_OK, or ::PARAM_ERR_VALUE for a profile that is not in use
+ *         (no name).
+ */
+static param_status_t write_pd_source(uint8_t instance, uint32_t source)
+{
+  settings_t *settings = settings_edit();
+  uint8_t index = (uint8_t)(instance - 1U);
+
+  if ((source != 0U) && (settings->pd_library_name[source - 1U][0] == '\0'))
+  {
+    settings_unlock(false);
+    return PARAM_ERR_VALUE;
+  }
+  settings->pd_profile_source[index] = (uint8_t)source;
+  if (source != 0U)
+  {
+    (void)memcpy(settings->pd_profile[index], settings->pd_library[source - 1U], SETTINGS_PD_PROFILE_BYTES);
+    settings->pd_profile_mode[index] = 1U;
+  }
+  settings_unlock(true);
+  return PARAM_OK;
+}
+
+/**
+ * @brief  Copy a library profile into the stored profile of every port that
+ *         follows it and uses its stored profile, and apply it there.
+ * @param  profile  Library profile 1..CFG_PD_LIBRARY_COUNT.
+ * @return ::PARAM_OK, or ::PARAM_ERR_FAILED when a port could not take it.
+ */
+static param_status_t pdlib_apply(uint8_t profile)
+{
+  settings_t *settings = settings_edit();
+  uint8_t ports = 0U;
+  bool ok = true;
+
+  for (uint8_t i = 0U; i < CFG_PD_PORT_COUNT; i++)
+  {
+    if ((settings->pd_profile_source[i] == profile) && (settings->pd_profile_mode[i] == 1U))
+    {
+      (void)memcpy(settings->pd_profile[i], settings->pd_library[profile - 1U], SETTINGS_PD_PROFILE_BYTES);
+      ports |= (uint8_t)(1U << i);
+    }
+  }
+  settings_unlock(ports != 0U);
+  for (uint8_t i = 0U; i < CFG_PD_PORT_COUNT; i++)
+  {
+    if ((ports & (1U << i)) != 0U)
+    {
+      ok = pd_ports_profile_apply((uint8_t)(i + 1U)) && ok;
+    }
+  }
+  return ok ? PARAM_OK : PARAM_ERR_FAILED;
+}
+
+/**
+ * @brief  Write a parameter of the profile library group. A profile is in
+ *         use while it has a name: writing a name to an unused profile adds
+ *         it, writing an empty name removes it, and the ports that followed
+ *         it keep their table as their own (pd.profile_source 0). A field of
+ *         a profile is checked like a field of a port profile
+ *         (pdo_field_set()); the ports that follow the profile keep their
+ *         copy until pdlib.apply is written.
+ * @param  item      Item number.
+ * @param  instance  Profile number.
+ * @param  value     New value, already range-checked.
+ * @return ::PARAM_OK, ::PARAM_ERR_VALUE, ::PARAM_ERR_ACCESS or
+ *         ::PARAM_ERR_FAILED.
+ */
+static param_status_t write_pdlib(uint8_t item, uint8_t instance, const param_value_t *value)
+{
+  settings_t *settings;
+  bool ok;
+
+  if (item == 2U)
+  {
+    settings = settings_edit();
+    copy_str(settings->pd_library_name[instance - 1U], SETTINGS_NAME_MAX, value->str);
+    if (settings->pd_library_name[instance - 1U][0] == '\0')
+    {
+      for (uint8_t i = 0U; i < CFG_PD_PORT_MAX; i++)
+      {
+        if (settings->pd_profile_source[i] == instance)
+        {
+          settings->pd_profile_source[i] = 0U;
+        }
+      }
+    }
+    settings_unlock(true);
+    return PARAM_OK;
+  }
+  if (item == 3U)
+  {
+    return (value->u32 == 0U) ? PARAM_OK : pdlib_apply(instance);
+  }
+  if ((item != PDO_ITEM_PDO1_CURRENT) && ((item < PD_ITEM_PDO2) || (item > PD_ITEM_PDO7_LAST)))
+  {
+    return PARAM_ERR_ACCESS;
+  }
+  settings = settings_edit();
+  if (item == PDO_ITEM_PDO1_CURRENT)
+  {
+    ok = pdo_field_set(settings->pd_library[instance - 1U], 1U, 3U, value->u32);
+  }
+  else
+  {
+    ok = pdo_field_set(settings->pd_library[instance - 1U], (uint8_t)(2U + ((item - PD_ITEM_PDO2) / 4U)),
+                       (uint8_t)((item - PD_ITEM_PDO2) % 4U), value->u32);
   }
   settings_unlock(ok);
   return ok ? PARAM_OK : PARAM_ERR_VALUE;
@@ -1275,8 +1571,15 @@ static param_status_t write_pd(uint8_t item, uint8_t instance, const param_value
     case 27U:
       settings = settings_edit();
       settings->pd_profile_mode[instance - 1U] = (uint8_t)value->u32;
+      if (value->u32 == 0U)
+      {
+        /* The factory profile ends the link to a library profile. */
+        settings->pd_profile_source[instance - 1U] = 0U;
+      }
       settings_unlock(true);
       return PARAM_OK;
+    case PD_ITEM_SOURCE:
+      return write_pd_source(instance, value->u32);
     case 29U:
       return (!on || pd_ports_profile_apply(instance)) ? PARAM_OK : PARAM_ERR_FAILED;
     case 30U:
@@ -1560,6 +1863,7 @@ param_status_t param_table_write(const param_desc_t *desc, uint8_t instance, con
   switch (PARAM_GROUP(desc->id))
   {
     case PG_PD:   return write_pd(PARAM_ITEM(desc->id), instance, value);
+    case PG_PDLIB: return write_pdlib(PARAM_ITEM(desc->id), instance, value);
     case PG_USBA: return write_usba(PARAM_ITEM(desc->id), instance, value);
     case PG_CAN:  return write_can(PARAM_ITEM(desc->id), value);
     case PG_NET:
@@ -1598,6 +1902,13 @@ param_status_t param_table_write(const param_desc_t *desc, uint8_t instance, con
         calibration_restore_factory();
         settings_save_now();
         s_reboot_requested = true;
+      }
+      return PARAM_OK;
+
+    case PARAM_ID(PG_SYS, 31U):
+      if (on)
+      {
+        health_history_clear();
       }
       return PARAM_OK;
 

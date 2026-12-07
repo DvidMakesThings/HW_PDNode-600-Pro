@@ -125,6 +125,8 @@ Defaults of a new or factory-reset unit: PD ports enabled with the factory confi
 
 The state of a port after a start follows `pd.startup` / `usba.startup` (off, on, or the state it had when it was last switched). A port in the mode "stored profile" gets its power profile written again by the power task after every start of its controller.
 
+The power task writes the connection and the contract of every PD port to the event log when they change: "PD port 2: device connected", "PD port 2: contract PDO2 fixed 9.00 V 3.00 A 27.00 W" (for a PPS object without the voltage, which the controller does not report), "PD port 2: contract ended" when the device stays connected without a contract, and "PD port 2: device removed". The values are the contract the controller reports, not measurements.
+
 ## 6. Configuration
 
 `firmware/CONFIG.h` is the only configuration file:

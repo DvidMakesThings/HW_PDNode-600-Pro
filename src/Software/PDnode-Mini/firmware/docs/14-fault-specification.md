@@ -18,7 +18,7 @@ Every detected condition is one **health flag**. The set of flags is a single 32
 
 A flag follows the condition: it is set while the condition is present and cleared when it is gone, unless the table says "until restart". Flags are not latched and need no acknowledgement.
 
-History since the start, kept in RAM and readable on every interface:
+History since the start, kept in RAM and readable on every interface. `sys.clear_fault_history` (button Clear history on the Diagnostics page) clears it; a flag that is set at that moment keeps its cause and setting time and counts once:
 
 | Parameter | Content |
 |---|---|
@@ -27,6 +27,22 @@ History since the start, kept in RAM and readable on every interface:
 | `sys.fault_count.<n>` | Number of times the flag was set |
 | `sys.fault_set_time.<n>` | Uptime of the last setting; not available while the flag was never set |
 | `sys.fault_clear_time.<n>` | Uptime of the last clearing; not available while the flag was never set or is set |
+| `sys.fault_detail.<n>` | Cause recorded while the flag was set the last time; kept after it is cleared; empty when the flag has no recorded cause. Not in the SNMP MIB |
+
+Recorded causes (at most 47 characters; ports are named PD-Port1.., USBA-Port1..):
+
+| Flag | Cause text |
+|---|---|
+| `vin_under`, `vin_over` | Supply voltage and the limit, for example "input 15.42 V, limit 16.00 V" |
+| `pd_comm` | Ports whose controller does not answer: "PD-Port2 no answer" |
+| `pd_fault` | Per port, from the bits read with STATUS1.FAULT: "pin shorted to supply" (SHORT_VBATT), "FAULT while hot" (NTC event or warning 2), "FAULT, CC limit seen" (CC_CV), otherwise "FAULT, no cause bit"; "off after a fault" while the output is held off without a cause read. FAULT itself does not tell over-current from over-temperature or a short; the registers and the phase are in `pd.fault_registers` and `pd.fault_phase` |
+| `pd_profile` | Per port: "profile not written" or "protection not written" |
+| `usba_fault` | Per port: "overload, power switch fault", or "off after a fault" while the output is held off |
+| `usba_limit` | Per port: the first violated limit, for example "USBA-Port1 current above limit" |
+| `settings` | "no valid settings stored, defaults in use" or "settings could not be written to the EEPROM" |
+| `task_stalled` | Name of the task |
+
+The web interface shows the cause together with the meaning of the flag on the Diagnostics page, Fault history.
 
 Further counters: `pd.fault_events.<n>`, `usba.fault_events.<n>`, `usba.limit_events.<n>`, `sys.i2c_errors`, `sys.smbus_errors`, the CAN error, recovery and frame counters, and the event log.
 
@@ -53,7 +69,7 @@ Further counters: `pd.fault_events.<n>`, `usba.fault_events.<n>`, `usba.limit_ev
 | 16 | 0x10000 | `pd_profile` | The stored power profile of a port in the mode "stored profile" could not be written to its controller | pd_ports | every 250 ms; the write is repeated every 5 s | fault |
 | 17 | 0x20000 | `eeprom` | AT24C256C does not answer in two checks in a row | power task | every 10 s | - |
 | 18 | 0x40000 | `phy` | The Ethernet PHY does not answer on the management interface (MDIO) | port/mx_phy1 | at start-up and whenever the link state is read | - |
-| 19 | 0x80000 | `usba_limit` | A monitoring limit of an enabled rear USB-A port is violated (PAC1720 limit status) | usba_ports | every 250 ms | fault |
+| 19 | 0x80000 | `usba_limit` | A warning limit of a rear USB-A port that has been on for 1 s (`CFG_USBA_LIMIT_SETTLE_MS`) is violated: reported voltage or current magnitude outside the limits of the kinds enabled in `usba.alert_enable` | usba_ports | every 250 ms | fault |
 
 Thresholds and periods: `CFG_VIN_UNDERVOLTAGE_MV`, `CFG_VIN_OVERVOLTAGE_MV`, `CFG_PD_CONTROLLER_START_MS`, `CFG_PD_HW_RETRY_MS`, `CFG_PD_PROFILE_RETRY_MS`, `CFG_PERIPH_CHECK_PERIOD_MS`, `CFG_USBA_MONITOR_RETRY_MS` in `CONFIG.h`. The bit values are part of the external interfaces and do not change between firmware versions. The status broadcast on CAN carries the bits 0 to 15; the bits 16 to 19 are read with a GET of `sys.health`.
 
@@ -64,7 +80,7 @@ Thresholds and periods: `CFG_VIN_UNDERVOLTAGE_MV`, `CFG_VIN_OVERVOLTAGE_MV`, `CF
 | `pgood_low` | Reported only | Clears when the rails are good again |
 | `vin_under`, `vin_over` | Reported only. The MPQ4242-0001 controllers switch their outputs off by their own input over-voltage protection between 21.4 V and 23.4 V (typical 22.4 V) and resume about 2 V lower; the limit of 21.0 V lies below the lowest trip voltage | Clears when the voltage is inside the limits |
 | `pd_comm` | The values the controller reports are not available (`pd.comm_ok` = 0, "not available" on the web page); the enable output keeps its state | Clears when the controller answers again. `pd.restart` restarts a controller through its enable input |
-| `pd_fault` | Counted in `pd.fault_events`. The controller protects the port itself (over-current, over-temperature, short of a connector pin to the supply). The firmware switches the enable output of the port off and handles the fault as configured (section 3.1). The flag stays set while the port is off because of the fault | Manual: `pd.fault_clear`, or switching the port off and on. Automatic: after the retry delay |
+| `pd_fault` | Counted in `pd.fault_events`. The controller protects the port itself (over-current, over-temperature, short of a connector pin to the supply). The firmware records the status registers and the phase of the connection (`pd.fault_registers`, `pd.fault_phase`), switches the enable output of the port off once `CFG_PD_FAULT_CONFIRM_POLLS` polls in a row (default 1) read the fault, and handles the fault as configured (section 3.1). The flag stays set while the port is off because of the fault | Manual: `pd.fault_clear`, or switching the port off and on. Automatic: after the retry delay |
 | `usba_fault` | Counted in `usba.fault_events`. The AP22653 limits or switches off the port itself. The firmware switches the enable output of the port off and handles the fault as configured (section 3.1) | Manual: `usba.fault_clear`, or switching the port off and on. Automatic: after the retry delay |
 | `usb_host_fault` | Reported only; the front port switch protects itself | Clears when the fault signal is released |
 | `expander` | PD ports cannot be switched or read; PD polling is stopped | The firmware resets the I2C switch and starts both devices again every 5 s; the flag clears when they answer and the enable outputs are set again |

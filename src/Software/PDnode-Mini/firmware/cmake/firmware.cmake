@@ -148,7 +148,8 @@ target_include_directories(${CMAKE_PROJECT_NAME} PUBLIC
 # browser keeps them until they change. Done with CMake commands only, so the
 # build needs no further tool.
 # ------------------------------------------------------------------------------
-set(_pdnm_web_files index.html app.css app.js dashboard.js ports.js system.js maintenance.js diagnostics.js)
+set(_pdnm_web_files index.html app.css app.js dashboard.js ports.js system.js maintenance.js diagnostics.js
+    advanced.js)
 set(_pdnm_web_out ${CMAKE_BINARY_DIR}/pdnm_generated)
 set(_pdnm_web_all "")
 foreach(_file IN LISTS _pdnm_web_files)

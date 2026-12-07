@@ -6,6 +6,8 @@
 #include "usba_ports.h"
 
 #include <stddef.h>
+#include <stdio.h>
+#include <string.h>
 
 #include "CONFIG.h"
 #include "bsp_gpio.h"
@@ -45,6 +47,9 @@ static uint8_t s_monitor_misses;
 static uint32_t s_retry_ms;
 /** Limit status registers 04h and 05h as read by the last pass. */
 static uint8_t s_limit_raw[2];
+/** bsp_millis() of the last pass in which the port was off; the limits are
+ *  evaluated CFG_USBA_LIMIT_SETTLE_MS after the port was switched on. */
+static uint32_t s_on_since_ms[CFG_USBA_PORT_COUNT];
 /** Mutex protecting the data above, statically allocated. */
 static StaticSemaphore_t s_mutex_storage;
 static SemaphoreHandle_t s_mutex;
@@ -244,10 +249,95 @@ static void recovery_step(uint8_t index, bool enabled, bool fault)
 }
 
 /**
+ * @brief  Append the cause of one port to a health flag cause text, for
+ *         example "USBA-Port1 current above limit".
+ * @param  text   Cause text of HEALTH_DETAIL_MAX bytes; extended, cut when full.
+ * @param  index  Port index.
+ * @param  cause  Cause of the port.
+ * @return None
+ */
+static void detail_append(char *text, uint8_t index, const char *cause)
+{
+  size_t used = strlen(text);
+
+  if (used < (HEALTH_DETAIL_MAX - 1U))
+  {
+    (void)snprintf(&text[used], HEALTH_DETAIL_MAX - used, "%sUSBA-Port%u %s", (used > 0U) ? "; " : "",
+                   (unsigned)(index + 1U), cause);
+  }
+}
+
+/**
+ * @brief  Text of the first violated limit of a port.
+ * @param  status  PAC1720_LIMIT_x bits of the port, not 0.
+ * @return Constant text.
+ */
+static const char *limit_cause(uint8_t status)
+{
+  if ((status & PAC1720_LIMIT_CURRENT_HIGH) != 0U)
+  {
+    return "current above limit";
+  }
+  if ((status & PAC1720_LIMIT_CURRENT_LOW) != 0U)
+  {
+    return "current below limit";
+  }
+  if ((status & PAC1720_LIMIT_VOLTAGE_HIGH) != 0U)
+  {
+    return "voltage above limit";
+  }
+  return "voltage below limit";
+}
+
+/**
+ * @brief  Compare the reported values of a port with its warning limits.
+ *         The values are the ones the interfaces report: calibrated voltage
+ *         and corrected current magnitude, so a lower current limit of 0 is
+ *         never undershot by the measurement offset.
+ * @param  index        Port index.
+ * @param  measurement  Reported voltage and current of the port.
+ * @return PAC1720_LIMIT_x bits of the violated limits whose kind is enabled
+ *         in settings_t::usba_alert_enable.
+ */
+static uint8_t limit_check(uint8_t index, const pac1720_measurement_t *measurement)
+{
+  const settings_t *settings = settings_lock();
+  uint8_t kinds = settings->usba_alert_enable[index];
+  uint8_t status = 0U;
+
+  if ((kinds & 0x01U) != 0U)
+  {
+    if (measurement->voltage_mv > settings->usba_voltage_high_mv[index])
+    {
+      status |= PAC1720_LIMIT_VOLTAGE_HIGH;
+    }
+    if (measurement->voltage_mv < settings->usba_voltage_low_mv[index])
+    {
+      status |= PAC1720_LIMIT_VOLTAGE_LOW;
+    }
+  }
+  if ((kinds & 0x02U) != 0U)
+  {
+    if (measurement->current_ma > settings->usba_current_high_ma[index])
+    {
+      status |= PAC1720_LIMIT_CURRENT_HIGH;
+    }
+    if (measurement->current_ma < settings->usba_current_low_ma[index])
+    {
+      status |= PAC1720_LIMIT_CURRENT_LOW;
+    }
+  }
+  settings_unlock(false);
+  return status;
+}
+
+/**
  * @brief  One pass over both ports: read the fault inputs, keep the monitor
- *         configured, read measurements and limit status, try to contact a
- *         missing PAC1720 again, and update the health flags. Called
- *         periodically from the power task.
+ *         configured, read measurements, check the warning limits of the
+ *         ports that have been on for CFG_USBA_LIMIT_SETTLE_MS, keep the
+ *         limit status registers of the monitor for the register read-out,
+ *         try to contact a missing PAC1720 again, and update the health
+ *         flags. Called periodically from the power task.
  * @param  None
  * @return None
  */
@@ -258,6 +348,8 @@ void usba_ports_poll(void)
   bool limits_ok;
   bool any_fault = false;
   bool any_limit = false;
+  char fault_text[HEALTH_DETAIL_MAX] = "";
+  char limit_text[HEALTH_DETAIL_MAX] = "";
 
   if (!s_monitor_ok)
   {
@@ -326,6 +418,12 @@ void usba_ports_poll(void)
         measurement.current_ma += CFG_PAC_CURRENT_OFFSET_MA;
         measurement.current_ma = calibration_apply((cal_channel_t)((uint32_t)CAL_USBA1_CURRENT + (2U * i)),
                                                    measurement.current_ma);
+        /* Reported as a magnitude: the sign only reflects the orientation
+           of the sense lines. */
+        if (measurement.current_ma < 0)
+        {
+          measurement.current_ma = -measurement.current_ma;
+        }
       }
       else
       {
@@ -333,9 +431,30 @@ void usba_ports_poll(void)
       }
     }
     recovery_step(i, enabled, fault);
-    limit_status = limits_ok ? limits[i] : 0U;
+    if (!enabled)
+    {
+      s_on_since_ms[i] = bsp_millis();
+    }
+    limit_status = (meas_ok && enabled && ((bsp_millis() - s_on_since_ms[i]) >= CFG_USBA_LIMIT_SETTLE_MS))
+                   ? limit_check(i, &measurement) : 0U;
     any_fault = any_fault || (enabled && (fault || (s_recovery[i].state != (uint8_t)FAULT_RECOVERY_IDLE)));
     any_limit = any_limit || (enabled && (limit_status != 0U));
+    if (enabled && fault)
+    {
+      detail_append(fault_text, i, "overload, power switch fault");
+    }
+    else if (enabled && (s_recovery[i].state != (uint8_t)FAULT_RECOVERY_IDLE))
+    {
+      detail_append(fault_text, i, "off after a fault");
+    }
+    else
+    {
+      /* No fault on this port. */
+    }
+    if (enabled && (limit_status != 0U))
+    {
+      detail_append(limit_text, i, limit_cause(limit_status));
+    }
 
     (void)xSemaphoreTake(s_mutex, portMAX_DELAY);
     if (fault && !s_ports[i].fault)
@@ -374,6 +493,14 @@ void usba_ports_poll(void)
   (void)xSemaphoreGive(s_mutex);
 
   health_set(HEALTH_POWER_MONITOR, !s_monitor_ok);
+  if (any_fault)
+  {
+    health_set_detail(HEALTH_USBA_FAULT, fault_text);
+  }
+  if (any_limit)
+  {
+    health_set_detail(HEALTH_USBA_LIMIT, limit_text);
+  }
   health_set(HEALTH_USBA_FAULT, any_fault);
   health_set(HEALTH_USBA_LIMIT, any_limit);
 }
@@ -467,8 +594,32 @@ bool usba_ports_fault_clear(uint8_t port)
 }
 
 /**
+ * @brief  Convert a current limit of the settings into the limit the PAC1720
+ *         compares with: the monitor sees the uncorrected reading, which is
+ *         CFG_PAC_CURRENT_OFFSET_MA below the reported current, so the limit
+ *         is shifted the same way and kept inside the limit register range of
+ *         the selected sense range.
+ * @param  limit_ma  Limit for the reported current in mA.
+ * @param  range     Sense range code of the port.
+ * @return Limit for the uncorrected reading in mA.
+ */
+static int32_t raw_current_limit(int32_t limit_ma, uint8_t range)
+{
+  int32_t raw = limit_ma - CFG_PAC_CURRENT_OFFSET_MA;
+  int32_t top = pac1720_current_limit_ma(127, range, CFG_PAC_SHUNT_UOHM);
+  int32_t bottom = pac1720_current_limit_ma(-128, range, CFG_PAC_SHUNT_UOHM);
+
+  if (raw > top)
+  {
+    return top;
+  }
+  return (raw < bottom) ? bottom : raw;
+}
+
+/**
  * @brief  Build the PAC1720 channel configuration of a port from the
- *         settings.
+ *         settings. The current limits are converted for the uncorrected
+ *         reading the monitor compares with, see raw_current_limit().
  * @param  settings  Configuration to read.
  * @param  port      Port number 1..usba_ports_count().
  * @param  config    Receives the channel configuration.
@@ -492,8 +643,8 @@ bool usba_ports_config_from_settings(const settings_t *settings, uint8_t port, p
   config->alert_current = (settings->usba_alert_enable[index] & 0x02U) != 0U;
   config->voltage_high_mv = settings->usba_voltage_high_mv[index];
   config->voltage_low_mv = settings->usba_voltage_low_mv[index];
-  config->current_high_ma = settings->usba_current_high_ma[index];
-  config->current_low_ma = settings->usba_current_low_ma[index];
+  config->current_high_ma = (int16_t)raw_current_limit(settings->usba_current_high_ma[index], config->current_range);
+  config->current_low_ma = (int16_t)raw_current_limit(settings->usba_current_low_ma[index], config->current_range);
   return true;
 }
 

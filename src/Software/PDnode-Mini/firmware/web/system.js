@@ -1,14 +1,14 @@
 /**
  * @file   system.js
- * @brief  System settings page of the PDNode-Mini web interface: label and identification of the unit, network,
- *         CAN, the automation interfaces (SNMP, Prometheus), the password protection and the device actions
- *         (store settings, restart, factory reset).
+ * @brief  Settings page of the PDNode-Mini web interface in two columns: unit (label, identification, password
+ *         protection) and SNMP with the Prometheus endpoint on the left, network and CAN on the right. A bar at the
+ *         bottom of the window holds the device actions: save settings, restart, factory reset.
  */
 'use strict';
 
 /** Parameters the page shows. */
 const SYS_LISTS = ['sys.label,fw_version,hw_version,serial,uptime',
-  'net.dhcp,ip,mask,gateway,dns,hostname,mdns,metrics,active_ip,mac',
+  'net.dhcp,ip,mask,gateway,hostname,mdns,metrics,active_ip,mac',
   'can.node_id,tx_fd,tx_brs,status_period,nominal_bitrate,data_bitrate,active_*,bitrate_fallback',
   'snmp.enable,community_ro,community_rw', 'auth.enabled,password_set'];
 /** Read-only rows of the page: [id of the value element, label]. */
@@ -93,11 +93,25 @@ function sysInfoHtml(label, id) {
  * @return None
  */
 function sysBuild(root) {
-  root.innerHTML = '<div class="grid two">' +
-    cardHtml('Unit', sysRowHtml('Label', 'sys.label') + SYS_INFO.map(row => sysInfoHtml(row[1], row[0])).join('')) +
-    cardHtml('Network', sysRowHtml('Address by DHCP', 'net.dhcp') + sysRowHtml('Static address', 'net.ip') +
-      sysRowHtml('Netmask', 'net.mask') + sysRowHtml('Gateway', 'net.gateway') + sysRowHtml('DNS server', 'net.dns') +
-      sysRowHtml('Host name', 'net.hostname') + sysRowHtml('Announce the host name (mDNS)', 'net.mdns') +
+  root.innerHTML = '<div class="cols"><div class="col">' +
+    cardHtml('Unit', sysRowHtml('Label', 'sys.label') + SYS_INFO.map(row => sysInfoHtml(row[1], row[0])).join('') +
+      groupHtml('Password protection') +
+      '<div class="row"><span>Require a login for this web interface</span><div class="sw" id="aSw"></div></div>' +
+      '<div class="row"><span>Password</span><span class="pill" id="aSet">-</span></div>' +
+      '<div class="row"><span>Current password</span><input type="password" id="aCur" ' +
+      'autocomplete="current-password"></div><div class="row"><span>New password (8 to 63 characters)</span>' +
+      '<input type="password" id="aNew" autocomplete="new-password"></div><div class="row"><span>Repeat new ' +
+      'password</span><input type="password" id="aRep" autocomplete="new-password"></div><div class="btns">' +
+      '<button class="btn pri" id="aSave">Set password</button></div><div class="hint" style="margin-top:10px">' +
+      'A forgotten password can be replaced on the USB command line. /metrics accepts the same password with ' +
+      'HTTP Basic authentication.</div>') +
+    cardHtml('SNMP and metrics', sysRowHtml('SNMP agent', 'snmp.enable') +
+      sysRowHtml('Read community', 'snmp.community_ro') + sysRowHtml('Write community', 'snmp.community_rw') +
+      sysRowHtml('Prometheus metrics (/metrics)', 'net.metrics')) + '</div><div class="col">' +
+    cardHtml('Network', sysRowHtml('Get the address automatically (DHCP)', 'net.dhcp') +
+      sysRowHtml('IP address', 'net.ip') + sysRowHtml('Subnet mask', 'net.mask') +
+      sysRowHtml('Gateway', 'net.gateway') + sysRowHtml('Host name', 'net.hostname') +
+      sysRowHtml('Reachable as &lt;host name&gt;.local', 'net.mdns') +
       sysInfoHtml('Address in use', 'syIp') + sysInfoHtml('MAC address', 'syMac') +
       '<div class="hint" style="margin-top:10px">Address settings, host name and mDNS are used after a restart.' +
       '</div>') +
@@ -109,26 +123,13 @@ function sysBuild(root) {
       sysInfoHtml('Bit rates in use (nominal / data)', 'syCan') +
       '<div class="hint" style="margin-top:10px">Bit rate 0 selects the default (500 kbit/s, data 2 Mbit/s). ' +
       'A changed bit rate is used after a restart. Connector supply and termination are switched on the ' +
-      'dashboard.</div>') +
-    cardHtml('Automation interfaces', sysRowHtml('SNMP agent', 'snmp.enable') +
-      sysRowHtml('SNMP read community', 'snmp.community_ro') +
-      sysRowHtml('SNMP write community', 'snmp.community_rw') +
-      sysRowHtml('Prometheus metrics (/metrics)', 'net.metrics')) +
-    cardHtml('Password protection', '<div class="row"><span>Require a login for this web interface</span>' +
-      '<div class="sw" id="aSw"></div></div><div class="row"><span>Password</span><span class="pill" id="aSet">-' +
-      '</span></div><div class="row"><span>Current password</span><input type="password" id="aCur" ' +
-      'autocomplete="current-password"></div><div class="row"><span>New password (8 to 63 characters)</span>' +
-      '<input type="password" id="aNew" autocomplete="new-password"></div><div class="row"><span>Repeat new ' +
-      'password</span><input type="password" id="aRep" autocomplete="new-password"></div><div class="btns">' +
-      '<button class="btn pri" id="aSave">Set password</button></div><div class="hint" style="margin-top:10px">' +
-      'A forgotten password can be replaced on the USB command line. /metrics accepts the same password with ' +
-      'HTTP Basic authentication.</div>') +
-    cardHtml('Device', '<div class="hint">Changes are stored automatically after a short delay.</div>' +
-      '<div class="btns"><button class="btn" data-act="sys.save">Store settings now</button>' +
-      '<button class="btn" data-act="sys.reboot" data-confirm="Restart the device? The outputs keep the state ' +
-      'configured for a start.">Restart</button><button class="btn danger" data-act="sys.factory_reset" ' +
-      'data-confirm="Restore the factory settings and restart? Serial number, factory calibration and the ' +
-      'password are kept.">Factory reset</button></div>') + '</div>';
+      'Outputs page.</div>') + '</div></div>' +
+    '<div class="actionbar"><span class="hint">Changes are stored automatically after a short delay.</span>' +
+    '<button class="btn ok" data-act="sys.save">Save settings</button>' +
+    '<button class="btn" data-act="sys.reboot" data-confirm="Restart the device? The outputs keep the state ' +
+    'configured for power-up.">Restart</button><button class="btn danger" data-act="sys.factory_reset" ' +
+    'data-confirm="Restore the factory settings and restart? Serial number, factory calibration and the ' +
+    'password are kept.">Factory reset</button></div>';
   byId('aSave').onclick = savePassword;
 }
 

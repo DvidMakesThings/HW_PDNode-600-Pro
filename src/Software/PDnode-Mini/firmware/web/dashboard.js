@@ -1,49 +1,77 @@
 /**
  * @file   dashboard.js
- * @brief  Dashboard page of the PDNode-Mini web interface: supply input, status, the USB-C and USB-A outputs with
- *         their switches and large voltage, current and power values, and the state and switches of the CAN and
- *         USB interfaces. Measured values and the values of a negotiated contract are shown apart; a value that
- *         is not available is shown as "--" and never as 0.
+ * @brief  Outputs page of the PDNode-Mini web interface: a box with the supply input, the faults and the network on
+ *         top, the PD ports two by two, the USB-A ports side by side, and the CAN and USB interfaces at the bottom.
+ *         Measured values and the values of a negotiated contract are shown apart; a value that is not available
+ *         is shown as "--" and never as 0. Currents are shown as magnitudes.
  */
 'use strict';
 
-/** Parameters the dashboard shows. */
-const DASH_LISTS = ['in.voltage,current,power,pgood', 'net.link,active_ip,speed,hostname',
-  'pd.name,enable,present,comm_ok,attached,pps,pdo,measured_*,contract_*,current_limit,mismatch,temp_warning,' +
+/** Parameters the page shows. */
+const DASH_LISTS = ['in.voltage,current,power,pgood', 'net.link,active_ip,speed',
+  'pd.name,enable,present,comm_ok,attached,pdo,pps,measured_*,contract_*,current_limit,mismatch,temp_warning,' +
   'profile_state,fault,fault_state',
   'usba.name,enable,voltage,current,power,fault,fault_state,limit_status,monitor_ok',
-  'can.supply*,termination*,current,power,bus_off,error_*,peer', 'usb.role,stick,front_fault'];
+  'can.supply,termination,bus_off,error_passive,error_warning,peer', 'usb.role,stick,front_fault'];
 /** Texts of the USB roles in usb.role. */
 const DASH_USB_ROLES = ['inactive', 'management port', 'front port'];
 
 /**
- * @brief  Build the HTML of one large value with its unit.
- * @param  id    Id of the element that shows the number.
- * @param  unit  Unit text.
+ * @brief  Build the HTML of one value box: caption, number and unit.
+ * @param  caption  Caption above the number.
+ * @param  id       Id of the element that shows the number.
+ * @param  unit     Unit text.
  * @return HTML text.
  */
-function dashReadoutHtml(id, unit) {
-  return '<div><span class="num" id="' + id + '">--</span><span class="unit">' + unit + '</span></div>';
+function dashReadoutHtml(caption, id, unit) {
+  return '<div><span class="cap">' + caption + '</span><span class="val"><span class="num" id="' + id +
+    '">--</span><span class="unit">' + unit + '</span></span></div>';
 }
 
 /**
- * @brief  Build the HTML of the card of one output: status dot, name, switch, voltage, current and power, a state
- *         line and status labels. The ids of the elements are the kind, the port number and D, N, S, V, A, W, H
- *         or T.
- * @param  kind    'dpd' for a USB-C output, 'dua' for a USB-A output.
+ * @brief  Build the HTML of one row of value boxes: voltage, current and power.
+ * @param  id  Prefix of the ids of the numbers; V, A and W are appended.
+ * @return HTML text.
+ */
+function dashValuesHtml(id) {
+  return '<div class="readout">' + dashReadoutHtml('Voltage', id + 'V', 'V') + dashReadoutHtml('Current', id + 'A',
+    'A') + dashReadoutHtml('Power', id + 'W', 'W') + '</div>';
+}
+
+/**
+ * @brief  Build the HTML of the card of one port: status dot, port name and the name the user gave it, switch,
+ *         measured voltage, current and power, for a PD port also the negotiated contract, a state line and status
+ *         labels. The ids of the elements are the kind, the port number and D, N, S, V, A, W, H or T; the contract
+ *         row of a PD port uses C (its heading), CV, CA and CW.
+ * @param  kind    'pd' or 'usba'.
  * @param  number  Port number, starting at 1.
  * @return HTML text of the card.
  */
 function dashOutputHtml(kind, number) {
-  const id = kind + number;
-  return '<div class="card"><div class="phead"><span class="dot" id="' + id + 'D"></span><span class="pname" id="' +
-    id + 'N"></span><div class="sw" id="' + id + 'S"></div></div><div class="readout">' +
-    dashReadoutHtml(id + 'V', 'V') + dashReadoutHtml(id + 'A', 'A') + dashReadoutHtml(id + 'W', 'W') +
-    '</div><div class="hint" id="' + id + 'H"></div><div class="tags" id="' + id + 'T"></div></div>';
+  const id = 'd' + kind + number;
+  const contract = kind == 'pd' ? '<div class="rohead"><span>Negotiated contract</span><span id="' + id +
+    'C">-</span></div>' + dashValuesHtml(id + 'C') : '';
+  return '<div class="card"><div class="phead"><span class="dot" id="' + id + 'D"></span><div class="pname">' +
+    portLabel(kind, number) + '<span class="alias" id="' + id + 'N"></span></div><div class="sw" id="' + id +
+    'S"></div></div>' + (kind == 'pd' ? '<div class="rohead"><span>Measured</span></div>' : '') +
+    dashValuesHtml(id) + contract + '<div class="hint" id="' + id + 'H"></div><div class="tags" id="' + id +
+    'T"></div></div>';
 }
 
 /**
- * @brief  Create the elements of the dashboard.
+ * @brief  Build the HTML of a small row with a label and a value element.
+ * @param  label  Label.
+ * @param  id     Id of the value element.
+ * @param  pill   true shows the value as a status label.
+ * @return HTML text.
+ */
+function dashRowHtml(label, id, pill) {
+  return '<div class="row"><span>' + label + '</span><span class="' + (pill ? 'pill' : 'mono') + '" id="' + id +
+    '">-</span></div>';
+}
+
+/**
+ * @brief  Create the elements of the page.
  * @param  root  Element of the page.
  * @return None
  */
@@ -51,40 +79,35 @@ function dashBuild(root) {
   let pd = '';
   let usba = '';
   for (let number = 1; number <= params['pd.count']; number++) {
-    pd += dashOutputHtml('dpd', number);
+    pd += dashOutputHtml('pd', number);
   }
   for (let number = 1; number <= params['usba.count']; number++) {
-    usba += dashOutputHtml('dua', number);
+    usba += dashOutputHtml('usba', number);
   }
-  root.innerHTML = '<div class="grid tiles"><div class="card"><div class="label"><span class="dot" id="dInD"></span>' +
-    'Supply input</div><div class="readout main">' + dashReadoutHtml('dInV', 'V') + dashReadoutHtml('dInA', 'A') +
-    dashReadoutHtml('dInW', 'W') + '</div><div class="hint" id="dInH"></div></div>' +
-    '<div class="card"><div class="label"><span class="dot" id="dSysD"></span>Status</div>' +
-    '<div class="value" id="dSysV">-</div><div class="hint" id="dSysH"></div>' +
-    '<div class="row" style="margin-top:8px"><span>Network address</span><span class="mono" id="dNetA">-</span></div>' +
-    '<div class="row"><span>Network link</span><span class="pill" id="dNetL">-</span></div></div></div>' +
-    '<div class="sec"><h2>USB-C outputs</h2></div><div class="note">Voltage is measured at the output. Current ' +
-    'and power of a USB-C output are not measured on this hardware revision; the negotiated contract is shown ' +
-    'below the values and is not a measurement.</div><div class="grid ports">' + pd + '</div>' +
-    '<div class="sec"><h2>USB-A outputs</h2></div><div class="grid ports">' + usba + '</div>' +
+  root.innerHTML = '<div class="card"><div class="unitbar">' +
+    '<div><div class="label"><span class="dot" id="dInD"></span>Supply input</div>' +
+    '<div class="mono strong" id="dInV">-</div><div class="hint" id="dInH"></div></div>' +
+    '<div><div class="label"><span class="dot" id="dSysD"></span>Faults</div>' +
+    '<div class="strong" id="dSysV">-</div><div class="hint" id="dSysH"></div></div>' +
+    '<div><div class="label">Network</div>' + dashRowHtml('Address', 'dNetA') + dashRowHtml('Link', 'dNetL', true) +
+    '</div></div></div>' +
+    '<div class="sec"><h2>PD ports</h2><span class="hint">Current and power of the PD ports are not measured on this ' +
+    'hardware revision; the contract row shows what the port controller negotiated with the device.</span></div>' +
+    '<div class="grid two">' + pd + '</div>' +
+    '<div class="sec"><h2>USB-A ports</h2></div><div class="grid two">' + usba + '</div>' +
     '<div class="sec"><h2>Interfaces</h2></div><div class="grid two">' +
-    cardHtml('CAN', '<div class="row"><span>Bus</span><span class="pill" id="dCanB">-</span></div>' +
-      '<div class="row"><span>Device on the bus</span><span class="pill" id="dCanP">-</span></div>' +
-      switchRowHtml('Connector supply', 'can.supply') +
-      '<div class="row"><span>Connector supply output</span><span class="mono" id="dCanS">-</span></div>' +
-      switchRowHtml('Termination 120 &Omega;', 'can.termination') +
-      '<div class="row"><span>Termination</span><span class="pill" id="dCanT">-</span></div>') +
-    cardHtml('USB', '<div class="row"><span>Active port</span><span class="pill" id="dUsbR">-</span></div>' +
-      '<div class="row"><span>Memory stick</span><span class="pill" id="dUsbS">-</span></div>' +
-      '<div class="row"><span>Front port supply</span><span class="pill" id="dUsbF">-</span></div>') + '</div>';
+    cardHtml('CAN', dashRowHtml('Bus', 'dCanB', true) + switchRowHtml('Connector supply', 'can.supply') +
+      switchRowHtml('Termination 120 &Omega;', 'can.termination')) +
+    cardHtml('USB', dashRowHtml('Active port', 'dUsbR', true) + dashRowHtml('Memory stick', 'dUsbS', true) +
+      dashRowHtml('Front port', 'dUsbF', true)) + '</div>';
 }
 
 /**
- * @brief  Show the supply input and the status tile.
+ * @brief  Show the supply input, the faults and the network.
  * @param  None
  * @return None
  */
-function dashRenderSystem() {
+function dashRenderUnit() {
   const health = params['sys.health'];
   const faults = HEALTH.filter((text, bit) => health & (1 << bit));
   const measured = !(health & HEALTH_ADC);
@@ -95,13 +118,13 @@ function dashRenderSystem() {
     input = 'Internal supply rail low';
   }
   setDot(byId('dInD'), params['in.pgood'] && measured ? 'good' : 'bad');
-  byId('dInV').textContent = formatNumber(params['in.voltage'], 2);
-  byId('dInA').textContent = formatNumber(params['in.current'], 2);
-  byId('dInW').textContent = formatNumber(params['in.power'], 1);
+  byId('dInV').textContent = formatOrDash(params['in.voltage'], formatVolt) + '  ' +
+    formatOrDash(params['in.current'], formatAmp) + '  ' + formatOrDash(params['in.power'], formatWatt);
   byId('dInH').textContent = input;
   setDot(byId('dSysD'), faults.length ? 'bad' : 'good');
-  byId('dSysV').textContent = faults.length ? faults.length + (faults.length > 1 ? ' faults' : ' fault') : 'Normal';
-  byId('dSysH').textContent = faults.length ? faults.join(', ') : 'No active faults';
+  byId('dSysV').textContent = faults.length ? faults.length + (faults.length > 1 ? ' active faults' : ' active fault') :
+    'None';
+  byId('dSysH').textContent = faults.length ? faults.join(', ') + '. Details: Diagnostics, Fault history.' : '';
   byId('dNetA').textContent = params['net.active_ip'] || '-';
   setPill(byId('dNetL'), params['net.link'] ? params['net.speed'] + ' Mbit/s' : 'no link',
     params['net.link'] ? 'good' : 'warn');
@@ -122,99 +145,107 @@ function dashFaultTags(tags, state) {
 }
 
 /**
- * @brief  Show one USB-C output: name, switch, measured voltage, measured current and power, the state with the
- *         negotiated contract, and the status labels.
+ * @brief  Show the values of the common elements of a port card.
+ * @param  kind     'pd' or 'usba'.
+ * @param  number   Port number, starting at 1.
+ * @param  values   [voltage, current, power] in mV, mA and mW; null when not available.
+ * @param  state    Text of the state line.
+ * @param  tags     Status labels, see setTags().
+ * @param  dot      Colour of the status dot; red when a label is red.
+ * @return None
+ */
+function dashRenderCard(kind, number, values, state, tags, dot) {
+  const id = 'd' + kind + number;
+  const enabled = params[kind + '.enable'][number - 1];
+  setDot(byId(id + 'D'), tags.some(tag => tag[1] == 'bad') ? 'bad' : dot);
+  byId(id + 'N').textContent = portName(kind, number);
+  setSwitch(byId(id + 'S'), enabled, () => toggleParam(kind + '.enable.' + number, enabled));
+  byId(id + 'V').textContent = formatNumber(values[0], 2);
+  byId(id + 'A').textContent = formatNumber(values[1], 2);
+  byId(id + 'W').textContent = formatNumber(values[2], 1);
+  byId(id + 'H').textContent = state;
+  setTags(byId(id + 'T'), tags);
+}
+
+/**
+ * @brief  Show one PD port: measured voltage, current and power, the negotiated contract (object number, type,
+ *         voltage, current and power as the controller reports them), the state and the status labels.
  * @param  number  Port number, starting at 1.
  * @return None
  */
 function dashRenderPd(number) {
-  const index = number - 1;
-  const id = 'dpd' + number;
-  const enabled = params['pd.enable'][index];
-  const value = name => params['pd.' + name][index];
+  const value = name => params['pd.' + name][number - 1];
   let state = 'No device connected';
   let dot = 'good';
   if (!value('present')) {
     state = 'Port not available';
     dot = 'bad';
-  } else if (!enabled) {
+  } else if (!value('enable')) {
     state = 'Off';
     dot = '';
   } else if (!value('comm_ok')) {
     state = 'Port not responding';
     dot = 'warn';
   } else if (value('attached')) {
-    state = 'Device connected. Contract: ' + formatOrDash(value('contract_voltage'), formatVolt) + ', ' +
-      formatOrDash(value('contract_current'), formatAmp) + ', ' + formatOrDash(value('contract_power'), formatWatt);
+    state = 'Device connected';
+  }
+  const id = 'dpd' + number;
+  const object = value('pdo');
+  const agreed = value('enable') && value('attached') && object > 0;
+  byId(id + 'C').textContent = agreed ? 'PDO ' + object + ', ' + (value('pps') ? 'PPS' : 'fixed') : 'none';
+  byId(id + 'CV').textContent = agreed ? formatNumber(value('contract_voltage'), 2) : '--';
+  byId(id + 'CA').textContent = agreed ? formatNumber(value('contract_current'), 2) : '--';
+  byId(id + 'CW').textContent = agreed ? formatNumber(value('contract_power'), 1) : '--';
+  if (agreed && value('pps')) {
+    state += '; a PPS device sets its own voltage, the controller does not report it';
   }
   const tags = [];
-  if (enabled && value('attached')) {
-    tags.push([value('pps') ? 'PPS' : 'fixed profile ' + value('pdo'), 'info']);
-  }
   if (value('current_limit')) {
     tags.push(['current limit', 'warn']);
   }
   if (value('mismatch')) {
-    tags.push(['device asks for more power', 'warn']);
+    tags.push(['device wants more power', 'warn']);
   }
   if (value('temp_warning')) {
-    tags.push(['temperature warning', 'warn']);
+    tags.push(['hot', 'warn']);
   }
   if (value('profile_state') == 3) {
-    tags.push(['power profile not applied', 'bad']);
+    tags.push(['profile not applied', 'bad']);
   }
   if (value('fault')) {
     tags.push(['fault', 'bad']);
   }
   dashFaultTags(tags, value('fault_state'));
-  if (tags.some(tag => tag[1] == 'bad')) {
-    dot = 'bad';
-  }
-  setDot(byId(id + 'D'), dot);
-  byId(id + 'N').textContent = value('name') || ('USB-C ' + number);
-  setSwitch(byId(id + 'S'), enabled, () => toggleParam('pd.enable.' + number, enabled));
-  byId(id + 'V').textContent = formatNumber(value('measured_voltage'), 2);
-  byId(id + 'A').textContent = formatNumber(value('measured_current'), 2);
-  byId(id + 'W').textContent = formatNumber(value('measured_power'), 1);
-  byId(id + 'H').textContent = state;
-  setTags(byId(id + 'T'), tags);
+  dashRenderCard('pd', number, [value('measured_voltage'), value('measured_current'), value('measured_power')],
+    state, tags, dot);
 }
 
 /**
- * @brief  Show one USB-A output: name, switch, measured voltage, current and power, the state and the status
- *         labels.
+ * @brief  Show one USB-A port: measured voltage, current and power, the state and the status labels.
  * @param  number  Port number, starting at 1.
  * @return None
  */
 function dashRenderUsba(number) {
-  const index = number - 1;
-  const id = 'dua' + number;
-  const enabled = params['usba.enable'][index];
+  const value = name => params['usba.' + name][number - 1];
   const tags = [];
-  let state = enabled ? 'On' : 'Off';
+  let state = value('enable') ? 'On' : 'Off';
   if (!params['usba.monitor_ok']) {
-    state += '. Measurement not available';
+    state += ', measurement not available';
   }
-  if (params['usba.fault'][index]) {
+  if (value('fault')) {
     tags.push(['fault', 'bad']);
   }
-  if (params['usba.limit_status'][index]) {
-    tags.push(['limit violated', 'warn']);
+  if (value('limit_status')) {
+    tags.push(['outside warning limits', 'warn']);
   }
-  dashFaultTags(tags, params['usba.fault_state'][index]);
-  setDot(byId(id + 'D'), tags.some(tag => tag[1] == 'bad') ? 'bad' : (enabled ? 'good' : ''));
-  byId(id + 'N').textContent = params['usba.name'][index] || ('USB-A ' + number);
-  setSwitch(byId(id + 'S'), enabled, () => toggleParam('usba.enable.' + number, enabled));
-  byId(id + 'V').textContent = formatNumber(params['usba.voltage'][index], 2);
-  byId(id + 'A').textContent = formatNumber(params['usba.current'][index], 2);
-  byId(id + 'W').textContent = formatNumber(params['usba.power'][index], 1);
-  byId(id + 'H').textContent = state;
-  setTags(byId(id + 'T'), tags);
+  dashFaultTags(tags, value('fault_state'));
+  dashRenderCard('usba', number, [value('voltage'), value('current'), value('power')], state, tags,
+    value('enable') ? 'good' : '');
 }
 
 /**
- * @brief  Show the CAN and USB cards: bus state, detected device, state of the connector supply with its measured
- *         current and power, state of the termination, active USB port, memory stick and front port supply.
+ * @brief  Show the CAN and USB cards: bus state, active USB port, memory stick and front port supply. The switches
+ *         of the CAN card are filled by the core.
  * @param  None
  * @return None
  */
@@ -224,32 +255,29 @@ function dashRenderInterfaces() {
     bus = ['bus-off', 'bad'];
   } else if (params['can.error_passive'] || params['can.error_warning']) {
     bus = ['errors on the bus', 'warn'];
+  } else if (!params['can.peer']) {
+    bus = ['no device', ''];
   }
   setPill(byId('dCanB'), bus[0], bus[1]);
-  setPill(byId('dCanP'), params['can.peer'] ? 'detected' : 'none', params['can.peer'] ? 'good' : '');
-  byId('dCanS').textContent = (params['can.supply_state'] ? 'on' : 'off') + ', ' +
-    formatOrDash(params['can.current'], formatAmp) + ', ' + formatOrDash(params['can.power'], formatWatt);
-  setPill(byId('dCanT'), params['can.termination_state'] ? 'connected' : 'open',
-    params['can.termination_state'] ? 'good' : '');
   setPill(byId('dUsbR'), DASH_USB_ROLES[params['usb.role']] || '-', params['usb.role'] ? 'info' : '');
   setPill(byId('dUsbS'), params['usb.stick'] ? 'connected' : 'none', params['usb.stick'] ? 'good' : '');
-  setPill(byId('dUsbF'), params['usb.front_fault'] ? 'fault' : 'normal', params['usb.front_fault'] ? 'bad' : 'good');
+  setPill(byId('dUsbF'), params['usb.front_fault'] ? 'overload' : 'normal', params['usb.front_fault'] ? 'bad' : 'good');
 }
 
 /**
- * @brief  Show the values of the dashboard.
+ * @brief  Show the values of the page.
  * @param  None
  * @return None
  */
 function dashRender() {
-  dashRenderSystem();
   for (let number = 1; number <= params['pd.count']; number++) {
     dashRenderPd(number);
   }
   for (let number = 1; number <= params['usba.count']; number++) {
     dashRenderUsba(number);
   }
+  dashRenderUnit();
   dashRenderInterfaces();
 }
 
-registerPage('dashboard', { period: 1000, needs: () => DASH_LISTS, build: dashBuild, render: dashRender });
+registerPage('dashboard', { period: 500, needs: () => DASH_LISTS, build: dashBuild, render: dashRender });

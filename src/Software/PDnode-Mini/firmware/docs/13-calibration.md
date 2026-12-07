@@ -22,7 +22,7 @@ The calculation uses 64-bit integer arithmetic. The calibration is applied insid
 |---:|---|---|---|
 | 1 | Supply input voltage | mV | V(PDB_ADC, multiplexer input 12) x 11 |
 | 2 | Supply input current | mA | (V(ADC3_IN5) - V(+1V25_REF)) / (25 x 1 mOhm) |
-| 3 | CAN supply current | mA | (V(ADC3_IN11) - V(+1V25_REF)) / (25 x 10 mOhm) |
+| 3 | CAN supply current | mA | (V(ADC3_IN11) - V(+1V25_REF)) / (25 x 12 mOhm) |
 | 4 | Management USB-C VBUS | mV | V(ADC3_IN9) x (3.3 k + 5.1 k) / 5.1 k |
 | 5 | USB-A port 1 voltage | mV | PAC1720 channel 1 source voltage |
 | 6 | USB-A port 1 current | mA | PAC1720 channel 1 sense voltage / 20 mOhm + 500 mA |
@@ -31,7 +31,7 @@ The calculation uses 64-bit integer arithmetic. The calibration is applied insid
 
 Notes on the raw values:
 
-- ADC readings are averages of 16 conversions, scaled with `CFG_ADC_VREF_MV` (3400 mV, measured during bring-up). An error of this reference is a gain error and is removed by the gain coefficient.
+- ADC readings are averages of 16 conversions, scaled with `CFG_ADC_VREF_MV` (3400 mV, measured during bring-up). An error of this reference is a gain error and is removed by the gain coefficient. The two currents (channels 2 and 3) are averages of 1024 conversions, read in turn with the reference in one ADC start (about 30 ms).
 - The 1.25 V reference of the INA190A1 amplifiers is measured in every cycle and subtracted before the calibration is applied.
 - The 500 mA added to the USB-A current is the board-specific correction `CFG_PAC_CURRENT_OFFSET_MA` for the series resistors in the PAC1720 sense lines (measured during bring-up). The USB-A current is 0 while the port is switched off.
 - Calibrated voltages are not allowed to become negative; a negative result is reported as 0.

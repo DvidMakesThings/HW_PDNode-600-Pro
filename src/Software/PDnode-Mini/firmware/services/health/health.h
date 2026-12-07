@@ -11,6 +11,7 @@
 #define HEALTH_H
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 #ifdef __cplusplus
@@ -52,6 +53,9 @@ typedef enum
 /** Number of health flags in use: bits 0..HEALTH_FLAG_COUNT-1. */
 #define HEALTH_FLAG_COUNT  20U
 
+/** Size of the cause text of a health flag including the terminating zero. */
+#define HEALTH_DETAIL_MAX  48U
+
 /** Flags that make the heartbeat LED show the fault pattern. */
 #define HEALTH_FAULT_MASK  (HEALTH_PGOOD_LOW | HEALTH_VIN_UNDER | HEALTH_VIN_OVER | HEALTH_PD_COMM | \
                             HEALTH_PD_FAULT | HEALTH_USBA_FAULT | HEALTH_USB_HOST_FAULT | HEALTH_EXPANDER | \
@@ -81,6 +85,36 @@ typedef struct
  * @return None
  */
 void health_set(health_flag_t flag, bool active);
+
+/**
+ * @brief  Record the cause of a health flag, for example which port reports
+ *         the fault and why. The text is kept after the flag is cleared, so
+ *         the fault history shows the cause of the last occurrence. May be
+ *         called from any task; call it while the condition is present.
+ * @param  flag  Flag the text belongs to.
+ * @param  text  Cause, terminated; cut to HEALTH_DETAIL_MAX - 1 characters.
+ * @return None
+ */
+void health_set_detail(health_flag_t flag, const char *text);
+
+/**
+ * @brief  Read the cause recorded for a health flag.
+ * @param  bit   Bit number of the flag, 0..HEALTH_FLAG_COUNT-1.
+ * @param  text  Receives the cause; empty when none was recorded.
+ * @param  size  Size of the buffer.
+ * @return true when the bit is in use.
+ */
+bool health_detail_get(uint32_t bit, char *text, size_t size);
+
+/**
+ * @brief  Clear the fault history: count, times and cause of every flag that
+ *         is not set, and the record of past flags (health_history()). A flag
+ *         that is set keeps its cause and its setting time and counts once.
+ *         May be called from any task.
+ * @param  None
+ * @return None
+ */
+void health_history_clear(void);
 
 /**
  * @brief  Read all health flags.

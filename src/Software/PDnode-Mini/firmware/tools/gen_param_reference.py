@@ -32,7 +32,7 @@ HEADERS = [FIRMWARE / "CONFIG.h", FIRMWARE / "services" / "param" / "param_table
 GROUP_TITLES = {
     "sys": "System", "in": "Supply input", "pd": "USB-C PD ports", "usba": "Rear USB-A ports",
     "usb": "Management USB", "can": "CAN", "net": "Network", "snmp": "SNMP", "fw": "Firmware update",
-    "cal": "Calibration", "auth": "Password protection",
+    "cal": "Calibration", "auth": "Password protection", "pdlib": "USB-PD profile library",
 }
 
 DESCRIPTIONS = {
@@ -55,6 +55,12 @@ DESCRIPTIONS = {
     "sys.restart_required": "1 = a setting that is used after a restart has been changed since the start.",
     "sys.health_history": "Health flags that were set at any time since the start, bit mask.",
     "sys.fault_name": "Short name of the health flag; the instance is the bit number + 1.",
+    "sys.fault_detail": "Cause recorded the last time the health flag was set, for example which port and what "
+                        "happened (\"PD-Port2 over-current\"); kept after the flag is cleared; empty while no "
+                        "cause was recorded. Since the start; the instance is the bit number + 1.",
+    "sys.clear_fault_history": "Write 1: clear the fault history (sys.health_history, sys.fault_count, "
+                               "sys.fault_set_time, sys.fault_clear_time, sys.fault_detail) of every flag that is "
+                               "not set; a flag that is set keeps its cause and setting time and counts once.",
     "sys.fault_count": "Number of times the health flag was set since the start.",
     "sys.fault_set_time": "Uptime at which the flag was set the last time; not available while it was never set.",
     "sys.fault_clear_time": "Uptime at which the flag was cleared the last time; not available while the flag was "
@@ -72,8 +78,8 @@ DESCRIPTIONS = {
     "sys.watchdog": "1 = the firmware was built with the watchdog switched on (CFG_WATCHDOG_ENABLE).",
     "in.voltage": "Measured supply voltage, calibrated. Not available before the first measurement and while a "
                   "measurement fails.",
-    "in.current": "Measured supply current, calibrated. Not available before the first measurement and while a "
-                  "measurement fails.",
+    "in.current": "Measured supply current, calibrated, as a magnitude (never negative). Not available before the "
+                  "first measurement and while a measurement fails.",
     "in.power": "Supply power, measured voltage x measured current.",
     "in.pgood": "1 = 3.3 V and 5 V rails good (PGOOD_COMBINED).",
     "in.reference": "Measured value of the 1.25 V reference of the current sense amplifiers.",
@@ -86,7 +92,8 @@ DESCRIPTIONS = {
     "pd.contract_power": "Reported by the controller: power of the negotiated contract. Not a measurement.",
     "pd.pdo": "Number of the selected power data object as reported by the controller, 0 = no contract.",
     "pd.pps": "1 = the selected object is a programmable supply (PPS).",
-    "pd.fault": "1 = the controller reported a fault event in the last poll.",
+    "pd.fault": "1 = the controller reported a fault event in the last poll (STATUS1.FAULT: OCP, OTP or a pin "
+                "shorted to the supply; the bit does not say which). See pd.fault_registers.",
     "pd.fault_events": "Number of polls in which the controller reported a fault, since the start.",
     "pd.sink_max_current": "Reported by the controller: current the sink asked for together with the capability "
                            "mismatch bit. Not available without a mismatch. Not a measurement.",
@@ -107,11 +114,19 @@ DESCRIPTIONS = {
     "pd.mismatch": "1 = the sink set the capability mismatch bit.",
     "pd.plug_flipped": "1 = CC2 is the active CC line.",
     "pd.temp_warning": "Over-temperature warnings of the controller: bit 0 warning 1, bit 1 warning 2.",
-    "pd.status_raw": "Registers STATUS1, STATUS2, STATUS3 and FW_REV of the last poll, hexadecimal.",
+    "pd.status_raw": "Registers STATUS1, STATUS2, STATUS3 and FW_REV of the last poll, hexadecimal. STATUS1 bit 2 "
+                     "(0x04, OTP_PAGE) is 1 on a controller with a programmed factory configuration "
+                     "(MPQ4242-0001) and is not a fault.",
     "pd.controller": "Type of the controller with the suffix and revision of its factory configuration.",
     "pd.age": "Time since the status of the controller was read.",
     "pd.profile_mode": "0 = the controller keeps its factory configuration, 1 = the stored profile is written to "
-                       "the controller. Stored; takes effect with pd.profile_apply or at the next start.",
+                       "the controller. Stored; takes effect with pd.profile_apply or at the next start. Writing 0 "
+                       "also sets pd.profile_source to 0.",
+    "pd.profile_source": "Library profile the stored profile of the port follows, 1..pdlib.count; 0 = a table of "
+                         "its own. Writing n copies library profile n into the stored profile and sets "
+                         "pd.profile_mode to 1; it takes effect with pd.profile_apply. A profile that is not in use "
+                         "(empty pdlib.name) is refused. Changing an object of the port or pd.profile_copy sets it "
+                         "back to 0. Stored.",
     "pd.profile_state": "0 factory configuration in effect, 1 stored profile written and read back, 2 waiting for "
                         "the controller, 3 writing failed.",
     "pd.profile_apply": "Write 1: put the stored profile mode and profile into effect.",
@@ -128,6 +143,19 @@ DESCRIPTIONS = {
     "pd.fault_retries": "Automatic retries since the retry counter was cleared. The counter is cleared with "
                         "the fault and after 60 s without a fault.",
     "pd.fault_clear": "Write 1: clear the fault of the port; the output returns to the requested state.",
+    "pd.fault_registers": "Last poll that read STATUS1.FAULT, taken before the firmware reacts: STATUS1, STATUS2 "
+                          "and STATUS3 as read, STATUS1 and STATUS2 of the poll before, and the number of polls in "
+                          "a row with the fault bit, for example \"S1 8C S2 08 S3 28, before 84 08, 1x\". Not "
+                          "available while no fault was read since the start.",
+    "pd.fault_phase": "Phase of that fault: \"no sink\", \"attach +<ms>, no contract\", \"negotiation, attach "
+                      "+<ms>\", \"PDO<a>>PDO<b> +<ms>\" (the selected object changed <ms> before: VBUS moves to "
+                      "the new voltage) or \"contract PDO<n> +<ms>\". Timing resolution: the poll period.",
+    "pd.fault_vbus": "VBUS measured in the poll that read the fault.",
+    "pd.fault_time": "Uptime at that fault.",
+    "pd.fault_setpoint": "Settings of the converter read in the poll of that fault: output voltage (VOUT_H/VOUT_L) "
+                         "and constant-current limit (IOUT_LIM, converted from the 10 mOhm the controller assumes to "
+                         "the fitted 12 mOhm shunt), and whether the controller ran the factory profile "
+                         "or the profile written by the firmware.",
     "pd.prot_mode": "Protection settings of the controller: 0 the controller keeps the settings of its factory configuration, 1 the stored settings are written and checked every 2 s. Stored. After a change back to 0 the controller keeps the written values until it is restarted (pd.restart).",
     "pd.prot_state": "0 nothing written, 1 the controller holds the stored protection settings, 2 waiting for the controller, 3 writing failed.",
     "pd.prot_copy": "Write 1: copy the protection settings read from the controller into the stored settings.",
@@ -161,14 +189,17 @@ DESCRIPTIONS = {
     "usba.enable": "Output enable of the port. Stored.",
     "usba.fault": "1 = the power switch of the port signals a fault.",
     "usba.voltage": "Measured port voltage, calibrated. Not available while the power monitor does not answer.",
-    "usba.current": "Measured port current, calibrated. Not available while the power monitor does not answer.",
+    "usba.current": "Measured port current, calibrated, as a magnitude (never negative). Not available while the "
+                    "power monitor does not answer.",
     "usba.power": "Port power, measured voltage x measured current.",
     "usba.name": "Name of the port. Stored.",
     "usba.state": "Level of the enable output of the port read back from the pin, 1 = on.",
     "usba.startup": "State of the port after a start: 0 off, 1 on, 2 the state it had when it was last switched. "
                     "Stored.",
-    "usba.limit_status": "Limits violated in the last poll, bit mask: 1 voltage high, 2 voltage low, 4 current "
-                         "high, 8 current low.",
+    "usba.limit_status": "Warning limits violated in the last poll, bit mask: 1 voltage high, 2 voltage low, 4 "
+                         "current high, 8 current low. Checked by the firmware on the reported voltage and current "
+                         "for the kinds enabled in usba.alert_enable, once the port has been on for "
+                         "CFG_USBA_LIMIT_SETTLE_MS (1 s); 0 while the port is off.",
     "usba.limit_events": "Number of polls with a violated limit since the start.",
     "usba.fault_events": "Number of times the power switch signalled a fault since the start.",
     "usba.fault_state": "Fault recovery state: 0 no fault action, 1 output off and waiting for the retry, "
@@ -188,10 +219,13 @@ DESCRIPTIONS = {
     "usba.monitor_ok": "1 = the PAC1720 answers.",
     "usba.config_applied": "1 = the stored monitor configuration of the port was written to the PAC1720 and read "
                            "back.",
-    "usba.voltage_high": "Upper voltage limit of the monitor. Stored.",
-    "usba.voltage_low": "Lower voltage limit of the monitor. Stored.",
-    "usba.current_high": "Upper current limit of the monitor. Stored.",
-    "usba.current_low": "Lower current limit of the monitor. Stored.",
+    "usba.voltage_high": "Upper voltage limit of the monitor; default 5.5 V. Stored.",
+    "usba.voltage_low": "Lower voltage limit of the monitor; default 4.5 V. Stored.",
+    "usba.current_high": "Upper current limit of the monitor for the reported current; default 0.7 A. The monitor "
+                         "compares its uncorrected reading, so the limit is written lowered by "
+                         "CFG_PAC_CURRENT_OFFSET_MA. Stored.",
+    "usba.current_low": "Lower current limit of the monitor for the reported current; default 0 A. Written to the "
+                        "monitor like usba.current_high. Stored.",
     "usba.alert_enable": "Limits that drive the alert output: bit 0 voltage limits, bit 1 current limits. Stored.",
     "usba.current_sample_time": "Current sampling time, PAC1720 code: 0 = 2.5 ms, 1 = 5 ms, 2 = 10 ms, 3 = 20 ms, "
                                 "4 = 40 ms, 5 = 80 ms, 6 = 160 ms, 7 = 320 ms. Stored.",
@@ -217,8 +251,8 @@ DESCRIPTIONS = {
     "can.termination": "120 ohm bus termination. Stored.",
     "can.tx_fd": "Format of transmitted frames: 0 Classic CAN, 1 CAN FD. Stored.",
     "can.status_period": "Period of the status broadcast, 0 = off. Stored.",
-    "can.current": "Measured current of the CAN connector supply, calibrated. Not available while a measurement "
-                   "fails.",
+    "can.current": "Measured current of the CAN connector supply, calibrated, as a magnitude (never negative). Not "
+                   "available while a measurement fails.",
     "can.bus_off": "1 = the CAN controller is bus-off.",
     "can.tx_errors": "Transmit error counter of the CAN controller.",
     "can.rx_errors": "Receive error counter of the CAN controller.",
@@ -285,6 +319,15 @@ DESCRIPTIONS = {
     "cal.restore_factory": "Write 1: replace the active coefficients by the factory calibration.",
     "auth.enabled": "1 = the web interface asks for the password.",
     "auth.password_set": "1 = a password has been set.",
+    "pdlib.count": "Number of profiles in the profile library.",
+    "pdlib.name": "Name of the library profile; empty = the profile is not in use. Writing a name to an unused "
+                  "profile adds it, writing an empty name removes it (ports that followed it keep its voltages as "
+                  "their own table, pd.profile_source 0). At first start only profile 1, \"Default\", exists. "
+                  "Stored.",
+    "pdlib.apply": "Write 1: copy the library profile into every port that follows it (pd.profile_source) and uses "
+                   "its stored profile, and put it into effect there.",
+    "pdlib.max_power": "Highest power of the objects of the library profile.",
+    "pdlib.pdo1_current": "Current of object 1 (fixed 5 V) in the library profile. Stored.",
 }
 
 TYPES = {"T_B": ("bool", "INTEGER"), "T_U": ("u32", "Gauge32"), "T_I": ("i32", "INTEGER"),
@@ -305,7 +348,7 @@ PDO_FIELDS = {
 }
 ROW = re.compile(r'\{\s*PARAM_ID\((\w+),\s*(\d+)U\),\s*"([^"]+)",\s*"([^"]*)",\s*(\w+),\s*([^,]+?),\s*(\w+),'
                  r'\s*(.+?),\s*(.+?)\s*\},')
-PDO_ROW = re.compile(r'^\s*PDO_ROWS\((\d)\),?\s*$', re.M)
+PDO_ROW = re.compile(r'^\s*(LIB_PDO_ROWS|PDO_ROWS)\((\d)\),?\s*$', re.M)
 
 
 def read_macros() -> dict:
@@ -347,23 +390,25 @@ def evaluate(expression: str, macros: dict) -> int:
     return int(eval(text.replace("/", "//"), {"__builtins__": {}}))  # noqa: S307 - input is the project's own source
 
 
-def expand_pdo_rows(source: str, number: int, macros: dict) -> str:
+def expand_pdo_rows(source: str, macro: str, number: int, macros: dict) -> str:
     """!
-    @brief  Expand one use of the macro PDO_ROWS(k) of param_table.c into
-            ordinary table rows: the item numbers PDO_ITEM(k, field) are
-            calculated and the name parts are joined ("pd.pdo" #k "_type"
-            becomes "pd.pdo2_type").
+    @brief  Expand one use of the macro PDO_ROWS(k) or LIB_PDO_ROWS(k) of
+            param_table.c into ordinary table rows: the item numbers
+            PDO_ITEM(k, field) are calculated and the name parts are joined
+            ("pd.pdo" #k "_type" becomes "pd.pdo2_type").
     @param  source  Text of param_table.c.
+    @param  macro   Name of the macro, PDO_ROWS or LIB_PDO_ROWS.
     @param  number  Argument k of the macro, the number of the object.
     @param  macros  Macro values from read_macros().
     @return Text of the four rows, each ending with "},".
     """
-    start = source.index("#define PDO_ROWS(k)")
+    start = source.index("#define " + macro + "(k)")
     text = source[start:source.index("\n\n", start)].replace("\\\n", "\n")
     text = text[text.index("{"):]
     text = re.sub(r"PDO_ITEM\(k, (\d)U\)",
                   lambda match: f"{evaluate('PD_ITEM_PDO2', macros) + (number - 2) * 4 + int(match.group(1))}U", text)
-    text = re.sub(r'"pd\.pdo" #k "(\w+)"', lambda match: f'"pd.pdo{number}{match.group(1)}"', text)
+    text = re.sub(r'"(pd|pdlib)\.pdo" #k "(\w+)"',
+                  lambda match: f'"{match.group(1)}.pdo{number}{match.group(2)}"', text)
     return text.rstrip() + ","
 
 
@@ -371,13 +416,15 @@ def describe(name: str):
     """!
     @brief  Look up the description of a parameter: an entry of DESCRIPTIONS,
             or the text of PDO_FIELDS for the fields of the power data objects
-            (pd.pdo<k>_<field>) and a fixed text for pd.advertised<k>.
+            (pd.pdo<k>_<field>, pdlib.pdo<k>_<field>) and a fixed text for
+            pd.advertised<k>.
     @param  name  Parameter name.
     @return Description, or None when there is none.
     """
-    match = re.fullmatch(r"pd\.pdo(\d)_(\w+)", name)
-    if match and match.group(2) in PDO_FIELDS:
-        return PDO_FIELDS[match.group(2)].format(k=match.group(1))
+    match = re.fullmatch(r"(pd|pdlib)\.pdo(\d)_(\w+)", name)
+    if match and match.group(3) in PDO_FIELDS:
+        text = PDO_FIELDS[match.group(3)].format(k=match.group(2))
+        return text.replace("the stored profile", "the library profile") if match.group(1) == "pdlib" else text
     match = re.fullmatch(r"pd\.advertised(\d)", name)
     if match:
         return (f"Object {match.group(1)} as read back from the controller: off, fixed with voltage and current, or "
@@ -397,7 +444,7 @@ def read_table() -> list:
     macros = read_macros()
     source = TABLE.read_text(encoding="utf-8")
     body = source[source.index("g_param_table[] = {"):source.index("g_param_table_count")]
-    body = PDO_ROW.sub(lambda match: expand_pdo_rows(source, int(match.group(1)), macros), body)
+    body = PDO_ROW.sub(lambda match: expand_pdo_rows(source, match.group(1), int(match.group(2)), macros), body)
     rows = []
     for match in ROW.finditer(body):
         group_macro, item, name, unit, type_macro, flags, count, minimum, maximum = match.groups()

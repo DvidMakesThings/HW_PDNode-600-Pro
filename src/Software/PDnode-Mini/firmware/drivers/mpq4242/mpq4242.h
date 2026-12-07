@@ -130,6 +130,7 @@ typedef struct
   bool     max_request_valid; /**< max_request_ma is meaningful: mismatch set, no give-back, fixed PDO. */
   uint32_t max_request_ma;  /**< MAX_REQ_CUR in mA: current the sink asked for with the mismatch bit. */
   uint32_t vout_register_mv; /**< Content of VOUT_H/VOUT_L converted to mV. A setting, not a measurement. */
+  uint32_t iout_limit_ma;   /**< IOUT_LIM in mA: constant-current limit of the converter in effect. A setting. */
   uint8_t  raw[4];          /**< STATUS1, STATUS2, STATUS3, FW_REV as read. */
 } mpq4242_status_t;
 

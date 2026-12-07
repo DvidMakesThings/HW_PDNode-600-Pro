@@ -7708,7 +7708,7 @@ solution:
                   "LWIP_NETCONN": true,
                   "LWIP_TCP": true,
                   "tcp_config": {
-                    "MEMP_NUM_TCP_PCB": 4,
+                    "MEMP_NUM_TCP_PCB": 8,
                     "MEMP_NUM_TCP_PCB_LISTEN": 4,
                     "MEMP_NUM_TCP_SEG": 16,
                     "TCP_WND": 3

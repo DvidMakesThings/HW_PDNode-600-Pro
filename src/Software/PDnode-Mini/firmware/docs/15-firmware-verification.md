@@ -79,11 +79,11 @@ Further checks:
 | Source rules (`tools/check_style.py`): Doxygen block on every function, ASCII only, layout | 153 files checked, 0 problems |
 | `tools/gen_param_reference.py --check` | parameter reference matches the table |
 
-### Web interface in a browser environment
+### Web interface in a browser
 
-The files of `firmware/web/` were run on a PC in jsdom against a small program that serves them and answers `/api/meta`, `/api/params` (both with the selection of section 9 of the Web UI document), `/api/set`, `/api/log` and `/api/registers`. Its parameters are those of the parameter reference; the values are invented and include values that are not available (`null`). Checked: every page, every port of the Port configuration page and every view of the Advanced diagnostics page is built and filled without a script error; no element identifier is used twice; a value that is not available is shown as "--" and not as 0; switches, input fields, the Store button of a power data object (five fields in the order type 0, voltage, lowest voltage, current, type), action buttons and "All outputs off" send the documented requests; only the script of a page that was opened is loaded; the dashboard requests about 1.4 KB per refresh where all parameters are about 8.0 KB.
+The files of `firmware/web/` were run in Chrome on a PC against a small program that serves them and answers `/api/meta`, `/api/params`, `/api/set` and `/api/log`. Its parameters are those of the parameter table; the values are invented and include values that are not available (`null`) and negative currents. Checked: all six pages are built and filled without a script error and were looked at in desktop and narrow width; a value that is not available is shown as "--" and not as 0; currents are shown as magnitudes; Save profile writes a power data object with one request in the order type 0, voltage, lowest voltage, current, type and then `pdlib.apply` after the confirmation; Apply to the selected ports, the choice of what a PD port offers and the link to the Advanced options page send or show what is documented; the fault history shows the recorded cause.
 
-This shows that the pages work against the documented API. It does not show the appearance in a real browser, the login, the firmware upload or that the firmware delivers these answers on the hardware; the JSON output of the firmware is covered by the `http` test with the test table.
+This shows that the pages work against the documented API. It does not show the login, the firmware upload or that the firmware delivers these answers on the hardware; the JSON output of the firmware is covered by the `http` test with the test table.
 
 ## 3. Generated configuration
 

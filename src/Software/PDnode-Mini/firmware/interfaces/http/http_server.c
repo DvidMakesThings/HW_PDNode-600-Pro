@@ -1103,6 +1103,20 @@ static const char *find_field(const char *header, const char *name)
 }
 
 /**
+ * @brief  Set the receive timeout of the connection that is served.
+ * @param  ms  Timeout in ms.
+ * @return None
+ */
+static void set_recv_timeout(uint32_t ms)
+{
+  struct timeval timeout;
+
+  timeout.tv_sec = (long)(ms / 1000U);
+  timeout.tv_usec = (long)((ms % 1000U) * 1000U);
+  (void)lwip_setsockopt(s_sock, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
+}
+
+/**
  * @brief  Serve one connection: read the request and send the response.
  * @param  None
  * @return None
@@ -1122,7 +1136,11 @@ static void serve(void)
   bool accepts_gzip = false;
   bool not_modified = false;
 
-  /* Read until the end of the header. */
+  /* Read until the end of the header. A connection that sends nothing (a
+     browser opens spare connections in advance) is given up after
+     CFG_HTTP_IDLE_TIMEOUT_MS, so it does not hold the server; once data
+     arrives the normal timeout applies. */
+  set_recv_timeout(CFG_HTTP_IDLE_TIMEOUT_MS);
   while ((header_end == NULL) && (received < CFG_HTTP_RX_BUFFER))
   {
     int got = lwip_recv(s_sock, &s_rx[received], CFG_HTTP_RX_BUFFER - received, 0);
@@ -1130,6 +1148,10 @@ static void serve(void)
     if (got <= 0)
     {
       return;
+    }
+    if (received == 0U)
+    {
+      set_recv_timeout(CFG_HTTP_RECV_TIMEOUT_MS);
     }
     received += (size_t)got;
     s_rx[received] = '\0';
@@ -1378,7 +1400,7 @@ void http_server_task(void *argument)
       address.sin_port = lwip_htons(CFG_HTTP_PORT);
       address.sin_addr.s_addr = INADDR_ANY;
       if ((listener < 0) || (lwip_bind(listener, (struct sockaddr *)&address, sizeof(address)) < 0) ||
-          (lwip_listen(listener, 2) < 0))
+          (lwip_listen(listener, CFG_HTTP_BACKLOG) < 0))
       {
         if (listener >= 0)
         {

@@ -20,7 +20,7 @@
 #include "task.h"
 
 #define RECORD_MAGIC    0x4D4E4450UL  /**< "PDNM", marks the user configuration record. */
-#define RECORD_VERSION  3U            /**< Layout version of ::settings_t. */
+#define RECORD_VERSION  4U            /**< Layout version of ::settings_t. */
 
 _Static_assert(SETTINGS_PD_PROFILE_BYTES == MPQ4242_PDO_IMAGE_BYTES, "stored profile size differs from the register block");
 _Static_assert(SETTINGS_PD_PROTECTION_COUNT == MPQ4242_PROTECTION_COUNT, "stored protection settings differ from the driver");
@@ -110,11 +110,11 @@ static void load_defaults(settings_t *out)
   (void)strncpy(out->snmp_community_rw, CFG_SNMP_COMMUNITY_RW_DEFAULT, sizeof(out->snmp_community_rw) - 1U);
   for (size_t i = 0U; i < CFG_PD_PORT_MAX; i++)
   {
-    (void)snprintf(out->pd_name[i], sizeof(out->pd_name[i]), "USB-C %u", (unsigned)(i + 1U));
+    (void)snprintf(out->pd_name[i], sizeof(out->pd_name[i]), "PD-Port%u", (unsigned)(i + 1U));
   }
   for (size_t i = 0U; i < CFG_USBA_PORT_COUNT; i++)
   {
-    (void)snprintf(out->usba_name[i], sizeof(out->usba_name[i]), "USB-A %u", (unsigned)(i + 1U));
+    (void)snprintf(out->usba_name[i], sizeof(out->usba_name[i]), "USBA-Port%u", (unsigned)(i + 1U));
   }
   for (size_t i = 0U; i < SETTINGS_CAL_CHANNELS; i++)
   {
@@ -177,6 +177,15 @@ static void load_defaults(settings_t *out)
     out->usba_fault_retry_limit[i] = CFG_FAULT_RETRY_LIMIT_DEFAULT;
     out->usba_fault_retry_delay_s[i] = CFG_FAULT_RETRY_DELAY_DEFAULT_S;
   }
+
+  /* Layout version 4: one library profile, "Default", with the default
+     profile; a library profile without a name is not in use. The ports use
+     their own table. */
+  (void)strncpy(out->pd_library_name[0], CFG_PD_LIBRARY_DEFAULT_NAME, SETTINGS_NAME_MAX - 1U);
+  for (size_t i = 0U; i < CFG_PD_LIBRARY_COUNT; i++)
+  {
+    (void)memcpy(out->pd_library[i], out->pd_profile[0], SETTINGS_PD_PROFILE_BYTES);
+  }
 }
 
 /**
@@ -189,6 +198,80 @@ void settings_init(void)
 {
   s_mutex = xSemaphoreCreateMutexStatic(&s_mutex_storage);
   load_defaults(&s_settings);
+}
+
+/**
+ * @brief  Replace a port name that is still the default of an earlier
+ *         firmware by the present default. A name the user chose is kept.
+ * @param  name        Port name of SETTINGS_NAME_MAX bytes, terminated.
+ * @param  old_format  Format of the earlier default, with the port number.
+ * @param  new_format  Format of the present default, with the port number.
+ * @param  index       Port index.
+ * @return None
+ */
+static void rename_legacy(char *name, const char *old_format, const char *new_format, size_t index)
+{
+  char legacy[SETTINGS_NAME_MAX];
+
+  (void)snprintf(legacy, sizeof(legacy), old_format, (unsigned)(index + 1U));
+  if (strcmp(name, legacy) == 0)
+  {
+    (void)snprintf(name, SETTINGS_NAME_MAX, new_format, (unsigned)(index + 1U));
+  }
+}
+
+/**
+ * @brief  Replace values that are still the defaults of an earlier firmware
+ *         by the present defaults; values the user chose are kept.
+ *         USB-A warning limits: the power-on limits of the PAC1720 (39843 mV,
+ *         0 mV, 3970 mA, -4002 mA) become the limits of a USB 2.0 port.
+ *         Profile library: "Profile 1" becomes the default profile, the
+ *         unnamed profiles "Profile 2".."Profile 4" that no port follows are
+ *         removed. A port that follows a profile without a name uses its own
+ *         table.
+ * @param  settings  Loaded configuration; changed in place.
+ * @return None
+ */
+static void update_earlier_defaults(settings_t *settings)
+{
+  char legacy[SETTINGS_NAME_MAX];
+
+  for (size_t i = 0U; i < CFG_USBA_PORT_COUNT; i++)
+  {
+    if ((settings->usba_voltage_high_mv[i] == 39843U) && (settings->usba_voltage_low_mv[i] == 0U) &&
+        (settings->usba_current_high_ma[i] == 3970) && (settings->usba_current_low_ma[i] == -4002))
+    {
+      settings->usba_voltage_high_mv[i] = CFG_USBA_VOLTAGE_HIGH_DEFAULT_MV;
+      settings->usba_voltage_low_mv[i] = CFG_USBA_VOLTAGE_LOW_DEFAULT_MV;
+      settings->usba_current_high_ma[i] = CFG_USBA_CURRENT_HIGH_DEFAULT_MA;
+      settings->usba_current_low_ma[i] = CFG_USBA_CURRENT_LOW_DEFAULT_MA;
+    }
+  }
+  for (size_t i = 0U; i < CFG_PD_LIBRARY_COUNT; i++)
+  {
+    bool followed = false;
+
+    (void)snprintf(legacy, sizeof(legacy), "Profile %u", (unsigned)(i + 1U));
+    for (size_t port = 0U; port < CFG_PD_PORT_MAX; port++)
+    {
+      followed = followed || (settings->pd_profile_source[port] == (uint8_t)(i + 1U));
+    }
+    if ((strcmp(settings->pd_library_name[i], legacy) == 0) && ((i == 0U) || !followed))
+    {
+      (void)snprintf(settings->pd_library_name[i], SETTINGS_NAME_MAX, "%s",
+                     (i == 0U) ? CFG_PD_LIBRARY_DEFAULT_NAME : "");
+    }
+  }
+  for (size_t port = 0U; port < CFG_PD_PORT_MAX; port++)
+  {
+    uint8_t source = settings->pd_profile_source[port];
+
+    if ((source > CFG_PD_LIBRARY_COUNT) ||
+        ((source != 0U) && (settings->pd_library_name[source - 1U][0] == '\0')))
+    {
+      settings->pd_profile_source[port] = 0U;
+    }
+  }
 }
 
 /**
@@ -220,11 +303,18 @@ bool settings_load(void)
     for (size_t i = 0U; i < CFG_PD_PORT_MAX; i++)
     {
       s_shadow.pd_name[i][SETTINGS_NAME_MAX - 1U] = '\0';
+      rename_legacy(s_shadow.pd_name[i], "USB-C %u", "PD-Port%u", i);
     }
     for (size_t i = 0U; i < CFG_USBA_PORT_COUNT; i++)
     {
       s_shadow.usba_name[i][SETTINGS_NAME_MAX - 1U] = '\0';
+      rename_legacy(s_shadow.usba_name[i], "USB-A %u", "USBA-Port%u", i);
     }
+    for (size_t i = 0U; i < CFG_PD_LIBRARY_COUNT; i++)
+    {
+      s_shadow.pd_library_name[i][SETTINGS_NAME_MAX - 1U] = '\0';
+    }
+    update_earlier_defaults(&s_shadow);
     lock();
     s_settings = s_shadow;
     unlock();
@@ -370,6 +460,10 @@ void settings_process(void)
   s_shadow = s_settings;
   unlock();
   bool ok = nvm_store_save(&s_store, &s_shadow);
+  if (!ok)
+  {
+    health_set_detail(HEALTH_SETTINGS, "settings could not be written to the EEPROM");
+  }
   health_set(HEALTH_SETTINGS, !ok);
   if (ok)
   {

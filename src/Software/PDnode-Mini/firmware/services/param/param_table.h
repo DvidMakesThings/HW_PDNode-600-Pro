@@ -29,6 +29,7 @@ extern "C" {
 #define PG_FW     9U  /**< Firmware update. */
 #define PG_CAL    10U /**< Calibration. */
 #define PG_AUTH   11U /**< Password protection of the web interface. */
+#define PG_PDLIB  12U /**< USB-PD profile library. */
 
 /* Identifiers used by the compact CAN status broadcast. */
 #define PARAM_ID_SYS_HEALTH     PARAM_ID(PG_SYS, 7U)

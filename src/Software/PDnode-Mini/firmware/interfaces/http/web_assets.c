@@ -43,6 +43,10 @@ static const uint8_t s_diagnostics_js[] = {
 #include "web_diagnostics_js.inc"
 };
 
+static const uint8_t s_advanced_js[] = {
+#include "web_advanced_js.inc"
+};
+
 const char g_web_assets_tag[] =
 #include "web_tag.inc"
 ;
@@ -59,6 +63,7 @@ static const web_asset_t s_assets[] = {
   { "/system.js",      TYPE_JS,                    s_system_js,      sizeof(s_system_js),      true  },
   { "/maintenance.js", TYPE_JS,                    s_maintenance_js, sizeof(s_maintenance_js), true  },
   { "/diagnostics.js", TYPE_JS,                    s_diagnostics_js, sizeof(s_diagnostics_js), true  },
+  { "/advanced.js",    TYPE_JS,                    s_advanced_js,    sizeof(s_advanced_js),    true  },
 };
 
 /**

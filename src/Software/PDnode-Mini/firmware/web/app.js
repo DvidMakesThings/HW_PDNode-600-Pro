@@ -13,16 +13,50 @@
 /** Tag of the files of the web interface; part of their addresses, so that a browser keeps them. */
 const ASSET_TAG = '@WEB_TAG@';
 /** Titles of the pages, indexed by the page name, which is also the name of the script file. */
-const PAGE_TITLES = { dashboard: 'Dashboard', ports: 'Port configuration', system: 'System settings',
-  maintenance: 'Maintenance', diagnostics: 'Advanced diagnostics' };
+const PAGE_TITLES = { dashboard: 'Outputs', ports: 'Port setup', system: 'Settings',
+  maintenance: 'Maintenance', diagnostics: 'Diagnostics', advanced: 'Advanced options' };
+/** Second line of the navigation buttons, indexed by the page name. */
+const PAGE_HINTS = { dashboard: 'Live values, on and off', ports: 'Profiles, PD and USB-A ports',
+  system: 'Unit, network, SNMP, CAN', maintenance: 'Firmware update, calibration',
+  diagnostics: 'Faults and event log', advanced: 'Protection, measurement' };
+/** Arguments handed to a page when another page opens it, indexed by the page name. */
+const pageArgs = {};
 /** Parameters requested with every refresh, for the header: lists of a group and its items. */
 const COMMON = ['sys.label,health,unsaved,restart_required', 'fw.state', 'auth.enabled', 'pd.count', 'usba.count'];
 /** Texts of the health flags in sys.health; the index is the bit number. */
 const HEALTH = ['Internal supply rail low', 'Input voltage too low', 'Input voltage too high',
-  'USB-C port not responding', 'USB-C port fault', 'USB-A port fault', 'Front USB port fault', 'Output control',
+  'PD port not responding', 'PD port fault', 'USB-A port fault', 'Front USB port fault', 'Port expander',
   'Settings storage', 'Firmware storage', 'Ethernet', 'CAN bus-off', 'USB interface', 'USB-A measurement',
-  'Measurement', 'Internal task stalled', 'USB-C power profile not applied', 'Settings memory not responding',
+  'Measurement', 'Internal task stalled', 'PD power profile not applied', 'Settings memory not responding',
   'Ethernet interface not responding', 'USB-A limit violated'];
+/** Meaning of the health flags and what to do; the index is the bit number. */
+const HEALTH_INFO = [
+  'The 3.3 V or 5 V rail inside the unit is out of range. Check the supply input; if it persists the unit needs ' +
+    'service.',
+  'The supply input is below the lowest allowed voltage. The PD ports reduce their power or switch off.',
+  'The supply input is above the highest allowed voltage. Disconnect the supply and check it.',
+  'The controller of a PD port that is switched on does not answer. Restart the port; if it persists the port ' +
+    'needs service.',
+  'The controller of a PD port reported a fault and switched its output off: over-current, over-temperature or a ' +
+    'pin shorted to the supply. Check the device and the cable, then clear the fault on the Port setup page.',
+  'The power switch of a USB-A port reported an overload and limited or switched off the output. Remove the ' +
+    'device, then clear the fault on the Port setup page.',
+  'The power switch of the front USB-A port reported an overload. Remove the memory stick or device.',
+  'The port expander or the I2C switch of the PD ports does not answer. The PD ports cannot be switched.',
+  'The settings could not be read or written. Changes are kept until the next restart only.',
+  'The external flash for firmware updates is not detected. Updates are not possible.',
+  'The network stack or the Ethernet interface could not be started.',
+  'The CAN controller stopped sending after too many errors. Check wiring, termination and bit rate.',
+  'The USB interface could not be started.',
+  'The power monitor of the USB-A ports does not answer. USB-A values are not available.',
+  'A measurement of the analog inputs failed. Supply and output values are not available.',
+  'An internal task stopped responding. The unit restarts through its watchdog.',
+  'A power profile or protection settings could not be written to a PD port controller. Use Save and apply ' +
+    'again, or restart the port.',
+  'The settings memory does not answer.',
+  'The Ethernet interface chip does not answer.',
+  'A measured value of a USB-A port is outside the warning limits set on the Port setup page. The port is not ' +
+    'switched off.'];
 /** Health flag: a measurement of the analog inputs failed. */
 const HEALTH_ADC = 1 << 14;
 /** Text shown for a value that the device reports as not available. */
@@ -43,6 +77,13 @@ const FORM = { 'Content-Type': 'application/x-www-form-urlencoded' };
 const TOAST_MS = 2600;
 /** Refresh period in ms while no page is shown. */
 const IDLE_MS = 2000;
+/** Time after which a request to the device is given up, in ms. */
+const REQUEST_TIMEOUT_MS = 5000;
+/** Failed refreshes in a row after which the connection is shown as lost. The device serves one connection at a
+ *  time, so a single request can fail while it is busy. */
+const OFFLINE_AFTER = 3;
+/** Failed refreshes in a row. */
+let failures = 0;
 /** Last values received from the device, indexed by parameter name. Holds only what the pages asked for. */
 const params = {};
 /** Parameter descriptions received so far, indexed by the parameter name. */
@@ -90,19 +131,27 @@ function showToast(text, isError) {
 
 /**
  * @brief  Send a request to the device and read the JSON reply. The request is sent without cache and with the
- *         session cookie. On status 401 the login form is shown and the request fails with the error 'login';
- *         the login request itself is excluded from this, its reply is returned.
+ *         session cookie, and given up after REQUEST_TIMEOUT_MS. On status 401 the login form is shown and the
+ *         request fails with the error 'login'; the login request itself is excluded from this, its reply is
+ *         returned.
  * @param  url      Address of the request.
  * @param  options  Additional fetch() options (method, headers, body); may be omitted.
  * @return Promise of the decoded reply.
  */
 async function api(url, options) {
-  const response = await fetch(url, Object.assign({ cache: 'no-store', credentials: 'same-origin' }, options || {}));
-  if (response.status == 401 && url != '/api/login') {
-    byId('login').classList.add('show');
-    throw new Error('login');
+  const abort = new AbortController();
+  const timeout = setTimeout(() => abort.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    const response = await fetch(url, Object.assign({ cache: 'no-store', credentials: 'same-origin',
+      signal: abort.signal }, options || {}));
+    if (response.status == 401 && url != '/api/login') {
+      byId('login').classList.add('show');
+      throw new Error('login');
+    }
+    return await response.json();
+  } finally {
+    clearTimeout(timeout);
   }
-  return response.json();
 }
 
 /**
@@ -193,12 +242,45 @@ function formatVolt(millivolt) {
 }
 
 /**
- * @brief  Format a current with two decimal places.
+ * @brief  Format a current with two decimal places. A current is always shown as its magnitude.
  * @param  milliamp  Current in mA.
  * @return Text in amperes with the unit.
  */
 function formatAmp(milliamp) {
-  return (milliamp / 1000).toFixed(2) + ' A';
+  return (Math.abs(milliamp) / 1000).toFixed(2) + ' A';
+}
+
+/**
+ * @brief  Format a value in thousandths of its unit with as few decimal places as needed: 5000 gives "5",
+ *         2250 gives "2.25". Used where a value was set by the user, for example the voltages of a profile.
+ * @param  milli  Value in thousandths of the unit.
+ * @return Text without the unit.
+ */
+function formatShort(milli) {
+  return String(Number((milli / 1000).toFixed(2)));
+}
+
+/**
+ * @brief  Name of a port as shown everywhere on the pages: PD-Port1, USBA-Port1.
+ * @param  kind    'pd' or 'usba'.
+ * @param  number  Port number, starting at 1.
+ * @return Text.
+ */
+function portLabel(kind, number) {
+  return (kind == 'pd' ? 'PD-Port' : 'USBA-Port') + number;
+}
+
+/**
+ * @brief  Name the user gave a port. A name that is empty or only repeats the port name (also in the form of an
+ *         earlier firmware, "USB-C 1") is not a name of its own.
+ * @param  kind    'pd' or 'usba'.
+ * @param  number  Port number, starting at 1.
+ * @return The name, or an empty text.
+ */
+function portName(kind, number) {
+  const names = params[kind + '.name'];
+  const name = names ? String(names[number - 1] || '').trim() : '';
+  return name == portLabel(kind, number) || /^USB-[AC] [0-9]$/.test(name) ? '' : name;
 }
 
 /**
@@ -381,34 +463,40 @@ function setTags(element, list) {
 /**
  * @brief  Build the HTML of one row of a configuration card: a label and a field that writes the parameter when it
  *         is changed. The field is a selection list when texts are given, otherwise a number field with the
- *         minimum and maximum of the parameter description.
+ *         minimum and maximum of the parameter description. A number field with a scale shows the value divided
+ *         by the scale, for example a parameter in mV as volts with scale 1000.
  * @param  label  Text in front of the field.
  * @param  name   Parameter name with the port number, for example usba.startup.1.
- * @param  texts  Texts of the selection list; the index is the value written. Omitted for a number field.
+ * @param  texts  Texts of the selection list; the index is the value written. Omitted or null for a number field.
+ * @param  scale  Divisor of a number field; may be omitted.
  * @return HTML text of the row.
  */
-function configRowHtml(label, name, texts) {
+function configRowHtml(label, name, texts, scale) {
   let field;
   if (texts) {
     field = '<select data-n="' + name + '">' +
       texts.map((text, value) => '<option value="' + value + '">' + text + '</option>').join('') + '</select>';
   } else {
     const item = metaByName[name.replace(/[.][0-9]+$/, '')];
-    field = '<input type="number" data-n="' + name + '" min="' + item.min + '" max="' + item.max + '">';
+    const divisor = scale || 1;
+    field = '<input type="number" data-n="' + name + '" min="' + item.min / divisor + '" max="' + item.max / divisor +
+      '"' + (scale ? ' step="' + 10 / scale + '" data-scale="' + scale + '"' : '') + '>';
   }
   return '<div class="row"><span>' + label + '</span>' + field + '</div>';
 }
 
 /**
  * @brief  Change handler of an input field or a selection list with a data-n attribute. Writes the value to the
- *         parameter named there and reports a stored value. The mark set by onSettingInput() is removed after
- *         the reply, so that the field follows the device value again.
+ *         parameter named there, multiplied by the data-scale attribute when the field has one, and reports a
+ *         stored value. The mark set by onSettingInput() is removed after the reply, so that the field follows
+ *         the device value again.
  * @param  event  Change event of the field.
  * @return Promise without a value.
  */
 async function onSettingChange(event) {
   const input = event.currentTarget;
-  const stored = await setParams({ [input.dataset.n]: input.value });
+  const value = input.dataset.scale ? Math.round(input.value * input.dataset.scale) : input.value;
+  const stored = await setParams({ [input.dataset.n]: value });
   if (stored) {
     showToast('Saved');
   }
@@ -498,7 +586,7 @@ async function logout() {
  * @return Promise without a value.
  */
 async function allOutputsOff() {
-  if (params['pd.count'] === undefined || !confirm('Switch off all USB-C and USB-A outputs?')) {
+  if (params['pd.count'] === undefined || !confirm('Switch off all PD and USB-A outputs?')) {
     return;
   }
   const fields = {};
@@ -514,13 +602,13 @@ async function allOutputsOff() {
 }
 
 /**
- * @brief  Format a value for a large display.
+ * @brief  Format a value for a large display. Values are shown as magnitudes, so a current never has a sign.
  * @param  value    Value from the device in thousandths of the unit shown; null or undefined when not available.
  * @param  decimals  Number of decimal places.
  * @return Text of the value, or "--" when it is not available.
  */
 function formatNumber(value, decimals) {
-  return value === null || value === undefined ? '--' : (value / 1000).toFixed(decimals);
+  return value === null || value === undefined ? '--' : (Math.abs(value) / 1000).toFixed(decimals);
 }
 
 /**
@@ -531,6 +619,15 @@ function formatNumber(value, decimals) {
  */
 function cardHtml(title, body) {
   return '<div class="card"><div class="label">' + title + '</div>' + body + '</div>';
+}
+
+/**
+ * @brief  Build the HTML of a group heading inside a card.
+ * @param  text  Heading.
+ * @return HTML text.
+ */
+function groupHtml(text) {
+  return '<div class="group">' + text + '</div>';
 }
 
 /**
@@ -581,7 +678,8 @@ function bindFields(root) {
 function renderFields(root) {
   for (const input of root.querySelectorAll('[data-n]')) {
     if (document.activeElement !== input && !input.dataset.dirty) {
-      input.value = paramValue(input.dataset.n);
+      const value = paramValue(input.dataset.n);
+      input.value = input.dataset.scale && value !== '' ? value / input.dataset.scale : value;
     }
   }
   for (const element of root.querySelectorAll('[data-b]')) {
@@ -629,15 +727,16 @@ function renderShell() {
   health.title = faults.join(', ');
   setPill(health, faults.length ? faults.length + (faults.length > 1 ? ' faults' : ' fault') : 'no faults',
     faults.length ? 'bad' : 'good');
-  byId('pSave').hidden = !params['sys.unsaved'];
-  byId('pRst').hidden = !params['sys.restart_required'];
+  byId('rSave').hidden = !params['sys.unsaved'];
+  byId('rRst').hidden = !params['sys.restart_required'];
   byId('logout').hidden = !params['auth.enabled'];
 }
 
 /**
  * @brief  Read the parameters of the page that is shown and show them. The page is built with the first values.
  *         Values that arrive after the page or its parameter list has changed are not shown; the refresh is
- *         repeated instead.
+ *         repeated instead. The connection is shown as offline after OFFLINE_AFTER failed refreshes in a row;
+ *         a single failure keeps the values shown.
  * @param  None
  * @return Promise without a value.
  */
@@ -651,10 +750,14 @@ async function update() {
     await loadMeta(lists);
     Object.assign(params, await api('/api/params?p=' + lists.join(';')));
   } catch (error) {
-    const needsLogin = error.message == 'login';
-    setConnection(needsLogin ? 'login required' : 'offline', needsLogin ? 'warn' : 'bad');
+    if (error.message == 'login') {
+      setConnection('login required', 'warn');
+    } else if (++failures >= OFFLINE_AFTER) {
+      setConnection('offline', 'bad');
+    }
     return;
   }
+  failures = 0;
   setConnection('online', 'good');
   renderShell();
   if (page !== current || COMMON.concat(page.needs()).join(';') != lists.join(';')) {
@@ -689,7 +792,7 @@ async function refresh() {
       await update();
     } catch (error) {
       console.error(error);
-      showToast('The page could not be shown', true);
+      showToast('The page could not be shown: ' + error.message, true);
     }
   } while (again);
   busy = false;
@@ -731,18 +834,32 @@ function registerPage(name, page) {
 }
 
 /**
- * @brief  Load the script file of a page.
+ * @brief  Load the script file of a page. The device serves one connection at a time, so a request can be refused
+ *         while it is busy; a failed load is repeated up to two times after a short pause.
  * @param  name  Page name.
  * @return Promise that is fulfilled when the script has run.
  */
-function loadScript(name) {
-  return new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = '/' + name + '.js?v=' + ASSET_TAG;
-    script.onload = resolve;
-    script.onerror = () => reject(new Error('load'));
-    document.head.appendChild(script);
-  });
+async function loadScript(name) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = '/' + name + '.js?v=' + ASSET_TAG;
+        script.onload = resolve;
+        script.onerror = () => {
+          script.remove();
+          reject(new Error('the file ' + name + '.js could not be read from the device'));
+        };
+        document.head.appendChild(script);
+      });
+      return;
+    } catch (error) {
+      if (attempt >= 3) {
+        throw error;
+      }
+      await new Promise(resolve => setTimeout(resolve, 700 * attempt));
+    }
+  }
 }
 
 /**
@@ -760,6 +877,9 @@ async function showPage(name) {
   document.querySelectorAll('#nav button')
     .forEach(button => button.classList.toggle('active', button.dataset.p == name));
   document.title = 'PDNode-Mini - ' + PAGE_TITLES[name];
+  byId('pageTitle').textContent = PAGE_TITLES[name];
+  byId('pageCrumb').textContent = 'PDNode-Mini / ' + PAGE_TITLES[name];
+  byId('sidebar').classList.remove('open');
   history.replaceState(null, '', '#' + name);
   if (current) {
     current.root.hidden = true;
@@ -769,7 +889,11 @@ async function showPage(name) {
     try {
       await loadScript(name);
     } catch (error) {
-      showToast('The page could not be loaded', true);
+      showToast('The page could not be loaded: ' + error.message, true);
+      return;
+    }
+    if (!PAGES[name]) {
+      showToast('The page could not be loaded: a script error, see the browser console', true);
       return;
     }
   }
@@ -787,6 +911,26 @@ async function showPage(name) {
 }
 
 /**
+ * @brief  Open a page and hand it arguments, for example the port to show.
+ * @param  name  Page name, see PAGE_TITLES.
+ * @param  args  Object the page reads from pageArgs[name].
+ * @return Promise of showPage().
+ */
+function openPage(name, args) {
+  pageArgs[name] = args;
+  return showPage(name);
+}
+
+/**
+ * @brief  Click handler of the menu button of narrow screens. Shows or hides the side menu.
+ * @param  None
+ * @return None
+ */
+function toggleMenu() {
+  byId('sidebar').classList.toggle('open');
+}
+
+/**
  * @brief  Click handler of a navigation button. Shows the page named in the data-p attribute.
  * @param  event  Click event of the button.
  * @return None
@@ -798,7 +942,7 @@ function onNavClick(event) {
 for (const name of Object.keys(PAGE_TITLES)) {
   const button = document.createElement('button');
   button.dataset.p = name;
-  button.textContent = PAGE_TITLES[name];
+  button.innerHTML = '<b>' + PAGE_TITLES[name] + '</b><span class="meta">' + PAGE_HINTS[name] + '</span>';
   button.onclick = onNavClick;
   byId('nav').appendChild(button);
 }
@@ -806,5 +950,6 @@ byId('lGo').onclick = login;
 byId('lPw').onkeydown = onLoginKey;
 byId('logout').onclick = logout;
 byId('allOff').onclick = allOutputsOff;
+byId('hamb').onclick = toggleMenu;
 document.addEventListener('visibilitychange', onVisibilityChange);
 showPage(location.hash.slice(1));

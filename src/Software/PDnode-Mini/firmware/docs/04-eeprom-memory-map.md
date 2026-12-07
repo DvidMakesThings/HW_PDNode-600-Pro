@@ -55,7 +55,7 @@ Layout changes: a payload only grows at its end and its version is incremented. 
 | Factory information | 0x59544346 ("FCTY") | 1 | 40 |
 | Factory calibration | 0x4C41434E ("NCAL") | 1 | 64 |
 | Authentication | 0x41444E50 ("PNDA") | 1 | 56 |
-| User configuration | 0x4D4E4450 ("PDNM") | 2 | 600 (version 1: 364) |
+| User configuration | 0x4D4E4450 ("PDNM") | 4 | 912 (version 1: 364, version 2: 600, version 3: 752) |
 
 ## 4. Factory information (payload 40 bytes)
 
@@ -94,9 +94,9 @@ A record with a coefficient outside the range is treated as absent.
 
 The password itself is never stored. The record is independent of the user configuration: restart, firmware update and factory reset do not change it. Switching the protection off keeps salt and hash.
 
-## 7. User configuration (payload 600 bytes)
+## 7. User configuration (payload 912 bytes)
 
-Structure `settings_t` in `firmware/services/settings/settings.h`. Defaults: `CONFIG.h` part A. The record with payload and frame is 616 bytes of the 1024 bytes of a copy.
+Structure `settings_t` in `firmware/services/settings/settings.h`. Defaults: `CONFIG.h` part A. The record with payload and frame is 928 bytes of the 1024 bytes of a copy; the work buffer of the storage code (`CFG_NVM_RECORD_MAX_BYTES`) is 1024 bytes.
 
 Layout version 1 (offsets 0 to 363):
 
@@ -119,8 +119,8 @@ Layout version 1 (offsets 0 to 363):
 | 89 | 24 | text | SNMP read community | "public" | 1..23 characters |
 | 113 | 24 | text | SNMP write community | "private" | 1..23 characters |
 | 137 | 3 | bytes | Reserved | 0 | 0 |
-| 140 | 8 x 16 | text | Names of PD ports 1..8 | "USB-C n" | 0..15 characters each |
-| 268 | 2 x 16 | text | Names of USB-A ports 1..2 | "USB-A n" | 0..15 characters each |
+| 140 | 8 x 16 | text | Names of PD ports 1..8 | "PD-Portn" | 0..15 characters each |
+| 268 | 2 x 16 | text | Names of USB-A ports 1..2 | "USBA-Portn" | 0..15 characters each |
 | 300 | 8 x 8 | i32 pairs | Active calibration: gain (ppm), offset per channel | 1000000, 0 | as factory calibration |
 
 Layout version 2 adds the offsets 364 to 599. A record of version 1 is loaded as it is and these members get their defaults:
@@ -137,10 +137,10 @@ Layout version 2 adds the offsets 364 to 599. A record of version 1 is loaded as
 | 564 | 2 x 1 | u8 | PAC1720 sense range code | 3 (+/-80 mV) | 0..3 |
 | 566 | 2 x 1 | u8 | PAC1720 voltage sampling time code | 2 (10 ms) | 0..3 |
 | 568 | 2 x 1 | u8 | PAC1720 voltage averaging code | 0 (off) | 0..3 |
-| 570 | 2 x 2 | u16 | Upper voltage limit in mV | 39843 | 0..40000, above the lower limit |
-| 574 | 2 x 2 | u16 | Lower voltage limit in mV | 0 | 0..40000, below the upper limit |
-| 578 | 2 x 2 | i16 | Upper current limit in mA | 3970 | inside the selected range, above the lower limit |
-| 582 | 2 x 2 | i16 | Lower current limit in mA | -4002 | inside the selected range, below the upper limit |
+| 570 | 2 x 2 | u16 | Upper voltage limit in mV | 5500 | 0..40000, above the lower limit |
+| 574 | 2 x 2 | u16 | Lower voltage limit in mV | 4500 | 0..40000, below the upper limit |
+| 578 | 2 x 2 | i16 | Upper current limit in mA (reported current) | 700 | lowered by `CFG_PAC_CURRENT_OFFSET_MA` inside the selected range, above the lower limit |
+| 582 | 2 x 2 | i16 | Lower current limit in mA (reported current) | 0 | lowered by `CFG_PAC_CURRENT_OFFSET_MA` inside the selected range, below the upper limit |
 | 586 | 2 | bytes | Padding | 0 | 0 |
 | 588 | 4 | u32 | CAN nominal bit rate in bit/s | 0 | 0 = bit timing of the generated project, otherwise up to 1000000 |
 | 592 | 4 | u32 | CAN FD data bit rate in bit/s | 0 | 0 = bit timing of the generated project, otherwise up to 8000000 and not below the nominal bit rate |
@@ -149,7 +149,30 @@ Layout version 2 adds the offsets 364 to 599. A record of version 1 is loaded as
 | 598 | 1 | u8 | Prometheus endpoint | 1 | 0, 1 |
 | 599 | 1 | u8 | CAN FD frames with bit-rate switching | 1 | 0, 1 |
 
-The USB-A monitor defaults are the power-on values of the PAC1720, so a unit with default configuration behaves like one whose monitor was never written. The names and profiles of the ports 5 to 8 are stored but not used on this hardware, which has four USB-C PD ports.
+Layout version 3 adds the offsets 600 to 751:
+
+| Offset | Size | Type | Field | Default | Valid range |
+|---|---:|---|---|---|---|
+| 600 | 8 x 1 | u8 | Fault recovery of PD ports 1..8 | 0 | 0 manual, 1 automatic |
+| 608 | 8 x 1 | u8 | Largest number of automatic retries of PD ports 1..8 | `CFG_FAULT_RETRY_LIMIT_DEFAULT` | 0..255, 0 = no limit |
+| 616 | 8 x 2 | u16 | Retry delay of PD ports 1..8 in s | `CFG_FAULT_RETRY_DELAY_DEFAULT_S` | 1..`CFG_FAULT_RETRY_DELAY_MAX_S` |
+| 632 | 2 x 1 | u8 | Fault recovery of USB-A ports 1..2 | 0 | 0 manual, 1 automatic |
+| 634 | 2 x 1 | u8 | Largest number of automatic retries of USB-A ports 1..2 | `CFG_FAULT_RETRY_LIMIT_DEFAULT` | 0..255 |
+| 636 | 2 x 2 | u16 | Retry delay of USB-A ports 1..2 in s | `CFG_FAULT_RETRY_DELAY_DEFAULT_S` | 1..`CFG_FAULT_RETRY_DELAY_MAX_S` |
+| 640 | 8 x 1 | u8 | Protection mode of PD ports 1..8 | 0 | 0 factory settings of the controller, 1 stored settings |
+| 648 | 8 x 13 | u8 | Stored protection settings of PD ports 1..8 as register codes (see Hardware drivers) | factory values of the controller | per field, see `pd.prot_*` |
+
+Layout version 4 adds the offsets 752 to 911, the profile library:
+
+| Offset | Size | Type | Field | Default | Valid range |
+|---|---:|---|---|---|---|
+| 752 | 4 x 16 | text | Names of library profiles 1..4; empty = profile not in use | "Default", then empty | 0..15 characters each |
+| 816 | 4 x 22 | bytes | Library profiles 1..4: image of the MPQ4242 registers 00h..15h, as the stored profile of a port | the default profile (offset 380) | every object valid for `mpq4242_pdo_encode()` |
+| 904 | 8 x 1 | u8 | Library profile PD ports 1..8 follow | 0 | 0 own table, 1..4 library profile |
+
+A record of an earlier version is loaded as it is and the members it does not contain get their defaults. Values that are still the default of an earlier firmware are replaced by the present default when the record is loaded; values the user chose are kept: port names "USB-C n" and "USB-A n"; USB-A warning limits that are exactly the power-on limits of the PAC1720 (39843 mV, 0 mV, 3970 mA, -4002 mA); library profile names "Profile 1" (becomes "Default") and "Profile 2" to "Profile 4" when no port follows them (removed). A port that follows a profile without a name uses its own table.
+
+The USB-A sampling defaults are the power-on values of the PAC1720; the warning limit defaults are those of a USB 2.0 port (5 V +/-10 %, up to 0.7 A). The names and profiles of the ports 5 to 8 are stored but not used on this hardware, which has four USB-C PD ports.
 
 Ranges are enforced by the parameter registry when a value is written; coefficients outside their range found in a loaded record are replaced by gain 1, offset 0.
 

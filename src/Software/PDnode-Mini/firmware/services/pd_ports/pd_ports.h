@@ -42,6 +42,7 @@
 #define PD_PORTS_H
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 #include "fault_recovery.h"
@@ -67,7 +68,42 @@ typedef enum
   PD_PROFILE_STATE_FAILED = 3   /**< Writing or reading back the profile failed. */
 } pd_profile_state_t;
 
-/** State of one USB-PD port. */
+/** Phase of the connection in which a controller reported a fault. */
+typedef enum
+{
+  PD_FAULT_PHASE_NO_SINK = 0,   /**< No sink attached. */
+  PD_FAULT_PHASE_ATTACH,        /**< Sink attached within CFG_PD_FAULT_PHASE_MS, no contract yet. */
+  PD_FAULT_PHASE_NEGOTIATION,   /**< Sink attached for longer, still no contract. */
+  PD_FAULT_PHASE_TRANSITION,    /**< The selected power data object changed within CFG_PD_FAULT_PHASE_MS:
+                                     VBUS moves to the new voltage. */
+  PD_FAULT_PHASE_CONTRACT       /**< Contract stable for CFG_PD_FAULT_PHASE_MS or longer. */
+} pd_fault_phase_t;
+
+/** State of a port at the last poll that read STATUS1.FAULT, taken before the
+ *  firmware reacts to the fault. */
+typedef struct
+{
+  bool     valid;           /**< A fault was recorded since start-up. */
+  uint8_t  status[3];       /**< STATUS1, STATUS2, STATUS3 as read with the fault bit. */
+  uint8_t  previous[2];     /**< STATUS1, STATUS2 of the poll before; 0 when there was none. */
+  uint8_t  phase;           /**< ::pd_fault_phase_t. */
+  uint8_t  pdo_index;       /**< Selected object at the fault, 0 = no contract. */
+  uint8_t  previous_pdo;    /**< Selected object before the last change. */
+  bool     vbus_valid;      /**< vbus_mv holds a measurement. */
+  uint32_t vbus_mv;         /**< Measured VBUS in the poll of the fault. */
+  uint32_t enable_ms;       /**< Time since the output was switched on. */
+  uint32_t attach_ms;       /**< Time since the sink attached; 0 when none is attached. */
+  uint32_t change_ms;       /**< Time since the selected object changed last. */
+  uint32_t uptime_s;        /**< Uptime at the fault. */
+  uint8_t  consecutive;     /**< Polls in a row that read the fault bit, up to this one. */
+  uint32_t vout_set_mv;     /**< Output voltage setting (VOUT_H/VOUT_L) at the fault. */
+  uint32_t iout_limit_ma;   /**< Constant-current limit at the fault: IOUT_LIM converted to the fitted shunt
+                                 (CFG_PD_SHUNT_UOHM). */
+  bool     custom_profile;  /**< The firmware had written its stored profile (custom mode). */
+} pd_fault_snapshot_t;
+
+/** State of one USB-PD port. Members marked "negotiated" are reported by the
+ *  controller; "measured" members come from the board. */
 typedef struct
 {
   bool               present;          /**< An MPQ4242 was identified on this port since start-up. */
@@ -93,6 +129,7 @@ typedef struct
   bool               profile_modified; /**< The stored mode or profile differs from the one in effect:
                                             pd_ports_profile_apply() has not been called since the change. */
   uint32_t           profile_writes;   /**< Number of times the profile was written since start-up. */
+  pd_fault_snapshot_t last_fault;      /**< State at the last poll that read the fault bit. */
 } pd_port_info_t;
 
 /**
@@ -136,6 +173,16 @@ uint8_t pd_ports_count(void);
  * @return true when the port exists.
  */
 bool pd_ports_get(uint8_t port, pd_port_info_t *out);
+
+/**
+ * @brief  Describe when a fault was reported, for example
+ *         "PDO1>PDO4 +120ms, on +1650ms" or "negotiation, attach +180ms".
+ * @param  fault  Recorded fault.
+ * @param  text   Receives the text.
+ * @param  size   Size of the buffer.
+ * @return None
+ */
+void pd_ports_fault_phase_text(const pd_fault_snapshot_t *fault, char *text, size_t size);
 
 /**
  * @brief  Switch a port on or off and store the new state in the settings.

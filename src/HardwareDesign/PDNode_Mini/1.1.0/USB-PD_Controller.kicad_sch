@@ -21010,7 +21010,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "60cb7dfd-e4a4-4e48-8888-ecdebadc6fc3")
+		(uuid "60cb7dfd-e4a4-4e48-8888-ecdebadc6fc4")
 		(property "Reference" "IC31"
 			(at 229.87 253.9999 0)
 			(show_name no)
@@ -21154,22 +21154,22 @@
 			)
 		)
 		(pin "3"
-			(uuid "387d3924-e2d6-4c8f-bd38-0b0ff6fee342")
+			(uuid "387d3924-e2d6-4c8f-bd38-0b0ff6fee343")
 		)
 		(pin "4"
-			(uuid "91978eca-3bd6-48b1-90ad-d30fea7d8aa3")
+			(uuid "91978eca-3bd6-48b1-90ad-d30fea7d8aa4")
 		)
 		(pin "1"
-			(uuid "80cfadd0-2a61-4272-940c-2a33e8aff12d")
+			(uuid "80cfadd0-2a61-4272-940c-2a33e8aff12e")
 		)
 		(pin "5"
-			(uuid "55069e7d-2b16-4351-8451-f16924f74053")
+			(uuid "55069e7d-2b16-4351-8451-f16924f74054")
 		)
 		(pin "6"
-			(uuid "83051a7b-3a89-472e-a272-735ca73df0af")
+			(uuid "83051a7b-3a89-472e-a272-735ca73df0b0")
 		)
 		(pin "2"
-			(uuid "1c4e8416-2642-495b-9a8f-13c0ebe06e5e")
+			(uuid "1c4e8416-2642-495b-9a8f-13c0ebe06e5f")
 		)
 		(instances
 			(project "PDNode-Mini_110"

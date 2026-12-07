@@ -108,6 +108,11 @@ typedef struct
   uint16_t usba_fault_retry_delay_s[CFG_USBA_PORT_COUNT]; /**< Time the output stays off before a retry. */
   uint8_t  pd_protection_mode[CFG_PD_PORT_MAX];    /**< Protection settings: 0 the controller keeps its own, 1 the stored ones are written. */
   uint8_t  pd_protection[CFG_PD_PORT_MAX][SETTINGS_PD_PROTECTION_COUNT]; /**< Stored protection settings as register codes, see mpq4242.h. */
+
+  /* Layout version 4 */
+  char     pd_library_name[CFG_PD_LIBRARY_COUNT][SETTINGS_NAME_MAX]; /**< Names of the library profiles. */
+  uint8_t  pd_library[CFG_PD_LIBRARY_COUNT][SETTINGS_PD_PROFILE_BYTES]; /**< Library profiles in register form. */
+  uint8_t  pd_profile_source[CFG_PD_PORT_MAX];     /**< Library profile a port's stored profile was taken from, 1..CFG_PD_LIBRARY_COUNT; 0 = own table. */
 } settings_t;
 
 /**

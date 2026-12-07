@@ -6,6 +6,7 @@
 #include "power_mon.h"
 
 #include <stddef.h>
+#include <stdio.h>
 
 #include "CONFIG.h"
 #include "bsp_adc.h"
@@ -29,16 +30,13 @@ static SemaphoreHandle_t s_mutex;
  * The amplifier output is referenced to +1V25_REF:
  * I = (Vout - Vref) / (gain * Rshunt).
  *
- * @param  out_mv      Amplifier output in mV.
- * @param  ref_mv      Reference voltage in mV.
+ * @param  diff_uv     Amplifier output minus reference in microvolts.
  * @param  shunt_uohm  Shunt resistance in micro-ohm.
  * @return Current in mA.
  */
-static int32_t sense_current_ma(uint32_t out_mv, uint32_t ref_mv, uint32_t shunt_uohm)
+static int32_t sense_current_ma(int32_t diff_uv, uint32_t shunt_uohm)
 {
-  int64_t diff_mv = (int64_t)out_mv - (int64_t)ref_mv;
-
-  return (int32_t)((diff_mv * 1000000) / ((int64_t)CFG_SENSE_AMP_GAIN * (int64_t)shunt_uohm));
+  return (int32_t)(((int64_t)diff_uv * 1000) / ((int64_t)CFG_SENSE_AMP_GAIN * (int64_t)shunt_uohm));
 }
 
 /**
@@ -106,6 +104,16 @@ static uint32_t calibrated_mv(cal_channel_t channel, uint32_t raw_mv)
 }
 
 /**
+ * @brief  Absolute value of a current.
+ * @param  milliamp  Current in mA, either sign.
+ * @return Magnitude in mA.
+ */
+static int32_t magnitude_ma(int32_t milliamp)
+{
+  return (milliamp < 0) ? -milliamp : milliamp;
+}
+
+/**
  * @brief  Take one set of measurements and update the health flags.
  *         Called periodically from the power task.
  * @param  None
@@ -114,18 +122,21 @@ static uint32_t calibrated_mv(cal_channel_t channel, uint32_t raw_mv)
 void power_mon_poll(void)
 {
   power_mon_data_t data = { 0 };
-  uint32_t input_sense_mv = 0U;
-  uint32_t can_sense_mv = 0U;
+  uint32_t ref_uv = 0U;
+  int32_t input_uv = 0;
+  int32_t can_uv = 0;
   uint32_t mgmt_pin_mv = 0U;
   bool adc_ok;
   bool vin_ok;
 
   data.pgood = bsp_gpio_get(BSP_SIG_PGOOD);
 
-  adc_ok = bsp_adc_read_mv(BSP_ADC_REF_1V25, &data.ref_mv) &&
-           bsp_adc_read_mv(BSP_ADC_INPUT_CURRENT, &input_sense_mv) &&
-           bsp_adc_read_mv(BSP_ADC_CAN_CURRENT, &can_sense_mv) &&
+  /* Each amplifier output is read in turn with the reference in one start of
+     the ADC, so both see the same calibration. */
+  adc_ok = bsp_adc_read_diff_uv(BSP_ADC_INPUT_CURRENT, BSP_ADC_REF_1V25, CFG_SENSE_OVERSAMPLE, &input_uv, &ref_uv) &&
+           bsp_adc_read_diff_uv(BSP_ADC_CAN_CURRENT, BSP_ADC_REF_1V25, CFG_SENSE_OVERSAMPLE, &can_uv, NULL) &&
            bsp_adc_read_mv(BSP_ADC_VBUS_MGMT, &mgmt_pin_mv);
+  data.ref_mv = (ref_uv + 500U) / 1000U;
   vin_ok = power_mon_mux_read_mv(CFG_MUX_CH_VIN, &data.vin_mv);
   if (vin_ok)
   {
@@ -135,10 +146,11 @@ void power_mon_poll(void)
   if (adc_ok)
   {
     /* The reference is subtracted first, then the calibration is applied. */
-    data.input_ma = calibration_apply(CAL_INPUT_CURRENT,
-                                      sense_current_ma(input_sense_mv, data.ref_mv, CFG_INPUT_SHUNT_UOHM));
-    data.can_ma   = calibration_apply(CAL_CAN_CURRENT,
-                                      sense_current_ma(can_sense_mv, data.ref_mv, CFG_CAN_SHUNT_UOHM));
+    /* The currents are reported as magnitudes: the sign only reflects the
+       orientation of the sense amplifier and the offset around zero. */
+    data.input_ma = magnitude_ma(calibration_apply(CAL_INPUT_CURRENT,
+                                                   sense_current_ma(input_uv, CFG_INPUT_SHUNT_UOHM)));
+    data.can_ma   = magnitude_ma(calibration_apply(CAL_CAN_CURRENT, sense_current_ma(can_uv, CFG_CAN_SHUNT_UOHM)));
     data.vbus_mgmt_mv = calibrated_mv(CAL_MGMT_VBUS,
                                       (mgmt_pin_mv * (CFG_VBUS_MGMT_DIV_TOP_OHM + CFG_VBUS_MGMT_DIV_BOTTOM_OHM)) /
                                       CFG_VBUS_MGMT_DIV_BOTTOM_OHM);
@@ -153,8 +165,21 @@ void power_mon_poll(void)
   health_set(HEALTH_PGOOD_LOW, !data.pgood);
   if (vin_ok)
   {
-    health_set(HEALTH_VIN_UNDER, data.vin_mv < CFG_VIN_UNDERVOLTAGE_MV);
-    health_set(HEALTH_VIN_OVER, data.vin_mv > CFG_VIN_OVERVOLTAGE_MV);
+    bool under = data.vin_mv < CFG_VIN_UNDERVOLTAGE_MV;
+    bool over = data.vin_mv > CFG_VIN_OVERVOLTAGE_MV;
+
+    if (under || over)
+    {
+      char text[HEALTH_DETAIL_MAX];
+
+      (void)snprintf(text, sizeof(text), "input %lu.%02lu V, limit %lu.%02lu V",
+                     (unsigned long)(data.vin_mv / 1000U), (unsigned long)((data.vin_mv % 1000U) / 10U),
+                     (unsigned long)((under ? CFG_VIN_UNDERVOLTAGE_MV : CFG_VIN_OVERVOLTAGE_MV) / 1000U),
+                     (unsigned long)(((under ? CFG_VIN_UNDERVOLTAGE_MV : CFG_VIN_OVERVOLTAGE_MV) % 1000U) / 10U));
+      health_set_detail(under ? HEALTH_VIN_UNDER : HEALTH_VIN_OVER, text);
+    }
+    health_set(HEALTH_VIN_UNDER, under);
+    health_set(HEALTH_VIN_OVER, over);
   }
 
   (void)xSemaphoreTake(s_mutex, portMAX_DELAY);

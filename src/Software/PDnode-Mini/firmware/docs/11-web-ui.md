@@ -8,131 +8,142 @@ Open `http://<address>/` or, where mDNS is available and switched on, `http://<h
 
 | File | Content | Size | Compressed |
 |---|---|---:|---:|
-| `index.html` | Frame: header, navigation, login form | 1172 | 556 |
-| `app.css` | Style sheet | 6352 | 2166 |
-| `app.js` | Core: requests, formatting, input fields, login, navigation, refresh | 28839 | 8660 |
-| `dashboard.js` | Dashboard page | 11482 | 3247 |
-| `ports.js` | Port configuration page | 19626 | 5767 |
-| `system.js` | System settings page | 8127 | 2847 |
-| `maintenance.js` | Maintenance page | 9124 | 3135 |
-| `diagnostics.js` | Advanced diagnostics page | 17917 | 5909 |
+| `index.html` | Frame: side menu, top bar, login form | 1955 | 768 |
+| `app.css` | Style sheet | 14398 | 4180 |
+| `app.js` | Core: requests, formatting, input fields, login, navigation, refresh | 35916 | 10761 |
+| `dashboard.js` | Outputs page | 12315 | 3633 |
+| `ports.js` | Port setup page | 35246 | 9254 |
+| `system.js` | Settings page | 8185 | 2907 |
+| `maintenance.js` | Maintenance page | 7860 | 2819 |
+| `diagnostics.js` | Diagnostics page | 17361 | 5850 |
+| `advanced.js` | Advanced options page | 9030 | 2965 |
 
 Sizes in bytes; the script files include their documentation comments.
 
-The browser loads the frame, the style sheet and the core. The script of a page is loaded when the page is opened for the first time. The files are addressed with a tag in their address (`/app.js?v=<tag>`) that is calculated from the content of all files at build time; the server marks them as unchangeable, so a browser loads each file once per firmware version. The frame itself is checked at every load and answered with `304 Not Modified` while it is unchanged.
+The browser loads the frame, the style sheet and the core. The script of a page is loaded when the page is opened for the first time; because the device serves one connection at a time, a failed load is repeated twice after a short pause, and a remaining failure is shown with its reason ("the file could not be read from the device" or "a script error"). The files are addressed with a tag in their address (`/app.js?v=<tag>`) that is calculated from the content of all files at build time; the server marks them as unchangeable, so a browser loads each file once per firmware version. The frame itself is checked at every load and answered with `304 Not Modified` while it is unchanged.
 
 ### Data acquisition
 
-Only the page that is shown reads data. A page names the parameters it shows and its refresh period; the core requests exactly these parameters with `GET /api/params?p=<selection>` (section 9) and the descriptions of the same parameters once with `GET /api/meta?p=<selection>`. Five parameters for the header are added to every request. Nothing is requested while the browser tab is hidden. A request is started only after the previous one has been answered.
+Only the page that is shown reads data, and only the values it shows; a page requests whole groups (`pd.*`) only where it shows them, in the Ports and Interfaces views of the Diagnostics page. A page names the parameters it shows and its refresh period; the core requests exactly these parameters with `GET /api/params?p=<selection>` (section 9) and the descriptions of the same parameters once with `GET /api/meta?p=<selection>`. Five parameters for the header are added to every request. Nothing is requested while the browser tab is hidden. A request is started only after the previous one has been answered.
 
 | Page | Refresh period | Parameters requested |
 |---|---|---|
-| Dashboard | 1 s | Supply input, state and values of the outputs, state of CAN and USB: about 50 parameters |
-| Port configuration | 3 s | All parameters of the kind of port that is shown (USB-C or USB-A) |
-| System settings | 5 s | Settings of unit, network, CAN, SNMP and password protection |
+| Outputs | 0.5 s | State and values of the outputs, supply input, faults, network, CAN and USB: about 50 parameters |
+| Port setup | 3 s | Profiles tab: the profile library and the profile settings of the PD ports. Port tab: the settings and states the tab shows of the port kind that is shown (PD or USB-A), for PD with the names of the library profiles |
+| Settings | 5 s | Settings of unit, password protection, network, SNMP and CAN |
 | Maintenance | 2 s, 1 s while an update runs | Firmware update and calibration |
-| Advanced diagnostics | 2 s | The parameters of the view that is shown; the views Registers, Event log and Parameters read their data on request only |
+| Diagnostics | 2 s | The parameters of the view that is shown; the views Registers, Event log and Parameters read their data on request only |
+| Advanced options | 3 s | Protection settings of the PD port or measurement settings of the USB-A port that is shown |
 
-With the values of the PC-side test (section 11) a dashboard reply has about 1.4 KB; a reply with all parameters has about 8.0 KB.
+The device measures the outputs every 250 ms (`CFG_POWER_POLL_PERIOD_MS`), so the Outputs page shows every second measurement.
+
+With the values of the PC-side test (section 11) an Outputs page reply has about 1.4 KB; a reply with all parameters has about 9 KB.
 
 ## 2. Layout
 
-The header shows the label of the unit, the navigation, the state of the connection (online, offline, login required), the number of active faults, the marker "restart required" while a changed setting waits for a restart (`sys.restart_required`), the marker "unsaved changes" while configuration changes wait to be stored, the Log out button and "All outputs off".
+The side menu shows the label of the unit, the six pages, the state of the connection (online, offline, login required), the number of active faults, the marker "not saved" while configuration changes wait to be stored, the marker "restart required" while a changed setting waits for a restart (`sys.restart_required`) and the Log out button. A request that is not answered within 5 s is given up. The connection is shown as offline only after three failed refreshes in a row; a single refused or late request, which can happen because the device serves one connection at a time, keeps the values shown and is repeated with the next refresh. The top bar shows the page title and "All outputs OFF". On a narrow screen the side menu opens with the menu button.
+
+Ports are named the same on every page: PD-Port1 to PD-Port4 and USBA-Port1, USBA-Port2. A name the user gives a port is shown next to it; a stored name that only repeats the port name (also "USB-C 1" of an earlier firmware) is not shown.
 
 | Page | Purpose |
 |---|---|
-| Dashboard | Voltage, current and power of the supply input and of every output in large digits, output switches, status indicators, state and switches of the CAN and USB interfaces |
-| Port configuration | Per port: name, behaviour after a start, fault recovery; USB-C: power profile (fixed and PPS objects) and protection settings; USB-A: limits and measurement settings |
-| System settings | Unit label and identification, network, CAN, automation interfaces (SNMP, Prometheus), password protection, store, restart, factory reset |
+| Outputs | One box with the supply input, the active faults and the network on top; the PD ports two by two and the USB-A ports side by side, each in a box with its switch, voltage, current, power and state; CAN and USB in two boxes at the bottom |
+| Port setup | Profiles tab: the profile library. One tab per port: name, behaviour at power-up and after a fault; PD: the voltages the port offers; USB-A: warning limits |
+| Settings | Two columns: unit (label, identification, password protection) and SNMP with the Prometheus endpoint on the left, network and CAN on the right; a bar at the bottom of the window with Save settings, Restart and Factory reset |
 | Maintenance | Firmware update and calibration |
-| Advanced diagnostics | All low-level information: resources, tasks, fault history, complete port state, interface counters, register read-out, event log, parameter list |
+| Diagnostics | Low-level information: device, fault history with causes, complete port state, interface counters, register read-out, event log, parameter list |
+| Advanced options | Settings that rarely need a change: protection settings of the PD ports, measurement settings of the USB-A ports |
 
-Component part numbers, register contents, fault bits, memory figures and raw parameter names appear on the Advanced diagnostics page only. The page that is shown is kept in the address (`#ports`), so a reload shows the same page.
+Component part numbers, register contents, fault bits, memory figures and raw parameter names appear on the Diagnostics page only. The page that is shown is kept in the address (`#ports`), so a reload shows the same page.
 
 ### Measured, negotiated and unavailable values
 
 | Kind | Source | On the page |
 |---|---|---|
-| Measured | ADC of the MCU (supply, output voltage of the USB-C ports, CAN supply current, management VBUS) or the power monitor of the USB-A ports | Large digits on the dashboard |
-| Negotiated | Contract values the controller of a USB-C port reports | Text line "Contract: ..." below the digits; never in the place of a measurement |
-| Read back | Level of an output pin | Advanced diagnostics |
+| Measured | ADC of the MCU (supply, output voltage of the PD ports, CAN supply current, management VBUS) or the power monitor of the USB-A ports | Value boxes on the Outputs page |
+| Negotiated | Contract values the controller of a PD port reports | Separate row "Negotiated contract" with its own value boxes and the selected object ("PDO 2, fixed"); never in the place of a measurement |
+| Read back | Level of an output pin | Diagnostics |
 
-A value the device reports as not available (`null` in `/api/params`) is shown as "--", "-" or "not available". It is never shown as 0. The output current and power of a USB-C port (`pd.measured_current`, `pd.measured_power`) are always "--" on hardware 1.0.0, because the port outputs have no current measurement.
+A value the device reports as not available (`null` in `/api/params`) is shown as "--", "-" or "not available". It is never shown as 0. The output current and power of a PD port (`pd.measured_current`, `pd.measured_power`) are always "--" on hardware 1.0.0, because the port outputs have no current measurement. Currents are magnitudes: the device reports them without sign, and the page shows the magnitude of any current.
 
-## 3. Dashboard
+## 3. Outputs
 
 | Element | Content | Parameters |
 |---|---|---|
-| Supply input | Voltage, current, power; state of the internal supply rails | `in.voltage`, `in.current`, `in.power`, `in.pgood` |
-| Status | "Normal" or the number and the names of the active faults; network address and link | `sys.health`, `net.active_ip`, `net.link`, `net.speed` |
-| USB-C output (one card per port) | Status dot, name, switch, measured voltage, measured current and power ("--" on hardware 1.0.0), state line with the negotiated contract, status labels: PPS or fixed profile, current limit, device asks for more power, temperature warning, power profile not applied, fault, off after a fault, waiting for retry | `pd.name`, `pd.enable`, `pd.present`, `pd.comm_ok`, `pd.attached`, `pd.measured_*`, `pd.contract_*`, `pd.pps`, `pd.pdo`, `pd.current_limit`, `pd.mismatch`, `pd.temp_warning`, `pd.profile_state`, `pd.fault`, `pd.fault_state` |
-| USB-A output (one card per port) | Status dot, name, switch, measured voltage, current and power, state, status labels: fault, limit violated, off after a fault, waiting for retry | `usba.name`, `usba.enable`, `usba.voltage`, `usba.current`, `usba.power`, `usba.fault`, `usba.fault_state`, `usba.limit_status`, `usba.monitor_ok` |
-| CAN | Bus state, device on the bus, switch and state of the connector supply with measured current and power, switch and state of the termination | `can.bus_off`, `can.error_*`, `can.peer`, `can.supply`, `can.supply_state`, `can.current`, `can.power`, `can.termination`, `can.termination_state` |
+| PD port (one card per port) | Status dot, port name and given name, switch; row "Measured": voltage, current and power ("--" for current and power on hardware 1.0.0); row "Negotiated contract": number and type of the selected object, voltage, current and power of the contract ("--" and "none" without a contract; the voltage is "--" for a PPS contract); state (off, no device connected, device connected, port not responding, port not available); status labels: current limit, device wants more power, hot, profile not applied, fault, off after a fault, waiting for retry | `pd.name`, `pd.enable`, `pd.present`, `pd.comm_ok`, `pd.attached`, `pd.measured_*`, `pd.contract_*`, `pd.pdo`, `pd.pps`, `pd.current_limit`, `pd.mismatch`, `pd.temp_warning`, `pd.profile_state`, `pd.fault`, `pd.fault_state` |
+| USB-A port (one card per port) | Status dot, port name and given name, switch, measured voltage, current and power, state, status labels: fault, outside warning limits, off after a fault, waiting for retry | `usba.name`, `usba.enable`, `usba.voltage`, `usba.current`, `usba.power`, `usba.fault`, `usba.fault_state`, `usba.limit_status`, `usba.monitor_ok` |
+| Supply input | Voltage, current and power in one line; state of the internal supply rails | `in.voltage`, `in.current`, `in.power`, `in.pgood` |
+| Faults | Number and names of the active faults | `sys.health` |
+| Network | Address in use, link | `net.active_ip`, `net.link`, `net.speed` |
+| CAN | Bus state, switches of the connector supply and the termination | `can.bus_off`, `can.error_*`, `can.peer`, `can.supply`, `can.termination` |
 | USB | Active port, memory stick, front port supply | `usb.role`, `usb.stick`, `usb.front_fault` |
 
-A switch writes the requested state; the state of the output itself is in the diagnostics. "All outputs off" in the header switches all USB-C and USB-A outputs off with one request, after a confirmation.
+A switch writes the requested state; the state of the output itself is in the diagnostics. "All outputs OFF" switches all PD and USB-A outputs off with one request, after a confirmation.
 
-## 4. Port configuration
+## 4. Port setup
 
-Buttons at the top select one port; only this port is shown and only the parameters of its kind are requested. A field is written when it is changed.
+Tabs at the top select the profile library or one port; only the parameters of the selected tab are requested. A field is written when it is changed.
 
-### USB-C port
+### Power profiles and offered voltages
 
-| Card | Content | Parameters |
+A profile table has seven rows (power data objects). Columns: type (Off, Fixed, PPS), voltage in V, max current in A, the offer of the row ("20 V  5 A  100 W", for PPS "3.3-21 V  3 A  63 W") and, for a port, what the port offers now. Row 1 is always fixed 5 V. A PPS row offers every voltage from 3.3 V up to its voltage; the lowest voltage is not entered, the page always writes 3.3 V. Save writes every changed row with one request in the order type 0, voltage, lowest voltage, current, type; the device checks the object with the last step. A row above 100 W (or the limit of the parameter description) is not sent.
+
+| Tab / card | Content | Parameters |
 |---|---|---|
-| General | Name, state after a start, fault recovery (manual or automatic), largest number of retries, delay before a retry, fault recovery state; buttons Clear fault and Restart port | `pd.name`, `pd.startup`, `pd.fault_recovery`, `pd.fault_retry_limit`, `pd.fault_retry_delay`, `pd.fault_state`, `pd.fault_retries`, `pd.fault_clear`, `pd.restart` |
-| Power profile | Profile (factory configuration or stored profile), state, markers "changed, not applied" and "above 45 W: not validated", largest power stored and offered, table of the seven power data objects with type (off, fixed, PPS), voltage, lowest voltage, current and the object the port offers; buttons Apply and Copy from port | `pd.profile_mode`, `pd.profile_state`, `pd.profile_modified`, `pd.profile_max_power`, `pd.advertised_max_power`, `pd.pdo<k>_*`, `pd.advertised<k>`, `pd.profile_apply`, `pd.profile_copy` |
-| Protection | Mode (factory configuration or stored settings) and the thirteen protection settings as selection lists and number fields, state of the settings; button Copy from port | `pd.prot_mode`, `pd.prot_*`, `pd.prot_state`, `pd.prot_copy` |
+| Profiles | One button per profile in use and "+ New profile" while fewer than four exist; name and table of the selected profile, Save profile, Delete profile; the PD ports with a check box each and the profile they use now, Apply to the selected ports | `pdlib.*`, `pd.profile_source`, `pd.profile_mode`, `pd.profile_apply` |
+| PD port: general | Name, state at power-up, fault recovery (manual or automatic), retries, delay, fault recovery state; buttons Clear fault and Restart port; link "Protection" to the Advanced options page | `pd.name`, `pd.startup`, `pd.fault_recovery`, `pd.fault_retry_limit`, `pd.fault_retry_delay`, `pd.fault_state`, `pd.fault_retries`, `pd.fault_clear`, `pd.restart` |
+| PD port: offered voltages | "The port offers": Factory profile (45 W), one of the library profiles, or Own table; state, markers "saved, not sent to the port", "edited, not saved" and "above 45 W: not validated"; highest power set and offered; the table (editable for Own table only; for a library profile a copy of the profile; for the factory profile the objects the controller offers, or the factory profile of the MPQ4242-0001 while the controller cannot be read); Save and apply, Fill the table from the port | `pd.profile_mode`, `pd.profile_source`, `pd.profile_state`, `pd.profile_modified`, `pd.profile_max_power`, `pd.advertised_max_power`, `pd.pdo<k>_*`, `pd.advertised<k>`, `pd.profile_apply`, `pd.profile_copy` |
+| USB-A port: general | Name, state at power-up, fault recovery, retries, delay, fault recovery state; button Clear fault; link "Measurement" to the Advanced options page | `usba.name`, `usba.startup`, `usba.fault_recovery`, `usba.fault_retry_limit`, `usba.fault_retry_delay`, `usba.fault_state`, `usba.fault_retries`, `usba.fault_clear` |
+| USB-A port: warning limits | Limits that raise a warning, upper and lower voltage limit in V, upper and lower current limit in A | `usba.alert_enable`, `usba.voltage_high`, `usba.voltage_low`, `usba.current_high`, `usba.current_low` |
 
-The Store button of an object writes its fields with one request in the order type 0, voltage, lowest voltage, current, type; the device checks the object with the last step. An object whose voltage times current is above the power limit of the controller is not sent. A stored change takes effect with Apply. The rules of the profile are in the Hardware driver documentation, section 1.
+Choosing what a port offers asks for confirmation and applies the choice at once: Factory profile writes `pd.profile_mode` 0, a library profile writes `pd.profile_source` n, Own table writes `pd.profile_source` 0 and `pd.profile_mode` 1, each followed by `pd.profile_apply`. At first start only the profile "Default" exists; a profile without a name is not in use and is not offered anywhere. Save profile decides by the name: a name that an existing profile has (letter case ignored) replaces that profile, after a confirmation when it is not the one shown; a new name adds a profile in the first free place (at most four). The page writes every row, then the name (`pdlib.name`). Saving asks whether the ports that use the profile get the change now (`pdlib.apply`). Delete profile writes an empty name; ports that used the profile keep its voltages as their own table. The list "The port offers" of a PD port shows only the profiles in use. Apply to the selected ports writes `pd.profile_source` and `pd.profile_apply` for every newly selected port and `pd.profile_source` 0 for a port that is no longer selected; that port keeps its voltages as a table of its own.
 
-### USB-A port
+The device stores a USB-A limit only when the resulting configuration is valid (lower limit below upper limit, current limits inside the selected range). A violated limit is reported (health flag `usba_limit`) and does not switch the port.
 
-| Card | Content | Parameters |
+## 5. Settings
+
+| Section | Content | Parameters |
 |---|---|---|
-| General | Name, state after a start, fault recovery, retries, delay, fault recovery state; button Clear fault | `usba.name`, `usba.startup`, `usba.fault_recovery`, `usba.fault_retry_limit`, `usba.fault_retry_delay`, `usba.fault_state`, `usba.fault_retries`, `usba.fault_clear` |
-| Limits | Upper and lower voltage limit, upper and lower current limit, limits that raise the alert | `usba.voltage_high`, `usba.voltage_low`, `usba.current_high`, `usba.current_low`, `usba.alert_enable` |
-| Measurement | Sampling time, averaging and range of the current measurement, sampling time and averaging of the voltage measurement, full scale, marker "settings in effect" | `usba.current_sample_time`, `usba.current_averaging`, `usba.current_range`, `usba.voltage_sample_time`, `usba.voltage_averaging`, `usba.full_scale`, `usba.config_applied` |
-
-The device stores a limit only when the resulting configuration is valid (lower limit below upper limit, current limits inside the selected range). A violated limit is reported (health flag `usba_limit`) and does not switch the port.
-
-## 5. System settings
-
-| Card | Content | Parameters |
-|---|---|---|
-| Unit | Label; firmware version, hardware revision, serial number, operating time | `sys.label`, `sys.fw_version`, `sys.hw_version`, `sys.serial`, `sys.uptime` |
-| Network | DHCP, static address, netmask, gateway, DNS server, host name, mDNS; address in use, MAC address | `net.dhcp`, `net.ip`, `net.mask`, `net.gateway`, `net.dns`, `net.hostname`, `net.mdns`, `net.active_ip`, `net.mac` |
+| Unit | Label; firmware version, hardware revision, serial number, operating time; password protection, see section 8 | `sys.label`, `sys.fw_version`, `sys.hw_version`, `sys.serial`, `sys.uptime`, `auth.*` |
+| Network | DHCP, static address, netmask, gateway, host name, mDNS; address in use, MAC address | `net.dhcp`, `net.ip`, `net.mask`, `net.gateway`, `net.hostname`, `net.mdns`, `net.active_ip`, `net.mac` |
+| SNMP and metrics | SNMP agent, read and write community, Prometheus metrics | `snmp.enable`, `snmp.community_ro`, `snmp.community_rw`, `net.metrics` |
 | CAN | Node address, CAN FD frames, bit-rate switching, nominal and data bit rate, period of the status message; bit rates in use | `can.node_id`, `can.tx_fd`, `can.tx_brs`, `can.nominal_bitrate`, `can.data_bitrate`, `can.status_period`, `can.active_nominal_bitrate`, `can.active_data_bitrate`, `can.bitrate_fallback` |
-| Automation interfaces | SNMP agent, read and write community, Prometheus metrics | `snmp.enable`, `snmp.community_ro`, `snmp.community_rw`, `net.metrics` |
-| Password protection | See section 8 | |
-| Device | Store settings now, Restart, Factory reset (each destructive action asks for confirmation) | `sys.save`, `sys.reboot`, `sys.factory_reset` |
+| Bar at the bottom | Save settings, Restart, Factory reset (Restart and Factory reset ask for confirmation); stays visible while the page is scrolled | `sys.save`, `sys.reboot`, `sys.factory_reset` |
 
-Changes are stored automatically after a short delay. Address settings, host name, mDNS and the CAN bit rates take effect after a restart; the marker "restart required" in the header shows that such a change is waiting. A field that is being edited is not overwritten by the refresh.
+Changes are stored automatically after a short delay; Save settings stores them at once. Address settings, host name, mDNS and the CAN bit rates take effect after a restart; the marker "restart required" shows that such a change is waiting. A field that is being edited is not overwritten by the refresh.
 
 ## 6. Maintenance
 
 | Card | Content | Parameters |
 |---|---|---|
 | Update status | State (idle, receiving, verifying, copying, installing), progress, last result, running version, bootloader version | `fw.state`, `fw.progress`, `fw.result_text`, `sys.fw_version`, `fw.boot_version` |
-| Upload image | File selection and upload into the download slot (`POST /api/fw/upload`) | |
-| Stored images | The four slots with purpose and version; Install per slot; "Store running firmware" for the factory slot | `fw.slot_version`, `fw.install`, `fw.capture` |
+| Upload image | Choose file and Upload into the download slot (`POST /api/fw/upload`); version of the uploaded image; Install and restart | `fw.slot_version` (slot 1), `fw.install` |
 | Calibration | Per channel: raw value, calibrated value, gain, offset; Restore factory calibration | `cal.channel`, `cal.raw`, `cal.value`, `cal.gain`, `cal.offset`, `cal.factory_present`, `cal.restore_factory` |
 
-Install asks for confirmation. The device then checks the image, keeps the running firmware in the rollback slot and restarts; the bootloader replaces the application with the image and verifies it. The page loses the connection during that time and shows the result after the restart. See Firmware update specification and Calibration specification.
+Install asks for confirmation. The device then checks the image, keeps the running firmware in the rollback slot and restarts; the bootloader replaces the application with the image and verifies it. The page loses the connection during that time and shows the result after the restart. The other slots (rollback, factory) stay reachable through `fw.install` and `fw.capture` on every interface. See Firmware update specification and Calibration specification.
 
-## 7. Advanced diagnostics
+## 7. Diagnostics
 
 Buttons select a view; only the parameters of the view that is shown are requested.
 
 | View | Content | Parameters |
 |---|---|---|
-| System | Device identification; reset cause, watchdog, FreeRTOS heap (size, free, lowest free value), USBX memory pool, LwIP heap and receive buffers, I2C and SMBus error counters, ADC reference voltage; every task of the scheduler with the stack that was never used | `sys.reset_cause`, `sys.watchdog`, `sys.heap_*`, `usb.pool_*`, `net.heap_*`, `net.pbuf_*`, `sys.i2c_errors`, `sys.smbus_errors`, `in.reference`, `sys.task_*` |
-| Fault history | Every health flag: state, times set, time of the last setting and clearing | `sys.health`, `sys.fault_*` |
-| Ports | Complete state of all USB-C and USB-A ports, one column per port | `pd.*`, `usba.*` |
+| Device | Device identification; reset cause, watchdog, I2C and SMBus error counters, uptime | `sys.reset_cause`, `sys.watchdog`, `sys.i2c_errors`, `sys.smbus_errors`, `sys.uptime`, `sys.fw_version`, `sys.hw_version`, `sys.serial`, `net.mac`, `net.hostname`, `fw.boot_version` |
+| Fault history | Every health flag, active ones first, then the ones that occurred: name, what it means and what to do, the recorded cause ("Cause: PD-Port4 over-current"), state (active, occurred, never), times set, time of the last setting and clearing; Clear history | `sys.health`, `sys.fault_*`, `sys.clear_fault_history` |
+| Ports | Complete state of all PD and USB-A ports, one column per port | `pd.*`, `usba.*` |
 | Interfaces | CAN: address, frame format, bit rates and sample points in use, bus state, frame and error counters, requested state and read-back of supply and termination, supply current and power. USB: role, VBUS of the management port, console, memory stick, front port power switch | `can.*`, `usb.*` |
-| Registers | Register read-out of a USB-C port controller, the USB-A power monitor or the Ethernet PHY (`GET /api/registers`) | |
+| Registers | Register read-out of a PD port controller, the USB-A power monitor or the Ethernet PHY (`GET /api/registers`) | |
 | Event log | Messages of the device since the last restart, newest first (`GET /api/log`); read when the view is opened and with Refresh | |
 | Parameters | Every parameter with name, unit, access, number of instances, CAN group and item and SNMP numbers; built from `GET /api/meta`, so it always matches the firmware | |
+
+## 7a. Advanced options
+
+Buttons select a port; Port setup opens this page with the port shown there.
+
+| Port | Content | Parameters |
+|---|---|---|
+| PD port | Protection: mode (factory settings or the settings below), power reduction in two steps and switch-off when the port gets hot or the input voltage drops, blanking times, peak current limit; state of the settings; Fill from the port | `pd.prot_mode`, `pd.prot_*`, `pd.prot_state`, `pd.prot_copy` |
+| USB-A port | Measurement: sampling time, averaging and range of the current, sampling time and averaging of the voltage; largest current that can be measured; marker "in effect" | `usba.current_sample_time`, `usba.current_averaging`, `usba.current_range`, `usba.voltage_sample_time`, `usba.voltage_averaging`, `usba.full_scale`, `usba.config_applied` |
 
 ## 8. Password protection
 
@@ -194,8 +205,8 @@ curl -d "pd.enable.2=0" http://pdnode-mini.local/api/set
 
 ## 10. Changing the page
 
-Edit the files in `firmware/web/` and rebuild. CMake replaces the text `@WEB_TAG@` by the tag of the files, compresses every file (gzip) and converts the result into byte arrays (`web_<file>.inc`) that `interfaces/http/web_assets.c` includes; no additional tool is needed. A new page needs its script file in the file list of `firmware/cmake/firmware.cmake`, an entry in the table of `web_assets.c` and its title in `PAGE_TITLES` of `app.js`. The script registers the page with `registerPage(name, { period, needs, build, render })`. The scripts follow the same documentation rules as the C sources (`firmware/tools/check_style.py`).
+Edit the files in `firmware/web/` and rebuild. CMake replaces the text `@WEB_TAG@` by the tag of the files, compresses every file (gzip) and converts the result into byte arrays (`web_<file>.inc`) that `interfaces/http/web_assets.c` includes; no additional tool is needed. A new page needs its script file in the file list of `firmware/cmake/firmware.cmake`, an entry in the table of `web_assets.c` and its title and hint in `PAGE_TITLES` and `PAGE_HINTS` of `app.js`. The script registers the page with `registerPage(name, { period, needs, build, render })`; another page can open it with `openPage(name, args)`, and the page reads the arguments from `pageArgs[name]`. The scripts follow the same documentation rules as the C sources (`firmware/tools/check_style.py`).
 
 ## 11. Verification state
 
-The server side (files, cache handling, selection of parameters, API, metrics, login, sessions, register read-out) is covered by the PC-side tests. The pages were run in a browser environment on a PC (jsdom) against a program that serves the files of `firmware/web/` and imitates the API of the device with the parameters of the parameter reference and invented values, including values that are not available: every page, every port of the Port configuration page and every view of the Advanced diagnostics page is built and filled without a script error; no element identifier is used twice; switches, fields, the Store button of an object (five fields in the documented order), action buttons and "All outputs off" send the documented requests; the register read-out, the event log and the parameter list are shown. The pages have not been looked at in a real browser since they were restructured, and nothing has been tested against the device: the appearance, the login, the firmware upload and the behaviour on the hardware are not verified.
+The server side (files, cache handling, selection of parameters, API, metrics, login, sessions, register read-out) is covered by the PC-side tests. The pages were run in Chrome (desktop width and narrow width) against a program on a PC that serves the files of `firmware/web/` and imitates the API of the device with the parameters of the parameter table and invented values, including values that are not available and negative currents: all six pages are built and filled without a script error and were looked at; the Profiles tab stores a changed row in the documented order and sends `pdlib.apply` after the confirmation; Apply to the selected ports, the choice of what a PD port offers and the Protection link send or show what is documented; the fault history shows the recorded cause. Nothing has been tested against the device: the login, the firmware upload and the behaviour on the hardware are not verified.

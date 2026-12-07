@@ -7,19 +7,34 @@
 <link rel="stylesheet" href="/app.css?v=@WEB_TAG@">
 </head>
 <body>
-<header class="top">
-  <div class="brand"><b>PDNode-Mini</b><span id="sLabel"></span></div>
-  <nav id="nav"></nav>
-  <div class="status">
-    <span class="pill" id="pConn">connecting</span>
-    <span class="pill" id="pHealth" hidden></span>
-    <span class="pill warn" id="pRst" hidden>restart required</span>
-    <span class="pill" id="pSave" hidden>unsaved changes</span>
+<div class="bg"></div>
+<div class="noise"></div>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div><h1>PDNode-Mini</h1><div class="sub" id="sLabel"></div></div>
+    </div>
+    <div class="nav" id="nav" role="navigation" aria-label="Pages"></div>
+    <div class="card side">
+      <div class="row"><span>Connection</span><span class="pill" id="pConn">connecting</span></div>
+      <div class="row"><span>Faults</span><span class="pill" id="pHealth" hidden></span></div>
+      <div class="row" id="rSave" hidden><span>Settings</span><span class="pill warn" id="pSave">not saved</span></div>
+      <div class="row" id="rRst" hidden><span>Restart</span><span class="pill warn" id="pRst">required</span></div>
+    </div>
     <button class="btn" id="logout" hidden>Log out</button>
-    <button class="btn danger" id="allOff">All outputs off</button>
+  </aside>
+  <div class="content">
+    <header class="topbar">
+      <div class="topleft">
+        <button class="hamb" id="hamb" aria-label="Open menu">&#9776;</button>
+        <div class="titleblock"><p class="title" id="pageTitle"></p><div class="crumb" id="pageCrumb"></div></div>
+      </div>
+      <div class="toolbar"><button class="btn danger" id="allOff">All outputs OFF</button></div>
+    </header>
+    <main class="main" id="main"></main>
   </div>
-</header>
-<main id="main"></main>
+</div>
 <div id="login"><div class="card"><div class="label">PDNode-Mini</div><div class="value">Login</div>
   <input type="password" id="lPw" placeholder="Password" autocomplete="current-password">
   <button class="btn pri" id="lGo">Log in</button><div class="hint" id="lMsg" style="margin-top:10px"></div></div></div>

@@ -30,6 +30,8 @@ static volatile uint32_t s_flags;
 static volatile uint32_t s_history;
 /** Record of every flag. */
 static health_event_t s_events[HEALTH_FLAG_COUNT];
+/** Cause of the last occurrence of every flag. */
+static char s_details[HEALTH_FLAG_COUNT][HEALTH_DETAIL_MAX];
 /** Registered tasks. */
 static health_task_t s_tasks[HEALTH_TASKS_MAX];
 
@@ -129,6 +131,74 @@ void health_set(health_flag_t flag, bool active)
     syslog_write(active ? SYSLOG_WARNING : SYSLOG_INFO, "health flag %s (0x%05lX) %s", (name != NULL) ? name : "?",
                  (unsigned long)flag, active ? "set" : "cleared");
   }
+}
+
+/**
+ * @brief  Record the cause of a health flag. The text is kept after the flag
+ *         is cleared.
+ * @param  flag  Flag the text belongs to.
+ * @param  text  Cause, terminated; cut to HEALTH_DETAIL_MAX - 1 characters.
+ * @return None
+ */
+void health_set_detail(health_flag_t flag, const char *text)
+{
+  uint32_t bit = flag_bit(flag);
+
+  if ((bit >= HEALTH_FLAG_COUNT) || (text == NULL))
+  {
+    return;
+  }
+  taskENTER_CRITICAL();
+  (void)strncpy(s_details[bit], text, HEALTH_DETAIL_MAX - 1U);
+  s_details[bit][HEALTH_DETAIL_MAX - 1U] = '\0';
+  taskEXIT_CRITICAL();
+}
+
+/**
+ * @brief  Read the cause recorded for a health flag.
+ * @param  bit   Bit number of the flag, 0..HEALTH_FLAG_COUNT-1.
+ * @param  text  Receives the cause; empty when none was recorded.
+ * @param  size  Size of the buffer.
+ * @return true when the bit is in use.
+ */
+bool health_detail_get(uint32_t bit, char *text, size_t size)
+{
+  if ((bit >= HEALTH_FLAG_COUNT) || (text == NULL) || (size == 0U))
+  {
+    return false;
+  }
+  taskENTER_CRITICAL();
+  (void)strncpy(text, s_details[bit], size - 1U);
+  taskEXIT_CRITICAL();
+  text[size - 1U] = '\0';
+  return true;
+}
+
+/**
+ * @brief  Clear the fault history; a flag that is set keeps its cause and
+ *         setting time and counts once.
+ * @param  None
+ * @return None
+ */
+void health_history_clear(void)
+{
+  taskENTER_CRITICAL();
+  s_history = s_flags;
+  for (uint32_t bit = 0U; bit < HEALTH_FLAG_COUNT; bit++)
+  {
+    if ((s_flags & (1UL << bit)) != 0U)
+    {
+      s_events[bit].count = 1U;
+      s_events[bit].cleared_s = 0U;
+    }
+    else
+    {
+      (void)memset(&s_events[bit], 0, sizeof(s_events[bit]));
+      s_details[bit][0] = '\0';
+    }
+  }
+  taskEXIT_CRITICAL();
+  syslog_write(SYSLOG_INFO, "fault history cleared");
 }
 
 /**
@@ -243,6 +313,7 @@ bool health_tasks_ok(void)
   if ((stalled != NULL) && ((s_flags & (uint32_t)HEALTH_TASK_STALLED) == 0U))
   {
     syslog_write(SYSLOG_ERROR, "task %s stopped responding, watchdog is no longer refreshed", stalled);
+    health_set_detail(HEALTH_TASK_STALLED, stalled);
   }
   health_set(HEALTH_TASK_STALLED, stalled != NULL);
   return stalled == NULL;

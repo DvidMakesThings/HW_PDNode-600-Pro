@@ -21,13 +21,17 @@ Register map: MPS MPQ4242 datasheet rev. 1.0, section "I2C register map". All co
 | Function | Capability |
 |---|---|
 | `mpq4242_identify()` | Checks manufacturer ID (0x09) and device ID (0x58) |
-| `mpq4242_read_status()` | Reads and decodes STATUS1, STATUS2, STATUS3, FW_REV, MAX_REQ_CUR, VOUT_H/L |
+| `mpq4242_read_status()` | Reads and decodes STATUS1, STATUS2, STATUS3, FW_REV, MAX_REQ_CUR, VOUT_H/L, IOUT_LIM |
 | `mpq4242_read_reg()` | Reads one register |
 | `mpq4242_write_reg()` | Writes one register; enables the device clock first (CLK_ON), which is stopped without a sink |
 
-Decoded status: sink attached, CC polarity, fault, short to supply, constant-current limiting, NTC event, input-low flags, over-temperature warnings, selected PDO index and type (fixed / PPS), contract power (0.5 W steps), capability mismatch, give-back, 5 A cable, firmware revision, maximum requested current (20 mA steps), output voltage setting.
+Decoded status: sink attached, CC polarity, fault, short to supply, constant-current limiting, NTC event, input-low flags, over-temperature warnings, selected PDO index and type (fixed / PPS), contract power (0.5 W steps), capability mismatch, give-back, 5 A cable, firmware revision, maximum requested current (20 mA steps), output voltage setting, constant-current limit setting (IOUT_LIM, 50 mA steps).
 
 STATUS1 and STATUS2 are cleared by reading; an event is reported by exactly one poll. `pd.fault_events` counts them.
+
+STATUS1 bits (datasheet, register 0x30): D7 ATTACHED, D6 NTC2_ENTER, D5 POL, D4 SHORT_VBATT, D3 FAULT, D2 OTP_PAGE, D1 CC_CV, D0 NTC_ENTER. OTP_PAGE is 1 on a controller with a programmed factory configuration (MPQ4242-0001): 0x04 without a sink is the normal reading. FAULT only says that one of over-current, over-temperature or a pin short to the supply occurred; CC_CV says that the output was in its constant-current limit at some time since the last read, which a sink with input capacitance also causes for a moment. In fixed-PDO mode the controller answers a current above its constant-current limit with a hard reset, a persisting over-current with hiccup mode; it protects itself without the firmware. VCONN is limited to 100 mW unless GPIO2 is configured for a VCONN supply. The FAULT pin of the controller is not connected to the MCU on this hardware; faults are only seen through the status poll (`CFG_POWER_POLL_PERIOD_MS`).
+
+When a poll reads STATUS1.FAULT, the firmware records the registers of this poll and of the poll before, the phase of the connection (no sink, attach, negotiation, change of the selected object, stable contract), VBUS and the times since enable, attach and the last change of the selected object, before it reacts (`pd.fault_registers`, `pd.fault_phase`, `pd.fault_vbus`, `pd.fault_time`, and in `pd.fault_setpoint` the output voltage and current limit settings with the profile in effect; two lines in the event log). The port is switched off after `CFG_PD_FAULT_CONFIRM_POLLS` polls in a row with the fault bit (default 1).
 
 Power data objects (`mpq4242_pdo.c`, no bus access, tested on the PC):
 
@@ -100,6 +104,8 @@ Protection of the controller that the firmware does not offer, with the reason:
 | Output over-voltage protection (117 % of the reference, absolute about 25 V), input under-voltage lockout (4.3 V), hiccup after over-current | Fixed in the controller |
 
 Not verified on hardware: writing a protection setting and its effect.
+
+Current sense: the MPQ4242 measures the output current across the shunt in the USB ground return (ISENS+ / ISENS-). All its current values (IOUT_LIM, the constant-current limit that follows the contract, the IMON output) are scaled for RSENS = 10 mOhm, an OTP setting. Hardware 1.0.0 is reworked to 12 mOhm shunts (R93, R115, R137, R159, Isabellenhuette SMS-R012-1.0; `CFG_PD_SHUNT_UOHM`), because the 4-pad footprint did not connect the sense pads of the 2-terminal resistors first fitted. With 12 mOhm the converter limits at 10/12 of its setting: 3.6 A in IOUT_LIM is 3.0 A at the output. `pd.fault_setpoint` and the fault log show the converted value.
 
 Not verified on hardware: writing a profile, the reaction of a sink to the new capabilities, that driving the enable input low restores the factory configuration, and operation above 45 W. For the last point the datasheet names two items that belong to the electrical validation and are not handled by the firmware: an external high-side MOSFET "can be added to improve system efficiency, especially for PD applications exceeding 45W", and the constant-current limit register IOUT_LIM has the default 3.6 A; how the limit follows an object with a higher current while the PD engine controls the output was not determined from the datasheet. The factory contents of the registers 00h..15h of the fitted MPQ4242-0001 are read from the device at run time (`pd.advertised<k>`); the firmware does not assume them.
 

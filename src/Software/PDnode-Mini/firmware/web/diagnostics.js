@@ -1,7 +1,7 @@
 /**
  * @file   diagnostics.js
  * @brief  Advanced diagnostics page of the PDNode-Mini web interface. It holds the low-level information in
- *         views that are selected with buttons: system resources and tasks, fault history, the complete state of
+ *         views that are selected with buttons: device identification, fault history, the complete state of
  *         the ports, the interfaces, register read-out, event log and the list of all parameters. Only the
  *         parameters of the view that is shown are requested.
  */
@@ -17,16 +17,7 @@ const TEMP_WARNINGS = ['warning 1', 'warning 2'];
 const INPUT_LOW = ['below threshold 1', 'below threshold 2'];
 /** Rows of the System card on the Diagnostics page: [label, parameter name, texts of the bits]. */
 const DIAG_SYS = [['Reset cause', 'sys.reset_cause', RESET_CAUSES], ['Watchdog enabled', 'sys.watchdog'],
-  ['Heap size', 'sys.heap_size'], ['Heap free', 'sys.heap_free'], ['Heap free, lowest value', 'sys.heap_min_free'],
-  ['USB memory pool size', 'usb.pool_size'], ['USB memory pool free', 'usb.pool_free'],
-  ['USB memory pool free, lowest value', 'usb.pool_min_free'],
-  ['Network heap size', 'net.heap_size'], ['Network heap in use', 'net.heap_used'],
-  ['Network heap in use, highest value', 'net.heap_max_used'], ['Network heap, failed allocations', 'net.heap_errors'],
-  ['Receive buffers', 'net.pbuf_count'], ['Receive buffers in use', 'net.pbuf_used'],
-  ['Receive buffers in use, highest value', 'net.pbuf_max_used'],
-  ['Receive buffers, failed allocations', 'net.pbuf_errors'],
-  ['I2C errors', 'sys.i2c_errors'], ['SMBus errors', 'sys.smbus_errors'], ['ADC reference voltage', 'in.reference'],
-  ['Restart required', 'sys.restart_required']];
+  ['I2C errors', 'sys.i2c_errors'], ['SMBus errors', 'sys.smbus_errors']];
 /** Rows of the USB-C PD table on the Diagnostics page: [label, parameter name, texts of the bits]. */
 const DIAG_PD = [['Controller', 'pd.controller'], ['Controller answers', 'pd.comm_ok'],
   ['Enable output on (read back)', 'pd.state'], ['Device attached', 'pd.attached'],
@@ -36,7 +27,10 @@ const DIAG_PD = [['Controller', 'pd.controller'], ['Controller answers', 'pd.com
   ['Output voltage register (setting)', 'pd.vout_register'], ['Measured voltage', 'pd.measured_voltage'],
   ['Measured current', 'pd.measured_current'], ['Measured power', 'pd.measured_power'],
   ['Age of the measurement', 'pd.measured_age'], ['Current limit active', 'pd.current_limit'],
-  ['Fault', 'pd.fault'], ['Fault events', 'pd.fault_events'], ['Cable for 5 A', 'pd.cable_5a'],
+  ['Fault', 'pd.fault'], ['Fault events', 'pd.fault_events'], ['Last fault: registers', 'pd.fault_registers'],
+  ['Last fault: phase', 'pd.fault_phase'], ['Last fault: VBUS', 'pd.fault_vbus'],
+  ['Last fault: uptime', 'pd.fault_time'], ['Last fault: settings', 'pd.fault_setpoint'],
+  ['Cable for 5 A', 'pd.cable_5a'],
   ['Capability mismatch', 'pd.mismatch'], ['Plug flipped', 'pd.plug_flipped'],
   ['Over-temperature warning', 'pd.temp_warning', TEMP_WARNINGS], ['NTC event', 'pd.ntc_event'],
   ['Input voltage low', 'pd.input_low', INPUT_LOW], ['Short to supply', 'pd.short_to_supply'],
@@ -55,8 +49,8 @@ const USB_ROLES = ['stopped', 'device (management port)', 'host (front port)'];
 const LOG_LEVELS = 'IWE';
 /** Views of the page: name, title and the parameters the view shows. */
 const DIAG_VIEWS = [
-  ['system', 'System', ['sys.reset_cause,watchdog,heap_*,i2c_errors,smbus_errors,task_*,uptime,fw_version,' +
-    'hw_version,serial', 'usb.pool_*', 'net.heap_*,pbuf_*,mac,hostname', 'in.reference', 'fw.boot_version']],
+  ['system', 'Device', ['sys.reset_cause,watchdog,i2c_errors,smbus_errors,uptime,fw_version,hw_version,serial',
+    'net.mac,hostname', 'fw.boot_version']],
   ['faults', 'Fault history', ['sys.fault_*']],
   ['ports', 'Ports', ['pd.*', 'usba.*']],
   ['interfaces', 'Interfaces', ['can.*', 'usb.*']],
@@ -199,7 +193,7 @@ function diagBuild(root) {
     '</table></div>';
   let devices = '';
   for (let number = 1; number <= params['pd.count']; number++) {
-    devices += '<option value="pd' + number + '">USB-C ' + number + ' controller (MPQ4242)</option>';
+    devices += '<option value="pd' + number + '">' + portLabel('pd', number) + ' controller (MPQ4242)</option>';
   }
   devices += '<option value="pac">USB-A power monitor (PAC1720)</option><option value="phy">Ethernet PHY</option>';
   root.innerHTML = '<div class="btns" id="dgSel" style="margin-top:0">' + DIAG_VIEWS.map(view =>
@@ -207,11 +201,14 @@ function diagBuild(root) {
     '<div id="dg-system" style="margin-top:14px"><div class="grid two"><div>' +
     cardHtml('Device', '<div class="row"><span>Microcontroller</span><span class="mono">STM32C5A3VGT6</span></div>' +
       rowsHtml('ddR', DIAG_DEVICE) + '<div class="row"><span>Uptime</span><span class="mono" id="dgUp">-</span></div>') +
-    cardHtml('Resources', rowsHtml('dsR', DIAG_SYS)) + '</div>' +
-    cardHtml('Tasks', table('dTasks', ['Task', 'Supervised', 'Stack never used'])) + '</div></div>' +
-    '<div id="dg-faults" style="margin-top:14px">' + cardHtml('Health flags since the start', table('dFaults',
-      ['Flag', 'State', 'Times set', 'Last set (uptime)', 'Last cleared (uptime)'])) + '</div>' +
-    '<div id="dg-ports" style="margin-top:14px">' + cardHtml('USB-C ports', '<div class="scroll"><table id="tPd">' +
+    '</div>' + cardHtml('State', rowsHtml('dsR', DIAG_SYS)) + '</div></div>' +
+    '<div id="dg-faults" style="margin-top:14px">' + cardHtml('Faults since the start', '<div class="note">Active: ' +
+      'the condition is present now. Occurred: it was present since the start or since the history was cleared ' +
+      'and has gone away by itself; nothing needs to be done unless it comes back.</div>' + table('dFaults',
+      ['Fault', 'State', 'Times', 'Last set (uptime)', 'Last cleared (uptime)']) + '<div class="btns">' +
+      '<button class="btn" data-act="sys.clear_fault_history" data-confirm="Clear the fault history? Active faults ' +
+      'stay listed.">Clear history</button></div>') + '</div>' +
+    '<div id="dg-ports" style="margin-top:14px">' + cardHtml('PD ports', '<div class="scroll"><table id="tPd">' +
       '</table></div>') + cardHtml('USB-A ports', '<div class="scroll"><table id="tUa"></table></div>') + '</div>' +
     '<div id="dg-interfaces" style="margin-top:14px"><div class="grid two">' + cardHtml('CAN', table('dCan')) +
     cardHtml('USB', table('dUsb')) + '</div></div>' +
@@ -247,43 +244,45 @@ function diagFill(id, rows) {
 }
 
 /**
- * @brief  Show the System view: identification, the rows of DIAG_SYS and the task list with the stack space that
- *         was never used.
+ * @brief  Show the Device view: identification and the rows of DIAG_SYS.
  * @param  None
  * @return None
  */
 function diagRenderSystem() {
-  let html = '';
   renderRows('ddR', DIAG_DEVICE, 0);
   renderRows('dsR', DIAG_SYS, 0);
   byId('dgUp').textContent = formatUptime(params['sys.uptime']);
-  params['sys.task_name'].forEach((name, index) => {
-    if (name) {
-      html += '<tr><td class="mono">' + escapeHtml(name) + '</td><td>' + paramText('sys.task_supervised', index) +
-        '</td><td class="mono">' + paramText('sys.task_stack_free', index) + '</td></tr>';
-    }
-  });
-  byId('dTasks').innerHTML = html;
 }
 
 /**
- * @brief  Show the Fault history view: every health flag with its state, counter and times. A time the device
- *         reports as not available is shown as "-".
+ * @brief  Show the Fault history view. Active faults come first, then faults that occurred since the start, then
+ *         the others. Every fault shows what it means and, once it occurred, the cause the device recorded the
+ *         last time (which port, what happened). A time the device reports as not available is shown as "-".
  * @param  None
  * @return None
  */
 function diagRenderFaults() {
-  let html = '';
+  const rows = [];
   params['sys.fault_name'].forEach((name, bit) => {
     if (name) {
-      const active = params['sys.health'] & (1 << bit);
-      html += '<tr><td>' + (HEALTH[bit] || '') + ' <span class="mono">(' + escapeHtml(name) + ')</span></td><td>' +
-        '<span class="pill ' + (active ? 'bad">active' : '">inactive') + '</span></td><td class="mono">' +
-        params['sys.fault_count'][bit] + '</td><td class="mono">' +
-        formatOrDash(params['sys.fault_set_time'][bit], formatUptime) + '</td><td class="mono">' +
-        formatOrDash(params['sys.fault_clear_time'][bit], formatUptime) + '</td></tr>';
+      const active = !!(params['sys.health'] & (1 << bit));
+      const count = params['sys.fault_count'][bit];
+      rows.push({ bit, name, active, count, rank: active ? 0 : count ? 1 : 2 });
     }
   });
+  rows.sort((a, b) => a.rank - b.rank || a.bit - b.bit);
+  let html = '';
+  for (const row of rows) {
+    const detail = (params['sys.fault_detail'] || [])[row.bit] || '';
+    const state = row.active ? '<span class="pill bad">active</span>' : row.count ?
+      '<span class="pill warn">occurred</span>' : '<span class="pill">never</span>';
+    html += '<tr class="' + (row.rank == 2 ? 'quiet' : '') + '"><td><b>' + escapeHtml(HEALTH[row.bit] || row.name) +
+      '</b>' + (row.count && detail ? '<div class="cause">' + (row.active ? 'Cause: ' : 'Last cause: ') +
+      escapeHtml(detail) + '</div>' : '') + '<div class="hint">' + (HEALTH_INFO[row.bit] || '') + '</div></td><td>' +
+      state + '</td><td class="mono">' + row.count + '</td><td class="mono">' +
+      formatOrDash(params['sys.fault_set_time'][row.bit], formatUptime) + '</td><td class="mono">' +
+      formatOrDash(params['sys.fault_clear_time'][row.bit], formatUptime) + '</td></tr>';
+  }
   byId('dFaults').innerHTML = html;
 }
 
@@ -339,8 +338,8 @@ function diagRender() {
   } else if (diagView == 'faults') {
     diagRenderFaults();
   } else if (diagView == 'ports') {
-    renderParamTable(byId('tPd'), DIAG_PD, params['pd.name'].map((name, index) => name || 'USB-C ' + (index + 1)));
-    renderParamTable(byId('tUa'), DIAG_UA, params['usba.name'].map((name, index) => name || 'USB-A ' + (index + 1)));
+    renderParamTable(byId('tPd'), DIAG_PD, params['pd.name'].map((name, index) => portLabel('pd', index + 1)));
+    renderParamTable(byId('tUa'), DIAG_UA, params['usba.name'].map((name, index) => portLabel('usba', index + 1)));
   } else if (diagView == 'interfaces') {
     diagRenderInterfaces();
   }

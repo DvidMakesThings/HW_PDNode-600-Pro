@@ -198,6 +198,16 @@ void health_set(health_flag_t f, bool a)
   }
 }
 
+/**
+ * @brief  Stand-in for the health service: the cause text is discarded.
+ * @param  f  Flag.
+ * @param  t  Cause text.
+ * @return None
+ */
+void health_set_detail(health_flag_t f, const char *t)
+{
+}
+
 /** Number of failed checks. */
 static int fails;
 
@@ -310,8 +320,8 @@ int main(void)
   CHECK("blank EEPROM: defaults in effect", !reboot());
   settings_get(&s);
   CHECK("defaults: USB-A off, CAN termination on, port names",
-        s.usba_enable_mask == 0 && s.can_termination == 1 && strcmp(s.pd_name[2], "USB-C 3") == 0 &&
-        strcmp(s.usba_name[1], "USB-A 2") == 0 && s.cal[0].gain_ppm == 1000000);
+        s.usba_enable_mask == 0 && s.can_termination == 1 && strcmp(s.pd_name[2], "PD-Port3") == 0 &&
+        strcmp(s.usba_name[1], "USBA-Port2") == 0 && s.cal[0].gain_ppm == 1000000);
   CHECK("memory map header written",
         g_ee[0] == 'P' && g_ee[1] == 'D' && g_ee[2] == 'N' && g_ee[3] == 'E' && g_ee[4] == CFG_NVM_MAP_VERSION);
   w = g_writes;
@@ -379,7 +389,7 @@ int main(void)
     reboot();
     settings_get(&s);
     CHECK("older record loads, new members get defaults",
-          strcmp(s.label, "Old firmware") == 0 && s.can_node_id == 9 && strcmp(s.pd_name[0], "USB-C 1") == 0 &&
+          strcmp(s.label, "Old firmware") == 0 && s.can_node_id == 9 && strcmp(s.pd_name[0], "PD-Port1") == 0 &&
           s.cal[3].gain_ppm == 1000000);
     {
       mpq4242_pdo_t pdo;
@@ -391,10 +401,72 @@ int main(void)
             mpq4242_pdo_decode(s.pd_profile[3], 5, &pdo) && pdo.type == MPQ4242_PDO_OFF &&
             mpq4242_pdo_image_max_power_mw(s.pd_profile[0]) <= 45000);
       CHECK("older record: monitor, CAN and service defaults",
-            s.usba_current_range[1] == 3 && s.usba_voltage_high_mv[0] == 39843 && s.usba_current_low_ma[1] == -4002 &&
+            s.usba_current_range[1] == 3 && s.usba_voltage_high_mv[0] == 5500 && s.usba_voltage_low_mv[1] == 4500 &&
+            s.usba_current_high_ma[0] == 700 && s.usba_current_low_ma[1] == 0 &&
             s.usba_alert_enable[0] == 3 && s.can_nominal_bitrate == 0 && s.can_data_bitrate == 0 &&
             s.can_tx_brs == 1 && s.snmp_enable == 1 && s.metrics_enable == 1 && s.net_mdns == 1);
     }
+  }
+
+  {
+    /* Record of layout version 3: port names that are still the earlier
+       defaults get the present defaults, the profile library its defaults. */
+    static settings_t old;
+    nvm_store_t st = { CFG_SETTINGS_ADDR_COPY_A, CFG_SETTINGS_ADDR_COPY_B, CFG_SETTINGS_AREA_SIZE, 0x4D4E4450UL, 3,
+                       (uint16_t)offsetof(settings_t, pd_library_name) };
+
+    memset(g_ee + CFG_SETTINGS_ADDR_COPY_A, 0xFF, 2 * CFG_SETTINGS_AREA_SIZE);
+    settings_get(&old);
+    strcpy(old.pd_name[0], "USB-C 1");
+    strcpy(old.pd_name[1], "Camera");
+    strcpy(old.pd_name[2], "USB-C 1");
+    strcpy(old.usba_name[1], "USB-A 2");
+    old.usba_voltage_high_mv[0] = 39843;
+    old.usba_voltage_low_mv[0] = 0;
+    old.usba_current_high_ma[0] = 3970;
+    old.usba_current_low_ma[0] = -4002;
+    old.usba_voltage_high_mv[1] = 39843;
+    old.usba_voltage_low_mv[1] = 0;
+    old.usba_current_high_ma[1] = 1500;
+    old.usba_current_low_ma[1] = -4002;
+    CHECK("version 3 record written", nvm_store_save(&st, &old));
+    reboot();
+    settings_get(&s);
+    CHECK("version 3: earlier default names renamed, own names and other numbers kept",
+          strcmp(s.pd_name[0], "PD-Port1") == 0 && strcmp(s.pd_name[1], "Camera") == 0 &&
+          strcmp(s.pd_name[2], "USB-C 1") == 0 && strcmp(s.usba_name[1], "USBA-Port2") == 0);
+    CHECK("version 3: earlier default USB-A limits replaced, changed limits kept",
+          s.usba_voltage_high_mv[0] == 5500 && s.usba_voltage_low_mv[0] == 4500 && s.usba_current_high_ma[0] == 700 &&
+          s.usba_current_low_ma[0] == 0 && s.usba_current_high_ma[1] == 1500 && s.usba_voltage_high_mv[1] == 39843);
+    CHECK("version 3: only the profile Default exists, no port follows one",
+          strcmp(s.pd_library_name[0], "Default") == 0 && s.pd_library_name[1][0] == '\0' &&
+          s.pd_library_name[3][0] == '\0' && s.pd_profile_source[0] == 0 &&
+          memcmp(s.pd_library[0], s.pd_profile[0], SETTINGS_PD_PROFILE_BYTES) == 0);
+  }
+
+  {
+    /* Record of layout version 4 from a firmware that named every profile:
+       the unnamed defaults "Profile 2".."Profile 4" are removed unless a port
+       follows them. */
+    static settings_t old;
+    nvm_store_t st = { CFG_SETTINGS_ADDR_COPY_A, CFG_SETTINGS_ADDR_COPY_B, CFG_SETTINGS_AREA_SIZE, 0x4D4E4450UL, 4,
+                       (uint16_t)sizeof(settings_t) };
+
+    memset(g_ee + CFG_SETTINGS_ADDR_COPY_A, 0xFF, 2 * CFG_SETTINGS_AREA_SIZE);
+    settings_get(&old);
+    for (unsigned i = 0; i < CFG_PD_LIBRARY_COUNT; i++)
+    {
+      snprintf(old.pd_library_name[i], SETTINGS_NAME_MAX, "Profile %u", i + 1);
+    }
+    strcpy(old.pd_library_name[2], "Laptop");
+    old.pd_profile_source[1] = 4;
+    CHECK("version 4 record written", nvm_store_save(&st, &old));
+    reboot();
+    settings_get(&s);
+    CHECK("version 4: Profile 1 becomes Default, unused Profile 2 removed, own and followed profiles kept",
+          strcmp(s.pd_library_name[0], "Default") == 0 && s.pd_library_name[1][0] == '\0' &&
+          strcmp(s.pd_library_name[2], "Laptop") == 0 && strcmp(s.pd_library_name[3], "Profile 4") == 0 &&
+          s.pd_profile_source[1] == 4);
   }
 
   /* Calibration coefficients and factory calibration. */

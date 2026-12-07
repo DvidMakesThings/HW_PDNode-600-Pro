@@ -45,7 +45,7 @@ All outputs are loaded with their inactive level before the pin is switched to o
 
 ## 3. ADC3 inputs (CFG section C5)
 
-The generated code initialises ADC3 (12 bit, software trigger, single conversion). Channel selection, sampling time and scaling are done by `bsp/bsp_adc.c`. Every reading is the average of 16 conversions. The reference voltage used for scaling is `CFG_ADC_VREF_MV` = 3400 mV (measured during bring-up).
+The generated code initialises ADC3 (12 bit, software trigger, single conversion). Channel selection, sampling time and scaling are done by `bsp/bsp_adc.c`. Every reading is the average of 16 conversions (`CFG_ADC_OVERSAMPLE`). Each INA190A1 output is read in turn with its reference +1V25_REF in one start of the ADC, 1024 conversions each (`CFG_SENSE_OVERSAMPLE`, about 30 ms per current), so both share one ADC calibration; the difference is kept in microvolts and every poll gives a new current value. The supply input has 25 mV per ampere at the ADC: one ADC step is about 33 mA, so small currents rely on the oversampling and on the offset calibration. The reference voltage used for scaling is `CFG_ADC_VREF_MV` = 3400 mV (measured during bring-up).
 
 | Channel | Pin | Signal | Scaling in `services/power_mon` |
 |---|---|---|---|
@@ -53,7 +53,7 @@ The generated code initialises ADC3 (12 bit, software trigger, single conversion
 | ADC3_IN5 | PE9 | Supply current, INA190A1 | I = (Vout - Vref) / (25 x 1 mOhm) |
 | ADC3_IN9 | PE13 | VBUS of the management USB-C port | V = Vpin x (3.3 k + 5.1 k) / 5.1 k |
 | ADC3_IN10 | PE14 | PDB_ADC: output of the analog multiplexer | V = Vpin x 11 |
-| ADC3_IN11 | PE15 | CAN supply current, INA190A1 | I = (Vout - Vref) / (25 x 10 mOhm) |
+| ADC3_IN11 | PE15 | CAN supply current, INA190A1 | I = (Vout - Vref) / (25 x 12 mOhm) |
 
 ## 4. I2C1 devices (CFG section C2)
 
@@ -101,9 +101,9 @@ Planned for a later hardware revision; not part of hardware 1.0.0 and not implem
 | Item | Plan |
 |---|---|
 | Amplifier | Four INA190A1IDCK, one per USB-C PD port |
-| Shunt | The 10 mOhm shunt that is already in every port output |
+| Shunt | The 12 mOhm shunt that is already in every port output |
 | Connection to the MCU | Amplifier outputs on the unused multiplexer inputs 8, 9, 10 and 11 |
-| Scale | INA190A1: gain 25 V/V (TI INA190 datasheet), which gives 250 mV per ampere on the shunt |
+| Scale | INA190A1: gain 25 V/V (TI INA190 datasheet), which gives 300 mV per ampere on the shunt |
 
 Not defined yet: which port uses which of the four inputs, and the scaling between amplifier output and multiplexer input. The firmware gets the current channels when the revision exists.
 

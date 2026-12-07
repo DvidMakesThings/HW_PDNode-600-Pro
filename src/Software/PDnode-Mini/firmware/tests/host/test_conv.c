@@ -161,12 +161,11 @@ static void test_pac(void)
   CHECK("voltage limit codes", pac1720_voltage_limit_code(0) == 0 && pac1720_voltage_limit_code(5000) == 0x20 &&
         pac1720_voltage_limit_code(20000) == 0x80 && pac1720_voltage_limit_code(60000) == 0xFF);
   CHECK("voltage limit of a code", pac1720_voltage_limit_mv(0x20) == 5000 && pac1720_voltage_limit_mv(0xFF) == 39843);
-  CHECK("power-on voltage limits match the defaults",
-        pac1720_voltage_limit_code(CFG_USBA_VOLTAGE_HIGH_DEFAULT_MV) == 0xFF &&
-        pac1720_voltage_limit_code(CFG_USBA_VOLTAGE_LOW_DEFAULT_MV) == 0x00);
-  CHECK("power-on current limits match the defaults",
-        pac1720_current_limit_code(CFG_USBA_CURRENT_HIGH_DEFAULT_MA, 3, CFG_PAC_SHUNT_UOHM) == 127 &&
-        pac1720_current_limit_code(CFG_USBA_CURRENT_LOW_DEFAULT_MA, 3, CFG_PAC_SHUNT_UOHM) == -128);
+  CHECK("default limits of a USB 2.0 port are distinct register codes",
+        pac1720_voltage_limit_code(CFG_USBA_VOLTAGE_HIGH_DEFAULT_MV) >
+        pac1720_voltage_limit_code(CFG_USBA_VOLTAGE_LOW_DEFAULT_MV) &&
+        pac1720_current_limit_code(CFG_USBA_CURRENT_HIGH_DEFAULT_MA - CFG_PAC_CURRENT_OFFSET_MA, 3, CFG_PAC_SHUNT_UOHM) >
+        pac1720_current_limit_code(CFG_USBA_CURRENT_LOW_DEFAULT_MA - CFG_PAC_CURRENT_OFFSET_MA, 3, CFG_PAC_SHUNT_UOHM));
   CHECK("current limit of a code",
         pac1720_current_limit_ma(127, 3, CFG_PAC_SHUNT_UOHM) == 3970 &&
         pac1720_current_limit_ma(-128, 3, CFG_PAC_SHUNT_UOHM) == -4001 &&

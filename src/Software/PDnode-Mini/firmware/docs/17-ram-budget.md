@@ -10,13 +10,13 @@ SRAM: 262144 bytes at 0x20000000 (linker script of the device pack).
 
 | Area | Address range | Bytes | Share |
 |---|---|---:|---:|
-| Initialised and zero-initialised data (`.data`, `.bss`) | 0x20000000 - 0x2003EC77 | 257144 | 98.1 % |
-| C library heap (`.heap`, linker script `HEAP_SIZE`) | 0x2003EC78 - 0x2003EE77 | 512 | 0.2 % |
-| Main stack (`.stack`, linker script `STACK_SIZE`): start-up code and all interrupt handlers | 0x2003EE78 - 0x2003F277 | 1024 | 0.4 % |
-| Not assigned | 0x2003F278 - 0x2003FFEF | 3448 | 1.3 % |
+| Initialised and zero-initialised data (`.data`, `.bss`) | 0x20000000 - 0x2003EFAF | 257968 | 98.4 % |
+| C library heap (`.heap`, linker script `HEAP_SIZE`) | 0x2003EFB0 - 0x2003F1AF | 512 | 0.2 % |
+| Main stack (`.stack`, linker script `STACK_SIZE`): start-up code and all interrupt handlers | 0x2003F1B0 - 0x2003F5AF | 1024 | 0.4 % |
+| Not assigned | 0x2003F5B0 - 0x2003FFEF | 2624 | 1.0 % |
 | Boot request word (not used by any image, Internal flash layout section 5) | 0x2003FFF0 - 0x2003FFFF | 16 | 0.0 % |
 
-The size printed at the end of a build (`arm-none-eabi-size`: data 520, bss 258160) counts the C library heap and the main stack as part of `bss`; it is the first three rows together, 258680 bytes. The detailed tables of section 2 were made on 2026-12-06; since then the static data grew by about 1 KB (task list for 24 tasks, fault recovery and protection settings).
+The size printed at the end of a build (`arm-none-eabi-size`: data 520, bss 258984) counts the C library heap and the main stack as part of `bss`; it is the first three rows together, 259504 bytes. The detailed tables of section 2 were made on 2026-12-06; since then the static data grew (task list for 24 tasks, fault recovery and protection settings; then the profile library, which makes a copy of the configuration 912 bytes and the record buffer 1024 bytes, and the causes of the health flags, 960 bytes; then four more TCP connections, `MEMP_NUM_TCP_PCB` 8 instead of 4).
 
 The static data is almost completely made of memory blocks that are handed out at run time: the FreeRTOS heap, the USBX pool, the LwIP pools and heap and the task stacks are 223092 bytes, 87 percent of the static data. That the linker reports the RAM as nearly full therefore says how much was reserved for these blocks, not how much the firmware uses.
 

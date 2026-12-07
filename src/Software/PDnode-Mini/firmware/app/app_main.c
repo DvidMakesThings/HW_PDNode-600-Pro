@@ -343,7 +343,11 @@ static void power_task(void *argument)
                (unsigned)bsp_reset_cause());
 
   /* Stored settings first: everything below depends on them. */
-  health_set(HEALTH_SETTINGS, !settings_load());
+  if (!settings_load())
+  {
+    health_set_detail(HEALTH_SETTINGS, "no valid settings stored, defaults in use");
+    health_set(HEALTH_SETTINGS, true);
+  }
   (void)identity_load();
   calibration_start();
   (void)auth_load();

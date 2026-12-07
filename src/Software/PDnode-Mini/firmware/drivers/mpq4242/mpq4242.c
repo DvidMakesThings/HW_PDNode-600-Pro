@@ -136,6 +136,7 @@ bool mpq4242_read_status(mpq4242_status_t *status)
   uint8_t max_cur = 0U;
   uint8_t vout_l = 0U;
   uint8_t vout_h = 0U;
+  uint8_t iout_lim = 0U;
   uint32_t vout_code;
 
   if (status == NULL)
@@ -150,7 +151,8 @@ bool mpq4242_read_status(mpq4242_status_t *status)
       !mpq4242_read_reg(MPQ4242_REG_FW_REV, &fw_rev) ||
       !mpq4242_read_reg(MPQ4242_REG_MAX_REQ_CUR, &max_cur) ||
       !mpq4242_read_reg(MPQ4242_REG_VOUT_L, &vout_l) ||
-      !mpq4242_read_reg(MPQ4242_REG_VOUT_H, &vout_h))
+      !mpq4242_read_reg(MPQ4242_REG_VOUT_H, &vout_h) ||
+      !mpq4242_read_reg(MPQ4242_REG_IOUT_LIM, &iout_lim))
   {
     return false;
   }
@@ -184,6 +186,8 @@ bool mpq4242_read_status(mpq4242_status_t *status)
 
   vout_code = ((uint32_t)vout_h << 3) | ((uint32_t)vout_l & 0x07U);
   status->vout_register_mv = (vout_code * VOUT_MV_PER_LSB) + VOUT_OFFSET_MV;
+  /* Datasheet, IOUT_LIM: D[6:0] in 50 mA units. */
+  status->iout_limit_ma = ((uint32_t)iout_lim & 0x7FU) * 50U;
 
   status->raw[0] = status1;
   status->raw[1] = status2;

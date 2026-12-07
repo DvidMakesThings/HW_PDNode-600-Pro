@@ -169,7 +169,7 @@ Legend: **done** = implemented and, where the code is hardware independent, cove
 | 4 | SNMP enterprise number stays a placeholder, defined in `CONFIG.h`, until IANA assigns the number that has been applied for | `CFG_SNMP_ENTERPRISE_NUMBER`, `CFG_SNMP_PRODUCT_ID` |
 | 5 | A factory reset keeps the password protection | Web UI document, section 8; USB CDC protocol, section 6 |
 | 6 | `CAN_LINKDET` is active high | `CFG_POL_CAN_LINKDET` |
-| 7 | The board ADC is accepted as the source of the PD output voltage on hardware 1.0.0. PD output current and power stay not available. The next hardware revision adds four INA190A1IDCK on the existing 10 mOhm shunts of the PD ports, with their outputs on the unused multiplexer inputs I8 to I11 | Hardware mapping, section on planned changes; `pd.measured_*` |
+| 7 | The board ADC is accepted as the source of the PD output voltage on hardware 1.0.0. PD output current and power stay not available. The next hardware revision adds four INA190A1IDCK on the existing 12 mOhm shunts of the PD ports, with their outputs on the unused multiplexer inputs I8 to I11 | Hardware mapping, section on planned changes; `pd.measured_*` |
 | 8 | Protection settings of a PD port: only those the MPQ4242 datasheet defines | Hardware drivers, section 1; `pd.prot_*` |
 | 9 | Fault recovery is configurable: latching with manual recovery, or automatic with retry limit and delay; automatic recovery is off by default | Fault specification, section 3.1; `services/fault_recovery` |
 | 10 | A new CAN bit rate takes effect after a restart; the ranges that are not validated are documented | CAN protocol, section on bit rates |

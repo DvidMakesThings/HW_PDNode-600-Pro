@@ -161,7 +161,7 @@ extern "C" {
   * MEMP_NUM_TCP_PCB: the number of simultaneously active TCP connections.
   * (requires the LWIP_TCP option)
   */
-#define MEMP_NUM_TCP_PCB                4
+#define MEMP_NUM_TCP_PCB                8
 
 /**
   * MEMP_NUM_TCP_PCB_LISTEN: the number of listening TCP connections.

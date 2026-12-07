@@ -7,6 +7,7 @@
 #include "pd_ports.h"
 
 #include <stddef.h>
+#include <stdio.h>
 #include <string.h>
 
 #include "CONFIG.h"
@@ -46,7 +47,27 @@ typedef struct
   uint8_t  protection_state; /**< State of the protection settings, ::pd_profile_state_t. */
   uint32_t protection_ms;   /**< bsp_millis() of the last check of the protection settings. */
   fault_recovery_t recovery; /**< Fault recovery of the port. */
+  const char *fault_cause;  /**< Cause of the last fault the controller reported, NULL = none yet. */
+  bool     attached;        /**< The sink was attached at the last successful poll. */
+  uint32_t attach_ms;       /**< bsp_millis() when the sink attached. */
+  uint8_t  pdo_index;       /**< Selected object at the last successful poll. */
+  uint8_t  previous_pdo;    /**< Selected object before the last change. */
+  uint32_t change_ms;       /**< bsp_millis() of the last change of the selected object. */
+  uint8_t  fault_polls;     /**< Successful polls in a row that read the fault bit. */
+  uint8_t  logged_pdo;      /**< Selected object last written to the event log, 0 = none. */
+  uint32_t logged_mw;       /**< Contract power last written to the event log. */
 } port_work_t;
+
+/** Result of one pass over all ports, for the health flags. */
+typedef struct
+{
+  bool comm_fault;                         /**< An enabled controller does not answer. */
+  bool fault;                              /**< A controller reports a fault or a port is held off. */
+  bool profile_fault;                      /**< A profile or protection settings could not be written. */
+  char comm_text[HEALTH_DETAIL_MAX];       /**< Cause of comm_fault. */
+  char fault_text[HEALTH_DETAIL_MAX];      /**< Cause of fault. */
+  char profile_text[HEALTH_DETAIL_MAX];    /**< Cause of profile_fault. */
+} poll_summary_t;
 
 /** Port states, protected by s_mutex. */
 static pd_port_info_t s_ports[CFG_PD_PORT_COUNT];
@@ -450,17 +471,235 @@ static uint8_t protection_step(uint8_t index, uint32_t now)
 }
 
 /**
+ * @brief  Append the cause of one port to a health flag cause text, for
+ *         example "PD-Port2 over-current".
+ * @param  text   Cause text of HEALTH_DETAIL_MAX bytes; extended, cut when full.
+ * @param  index  Port index.
+ * @param  cause  Cause of the port.
+ * @return None
+ */
+static void detail_append(char *text, uint8_t index, const char *cause)
+{
+  size_t used = strlen(text);
+
+  if (used < (HEALTH_DETAIL_MAX - 1U))
+  {
+    (void)snprintf(&text[used], HEALTH_DETAIL_MAX - used, "%sPD-Port%u %s", (used > 0U) ? "; " : "",
+                   (unsigned)(index + 1U), cause);
+  }
+}
+
+/**
+ * @brief  Cause of a fault the controller reports, from the status bits that
+ *         were read together with STATUS1.FAULT. STATUS1.FAULT itself only
+ *         says that one of OCP, OTP or a pin short to the supply occurred;
+ *         STATUS1.CC_CV says that the output was in its constant-current
+ *         limit at some time since the last read, which a capacitive sink
+ *         also causes for a moment. Neither proves an over-current.
+ * @param  status  Status with the fault bit set.
+ * @return Constant text.
+ */
+static const char *fault_cause(const mpq4242_status_t *status)
+{
+  if (status->short_vbatt)
+  {
+    return "pin shorted to supply";
+  }
+  if (status->ntc_event || status->otw2)
+  {
+    return "FAULT while hot";
+  }
+  if (status->current_limit)
+  {
+    return "FAULT, CC limit seen";
+  }
+  return "FAULT, no cause bit";
+}
+
+/**
+ * @brief  Describe when a fault was reported.
+ * @param  fault  Recorded fault.
+ * @param  text   Receives the text.
+ * @param  size   Size of the buffer.
+ * @return None
+ */
+void pd_ports_fault_phase_text(const pd_fault_snapshot_t *fault, char *text, size_t size)
+{
+  switch (fault->phase)
+  {
+    case PD_FAULT_PHASE_ATTACH:
+      (void)snprintf(text, size, "attach +%lums, no contract", (unsigned long)fault->attach_ms);
+      break;
+    case PD_FAULT_PHASE_NEGOTIATION:
+      (void)snprintf(text, size, "negotiation, attach +%lums", (unsigned long)fault->attach_ms);
+      break;
+    case PD_FAULT_PHASE_TRANSITION:
+      (void)snprintf(text, size, "PDO%u>PDO%u +%lums", (unsigned)fault->previous_pdo, (unsigned)fault->pdo_index,
+                     (unsigned long)fault->change_ms);
+      break;
+    case PD_FAULT_PHASE_CONTRACT:
+      (void)snprintf(text, size, "contract PDO%u +%lums", (unsigned)fault->pdo_index, (unsigned long)fault->change_ms);
+      break;
+    default:
+      (void)snprintf(text, size, "no sink, on +%lums", (unsigned long)fault->enable_ms);
+      break;
+  }
+}
+
+/**
+ * @brief  Record the state of a port in the poll that read STATUS1.FAULT,
+ *         before the firmware reacts to it. VBUS is added by the caller after
+ *         its measurement.
+ * @param  work    Working data of the port, already updated with this poll.
+ * @param  port    State of the port; still holds the status of the previous
+ *                 poll. Receives the record.
+ * @param  status  Status read in this poll.
+ * @param  now     bsp_millis().
+ * @return None
+ */
+static void fault_capture(const port_work_t *work, pd_port_info_t *port, const mpq4242_status_t *status, uint32_t now)
+{
+  pd_fault_snapshot_t *fault = &port->last_fault;
+
+  fault->valid = true;
+  (void)memcpy(fault->status, status->raw, sizeof(fault->status));
+  fault->previous[0] = port->comm_ok ? port->status.raw[0] : 0U;
+  fault->previous[1] = port->comm_ok ? port->status.raw[1] : 0U;
+  fault->pdo_index = status->pdo_index;
+  fault->previous_pdo = work->previous_pdo;
+  fault->enable_ms = now - work->on_since_ms;
+  fault->attach_ms = status->attached ? (now - work->attach_ms) : 0U;
+  fault->change_ms = now - work->change_ms;
+  fault->uptime_s = bsp_uptime_s();
+  fault->consecutive = work->fault_polls;
+  fault->vout_set_mv = status->vout_register_mv;
+  fault->iout_limit_ma = (uint32_t)(((uint64_t)status->iout_limit_ma * CFG_MPQ4242_RSENS_UOHM) / CFG_PD_SHUNT_UOHM);
+  (void)xSemaphoreTake(s_mutex, portMAX_DELAY);
+  fault->custom_profile = s_active_mode[work - s_work] == (uint8_t)PD_PROFILE_MODE_CUSTOM;
+  (void)xSemaphoreGive(s_mutex);
+  fault->vbus_valid = false;
+  if (!status->attached)
+  {
+    fault->phase = (uint8_t)PD_FAULT_PHASE_NO_SINK;
+  }
+  else if (status->pdo_index == 0U)
+  {
+    fault->phase = (uint8_t)((fault->attach_ms < CFG_PD_FAULT_PHASE_MS) ? PD_FAULT_PHASE_ATTACH
+                                                                       : PD_FAULT_PHASE_NEGOTIATION);
+  }
+  else
+  {
+    fault->phase = (uint8_t)((fault->change_ms < CFG_PD_FAULT_PHASE_MS) ? PD_FAULT_PHASE_TRANSITION
+                                                                       : PD_FAULT_PHASE_CONTRACT);
+  }
+}
+
+/**
+ * @brief  Write a recorded fault to the event log: registers and phase, then
+ *         the interpretation, VBUS, the output voltage and current limit
+ *         settings, the profile in effect and the number of polls in a row.
+ * @param  index  Port index.
+ * @param  fault  Recorded fault, with VBUS.
+ * @param  cause  Interpretation of the status bits.
+ * @return None
+ */
+static void fault_log(uint8_t index, const pd_fault_snapshot_t *fault, const char *cause)
+{
+  char phase[32];
+
+  pd_ports_fault_phase_text(fault, phase, sizeof(phase));
+  syslog_write(SYSLOG_WARNING, "PD%u FAULT S1 %02X S2 %02X S3 %02X, %s", (unsigned)(index + 1U),
+               (unsigned)fault->status[0], (unsigned)fault->status[1], (unsigned)fault->status[2], phase);
+  syslog_write(SYSLOG_WARNING, "PD%u %s, VBUS %lumV, set %lumV %lumA, %s %ux", (unsigned)(index + 1U), cause,
+               fault->vbus_valid ? (unsigned long)fault->vbus_mv : 0UL, (unsigned long)fault->vout_set_mv,
+               (unsigned long)fault->iout_limit_ma, fault->custom_profile ? "own" : "factory",
+               (unsigned)fault->consecutive);
+}
+
+/**
+ * @brief  Format a value in thousandths with two decimals, for example
+ *         9000 -> "9.00". The event log has no floating-point formatting.
+ * @param  milli  Value in mV, mA or mW.
+ * @param  text   Receives the text.
+ * @param  size   Size of text.
+ * @return text
+ */
+static const char *milli_text(uint32_t milli, char *text, size_t size)
+{
+  (void)snprintf(text, size, "%lu.%02lu", (unsigned long)(milli / 1000U), (unsigned long)((milli % 1000U) / 10U));
+  return text;
+}
+
+/**
+ * @brief  Write a change of the attachment or of the contract of a port to
+ *         the event log: device connected, device removed, the contract with
+ *         the selected object, its voltage (fixed objects only), current and
+ *         power, and the end of a contract while the device stays connected.
+ * @param  index         Port index.
+ * @param  work          Work state of the port; logged_pdo and logged_mw are updated.
+ * @param  was_attached  The device was attached at the previous poll.
+ * @param  status        Status read in this poll.
+ * @param  contract      Contract derived from status.
+ * @return None
+ */
+static void contract_log(uint8_t index, port_work_t *work, bool was_attached, const mpq4242_status_t *status,
+                         const mpq4242_contract_t *contract)
+{
+  unsigned port = (unsigned)(index + 1U);
+  char volt[12];
+  char amp[12];
+  char watt[12];
+
+  if (status->attached && !was_attached)
+  {
+    syslog_write(SYSLOG_INFO, "PD port %u: device connected", port);
+  }
+  else if (!status->attached && was_attached)
+  {
+    syslog_write(SYSLOG_INFO, "PD port %u: device removed", port);
+  }
+  if (!contract->valid || !status->attached)
+  {
+    if ((work->logged_pdo != 0U) && status->attached)
+    {
+      syslog_write(SYSLOG_INFO, "PD port %u: contract ended", port);
+    }
+    work->logged_pdo = 0U;
+    work->logged_mw = 0U;
+    return;
+  }
+  if ((status->pdo_index == work->logged_pdo) && (contract->power_mw == work->logged_mw))
+  {
+    return;
+  }
+  work->logged_pdo = status->pdo_index;
+  work->logged_mw = contract->power_mw;
+  if (contract->voltage_valid)
+  {
+    syslog_write(SYSLOG_INFO, "PD port %u: contract PDO%u fixed %s V %s A %s W", port, (unsigned)status->pdo_index,
+                 milli_text(contract->voltage_mv, volt, sizeof(volt)), milli_text(contract->current_ma, amp, sizeof(amp)),
+                 milli_text(contract->power_mw, watt, sizeof(watt)));
+  }
+  else
+  {
+    syslog_write(SYSLOG_INFO, "PD port %u: contract PDO%u %s, up to %s A %s W", port, (unsigned)status->pdo_index,
+                 status->pdo_is_pps ? "PPS" : "fixed", milli_text(contract->current_ma, amp, sizeof(amp)),
+                 milli_text(contract->power_mw, watt, sizeof(watt)));
+  }
+}
+
+/**
  * @brief  Poll the controller of one port and update its state.
  * @param  index         Port index.
  * @param  now           bsp_millis().
  * @param  pins          Levels of the expander port B pins.
- * @param  comm_fault    Set to true when an enabled controller does not
- *                       answer after its start time.
- * @param  fault         Set to true when the controller reports a fault.
- * @param  profile_fault Set to true when the profile could not be written.
+ * @param  summary       Collects the conditions for the health flags and
+ *                       their causes: an enabled controller that does not
+ *                       answer after its start time, a fault, a profile or
+ *                       protection settings that could not be written.
  * @return true when the I2C switch could be used; false = switch failure.
  */
-static bool poll_port(uint8_t index, uint32_t now, uint8_t pins, bool *comm_fault, bool *fault, bool *profile_fault)
+static bool poll_port(uint8_t index, uint32_t now, uint8_t pins, poll_summary_t *summary)
 {
   port_work_t *work = &s_work[index];
   pd_port_info_t port;
@@ -473,6 +712,8 @@ static bool poll_port(uint8_t index, uint32_t now, uint8_t pins, bool *comm_faul
   bool first_contact = false;
   uint32_t vbus_mv = 0U;
   bool vbus_ok = false;
+  bool captured = false;
+  bool was_attached;
   fault_recovery_config_t recovery;
   uint8_t recovery_before;
   bool on;
@@ -540,6 +781,11 @@ static bool poll_port(uint8_t index, uint32_t now, uint8_t pins, bool *comm_faul
     custom = s_active_mode[index] == (uint8_t)PD_PROFILE_MODE_CUSTOM;
     (void)xSemaphoreGive(s_mutex);
     work->ready = false;
+    work->attached = false;
+    work->pdo_index = 0U;
+    work->logged_pdo = 0U;
+    work->logged_mw = 0U;
+    work->fault_polls = 0U;
     work->protection_ms = now - CFG_PD_PROFILE_CHECK_MS;
     if (port.protection_state == (uint8_t)PD_PROFILE_STATE_APPLIED)
     {
@@ -558,7 +804,8 @@ static bool poll_port(uint8_t index, uint32_t now, uint8_t pins, bool *comm_faul
        not a fault. One that is enabled gets its start time first. */
     if (switch_ok && work->output_on && output_high && ((now - work->on_since_ms) >= CFG_PD_CONTROLLER_START_MS))
     {
-      *comm_fault = true;
+      summary->comm_fault = true;
+      detail_append(summary->comm_text, index, "no answer");
       if (!work->absence_logged)
       {
         work->absence_logged = true;
@@ -569,14 +816,38 @@ static bool poll_port(uint8_t index, uint32_t now, uint8_t pins, bool *comm_faul
   else
   {
     work->absence_logged = false;
-    port.status = status;
-    port.status_ms = now;
-    mpq4242_contract(&status, port.advertised_valid ? port.advertised : NULL, &port.contract);
+    was_attached = work->attached;
+    if (status.attached && !work->attached)
+    {
+      work->attach_ms = now;
+    }
+    work->attached = status.attached;
+    if (status.pdo_index != work->pdo_index)
+    {
+      work->previous_pdo = work->pdo_index;
+      work->pdo_index = status.pdo_index;
+      work->change_ms = now;
+    }
     if (status.fault)
     {
       port.fault_events++;
-      *fault = true;
+      work->fault_cause = fault_cause(&status);
+      if (work->fault_polls < UINT8_MAX)
+      {
+        work->fault_polls++;
+      }
+      /* Before port.status is replaced: the record keeps the previous poll. */
+      fault_capture(work, &port, &status, now);
+      captured = true;
     }
+    else
+    {
+      work->fault_polls = 0U;
+    }
+    port.status = status;
+    port.status_ms = now;
+    mpq4242_contract(&status, port.advertised_valid ? port.advertised : NULL, &port.contract);
+    contract_log(index, work, was_attached, &status, &port.contract);
     if (first_contact)
     {
       syslog_write(SYSLOG_INFO, "PD port %u: MPQ4242-%04X found, OTP revision %u", (unsigned)(index + 1U),
@@ -586,23 +857,34 @@ static bool poll_port(uint8_t index, uint32_t now, uint8_t pins, bool *comm_faul
   if ((port.profile_state == (uint8_t)PD_PROFILE_STATE_FAILED) ||
       (port.protection_state == (uint8_t)PD_PROFILE_STATE_FAILED))
   {
-    *profile_fault = true;
+    summary->profile_fault = true;
+    detail_append(summary->profile_text, index,
+                  (port.profile_state == (uint8_t)PD_PROFILE_STATE_FAILED) ? "profile not written"
+                                                                           : "protection not written");
   }
 
   if (s_vbus_mux_channel[index] <= 15U)
   {
     vbus_ok = power_mon_mux_read_mv(s_vbus_mux_channel[index], &vbus_mv);
   }
+  if (captured)
+  {
+    port.last_fault.vbus_valid = vbus_ok;
+    port.last_fault.vbus_mv = vbus_mv;
+    fault_log(index, &port.last_fault, work->fault_cause);
+  }
 
-  /* Fault recovery: a fault switches the output off; the stored settings
-     decide when it is switched on again. */
+  /* Fault recovery: a fault switches the output off once it was read in
+     CFG_PD_FAULT_CONFIRM_POLLS polls in a row; the stored settings decide
+     when it is switched on again. */
   settings = settings_lock();
   recovery.mode = settings->pd_fault_recovery[index];
   recovery.retry_limit = settings->pd_fault_retry_limit[index];
   recovery.retry_delay_s = settings->pd_fault_retry_delay_s[index];
   settings_unlock(false);
   recovery_before = work->recovery.state;
-  on = fault_recovery_step(&work->recovery, &recovery, port.enabled && status.fault, now);
+  on = fault_recovery_step(&work->recovery, &recovery,
+                           port.enabled && status.fault && (work->fault_polls >= CFG_PD_FAULT_CONFIRM_POLLS), now);
   (void)xSemaphoreTake(s_mutex, portMAX_DELAY);
   on = on && s_ports[index].enabled;
   (void)xSemaphoreGive(s_mutex);
@@ -611,9 +893,17 @@ static bool poll_port(uint8_t index, uint32_t now, uint8_t pins, bool *comm_faul
     (void)output_write(index, on, now);
   }
   recovery_log(index, recovery_before, recovery.retry_delay_s);
-  if (work->recovery.state != (uint8_t)FAULT_RECOVERY_IDLE)
+  if (status.fault || (work->recovery.state != (uint8_t)FAULT_RECOVERY_IDLE))
   {
-    *fault = true;
+    summary->fault = true;
+    if (status.fault || (work->fault_cause != NULL))
+    {
+      detail_append(summary->fault_text, index, work->fault_cause);
+    }
+    else
+    {
+      detail_append(summary->fault_text, index, "off after a fault");
+    }
   }
 
   settings = settings_lock();
@@ -720,12 +1010,12 @@ bool pd_ports_start(void)
  */
 void pd_ports_poll(void)
 {
+  /* Static: called from the power task only, too large for its stack. */
+  static poll_summary_t summary;
   uint32_t now = bsp_millis();
   uint8_t pins = 0U;
-  bool comm_fault = false;
-  bool fault = false;
-  bool profile_fault = false;
 
+  (void)memset(&summary, 0, sizeof(summary));
   if (!s_hardware_ok)
   {
     hardware_recover(now);
@@ -743,16 +1033,28 @@ void pd_ports_poll(void)
 
   for (uint8_t i = 0U; i < CFG_PD_PORT_COUNT; i++)
   {
-    if (!poll_port(i, now, pins, &comm_fault, &fault, &profile_fault))
+    if (!poll_port(i, now, pins, &summary))
     {
       hardware_lost();
       return;
     }
   }
 
-  health_set(HEALTH_PD_COMM, comm_fault);
-  health_set(HEALTH_PD_FAULT, fault);
-  health_set(HEALTH_PD_PROFILE, profile_fault);
+  if (summary.comm_fault)
+  {
+    health_set_detail(HEALTH_PD_COMM, summary.comm_text);
+  }
+  if (summary.fault)
+  {
+    health_set_detail(HEALTH_PD_FAULT, summary.fault_text);
+  }
+  if (summary.profile_fault)
+  {
+    health_set_detail(HEALTH_PD_PROFILE, summary.profile_text);
+  }
+  health_set(HEALTH_PD_COMM, summary.comm_fault);
+  health_set(HEALTH_PD_FAULT, summary.fault);
+  health_set(HEALTH_PD_PROFILE, summary.profile_fault);
 }
 
 /**
@@ -976,8 +1278,11 @@ bool pd_ports_profile_copy(uint8_t port)
   }
 
   settings = settings_edit();
-  changed = memcmp(settings->pd_profile[port - 1U], image, sizeof(image)) != 0;
+  changed = (memcmp(settings->pd_profile[port - 1U], image, sizeof(image)) != 0) ||
+            (settings->pd_profile_source[port - 1U] != 0U);
   (void)memcpy(settings->pd_profile[port - 1U], image, sizeof(image));
+  /* The table no longer follows a library profile. */
+  settings->pd_profile_source[port - 1U] = 0U;
   settings_unlock(changed);
   return true;
 }
