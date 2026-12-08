@@ -8,6 +8,10 @@
 #define FREERTOS_H
 
 #include <stdint.h>
+#include <stdlib.h>
+
+#define pvPortMalloc malloc
+#define vPortFree free
 
 /** Milliseconds to kernel ticks; the tests have no tick, the value is passed through. */
 #define pdMS_TO_TICKS(x) (x)

@@ -15,6 +15,7 @@
 #include "diag.h"
 #include "fw_update.h"
 #include "health.h"
+#include "measurement_log.h"
 #include "net.h"
 #include "param.h"
 #include "param_table.h"
@@ -245,6 +246,165 @@ static char *query_value(char *query, const char *name)
     item = (next != NULL) ? (next + 1) : NULL;
   }
   return NULL;
+}
+
+/**
+ * @brief  Read a bounded decimal query field without modifying the query buffer.
+ * @param  query  Query text or NULL.
+ * @param  name   Field name including equals sign.
+ * @param  value  Receives the number, zero when absent.
+ * @return false for malformed, duplicate or out-of-range fields.
+ */
+static bool history_number(const char *query, const char *name, uint64_t *value)
+{
+  bool found = false;
+  size_t len = strlen(name);
+  *value = 0U;
+  while (query && *query)
+  {
+    if (strncmp(query, name, len) == 0)
+    {
+      const char *p = query + len;
+      if (found || (*p < '0') || (*p > '9'))
+      {
+        return false;
+      }
+      found = true;
+      while ((*p >= '0') && (*p <= '9'))
+      {
+        *value = *value * 10U + (unsigned)(*p++ - '0');
+        if (*value > ((uint64_t)UINT32_MAX + 1U) * MEAS_SECTOR_SLOTS)
+        {
+          return false;
+        }
+      }
+      if (*p && (*p != '&'))
+      {
+        return false;
+      }
+    }
+    query = strchr(query, '&');
+    if (query)
+    {
+      ++query;
+    }
+  }
+  return true;
+}
+
+/**
+ * @brief  Format a cursor without requiring newlib-nano 64-bit printf support.
+ * @param  value  Cursor to format.
+ * @param  text   Output buffer of at least 21 bytes.
+ * @return None
+ */
+static void history_cursor(uint64_t value, char *text)
+{
+  char reverse[21];
+  unsigned count = 0U;
+  do
+  {
+    reverse[count++] = (char)('0' + value % 10U);
+    value /= 10U;
+  } while (value);
+  for (unsigned i = 0U; i < count; ++i)
+  {
+    text[i] = reverse[count - i - 1U];
+  }
+  text[count] = '\0';
+}
+
+/**
+ * @brief  GET history as bounded JSON pages or firmware-converted CSV chunks.
+ *         Authentication is checked by serve(). No flash lock covers a send.
+ * @param  query  channel=0..6, cursor, end and recent=1 (all numbers).
+ * @param  csv    true for the CSV download endpoint.
+ * @return None
+ */
+static void api_history(const char *query, bool csv)
+{
+  uint64_t channel, cursor, end, recent;
+  meas_page_t *page;
+  char next_text[21], end_text[21];
+  if (!history_number(query, "channel=", &channel) || (channel >= MEAS_CHANNELS) ||
+      !history_number(query, "cursor=", &cursor) || !history_number(query, "end=", &end) ||
+      !history_number(query, "recent=", &recent) || (recent > 1U) || (end && (cursor > end)))
+  {
+    send_result("400 Bad Request", false, "invalid history query", NULL);
+    return;
+  }
+  page = pvPortMalloc(sizeof(*page));
+  if (!page || !measurement_log_page((uint8_t)channel, cursor, end, recent != 0U, page))
+  {
+    if (page)
+    {
+      vPortFree(page);
+    }
+    send_result("503 Service Unavailable", false, "history busy or unavailable; retry shortly", NULL);
+    return;
+  }
+  history_cursor(page->next, next_text);
+  history_cursor(page->end, end_text);
+  if (csv)
+  {
+    char headers[160];
+    (void)snprintf(headers, sizeof(headers), "X-History-Next: %s\r\nX-History-End: %s\r\nX-History-Gaps: %lu\r\n",
+                   next_text, end_text, (unsigned long)page->gaps);
+    s_extra_header = headers;
+    out_header("200 OK", "text/csv; charset=utf-8");
+    if (!cursor)
+    {
+      out_printf("timestamp,boot_id,uptime_s,voltage_V,current_A,power_W\r\n");
+    }
+    for (unsigned i = 0U; (i < page->count) && (s_sock >= 0); ++i)
+    {
+      char row[128];
+      (void)meas_record_csv(&page->records[i], row, sizeof(row));
+      out_printf("%s", row);
+    }
+  }
+  else
+  {
+    out_header("200 OK", "application/json");
+    out_printf("{\"next\":%s,\"end\":%s,\"boot\":%lu,\"now\":%lu,\"dropped\":%lu,\"errors\":%lu,\"gaps\":%lu,\"records\":[",
+               next_text, end_text, (unsigned long)page->boot, (unsigned long)page->now_s,
+               (unsigned long)page->dropped, (unsigned long)page->errors, (unsigned long)page->gaps);
+    for (unsigned i = 0U; (i < page->count) && (s_sock >= 0); ++i)
+    {
+      const meas_record_t *r = &page->records[i];
+      out_printf("%s[%lu,%lu,", i ? "," : "", (unsigned long)r->boot, (unsigned long)r->uptime_s);
+      if (r->values.valid & MEAS_VOLTAGE)
+      {
+        out_printf("%lu", (unsigned long)r->values.voltage_mv);
+      }
+      else
+      {
+        out_printf("null");
+      }
+      out_printf(",");
+      if (r->values.valid & MEAS_CURRENT)
+      {
+        out_printf("%ld", (long)r->values.current_ma);
+      }
+      else
+      {
+        out_printf("null");
+      }
+      out_printf(",");
+      if (r->values.valid & MEAS_POWER)
+      {
+        out_printf("%lu", (unsigned long)r->values.power_mw);
+      }
+      else
+      {
+        out_printf("null");
+      }
+      out_printf("]");
+    }
+    out_printf("]}");
+  }
+  vPortFree(page);
+  out_flush();
 }
 
 /**
@@ -1289,6 +1449,10 @@ static void serve(void)
     else if (strcmp(path, "/api/log") == 0)
     {
       api_log();
+    }
+    else if ((strcmp(path, "/api/history") == 0) || (strcmp(path, "/api/history.csv") == 0))
+    {
+      api_history(query ? query + 1 : NULL, strcmp(path, "/api/history.csv") == 0);
     }
     else if (strcmp(path, "/api/registers") == 0)
     {

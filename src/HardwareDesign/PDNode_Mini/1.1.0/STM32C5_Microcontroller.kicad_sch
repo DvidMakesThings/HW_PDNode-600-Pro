@@ -7324,10 +7324,6 @@
 		(uuid "31086c4c-7d6b-43e7-abee-245f325df7b1")
 	)
 	(no_connect
-		(at 173.99 186.69)
-		(uuid "339ba9df-56c7-4098-bcec-9d6db4dad0f5")
-	)
-	(no_connect
 		(at 173.99 140.97)
 		(uuid "4f55e652-5bcb-4f08-90ae-f015683e59a7")
 	)
@@ -7356,10 +7352,6 @@
 		(uuid "79980eec-e0f5-4704-8d10-370dfd90a65e")
 	)
 	(no_connect
-		(at 209.55 209.55)
-		(uuid "819a2ac3-57e6-4217-b667-4d0f09be8ee4")
-	)
-	(no_connect
 		(at 209.55 102.87)
 		(uuid "839ee307-df5b-4f9d-bb08-bd35cb569340")
 	)
@@ -7378,6 +7370,10 @@
 	(no_connect
 		(at 209.55 207.01)
 		(uuid "98316c58-9610-48f4-9762-02d6a428d21a")
+	)
+	(no_connect
+		(at 209.55 209.55)
+		(uuid "9c80a889-55d0-4d50-8d85-5760f3588246")
 	)
 	(no_connect
 		(at 173.99 151.13)
@@ -7418,10 +7414,6 @@
 	(no_connect
 		(at 173.99 184.15)
 		(uuid "dc8ffbae-d800-417d-ba45-7b79762ba2bc")
-	)
-	(no_connect
-		(at 209.55 181.61)
-		(uuid "e6daf6c7-b214-4f75-bc69-001c24df462e")
 	)
 	(no_connect
 		(at 209.55 87.63)
@@ -7499,7 +7491,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 179.07) (xy 173.99 179.07)
+			(xy 152.4 179.07) (xy 173.99 179.07)
 		)
 		(stroke
 			(width 0)
@@ -8089,7 +8081,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 163.83) (xy 173.99 163.83)
+			(xy 152.4 163.83) (xy 173.99 163.83)
 		)
 		(stroke
 			(width 0)
@@ -8269,7 +8261,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 176.53) (xy 173.99 176.53)
+			(xy 152.4 176.53) (xy 173.99 176.53)
 		)
 		(stroke
 			(width 0)
@@ -8799,6 +8791,16 @@
 	)
 	(wire
 		(pts
+			(xy 209.55 181.61) (xy 223.52 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c4bccc9-fc64-46c6-b0c8-60bdb272e04c")
+	)
+	(wire
+		(pts
 			(xy 115.57 231.14) (xy 115.57 233.68)
 		)
 		(stroke
@@ -8926,6 +8928,16 @@
 			(type default)
 		)
 		(uuid "a8fe2a15-16f3-470f-a871-c0bd7547de46")
+	)
+	(wire
+		(pts
+			(xy 152.4 186.69) (xy 173.99 186.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a904ebc9-f68e-4068-acab-7ae985f90654")
 	)
 	(wire
 		(pts
@@ -9109,7 +9121,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 191.77) (xy 173.99 191.77)
+			(xy 152.4 191.77) (xy 173.99 191.77)
 		)
 		(stroke
 			(width 0)
@@ -11288,6 +11300,16 @@
 		)
 		(uuid "e60f1848-cf3e-4deb-b333-96f6593f2ea6")
 	)
+	(label "FAN_CTRL"
+		(at 223.52 181.61 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e70e2b56-5f43-4214-ad8f-17e83e8c76c6")
+	)
 	(label "I2C_SDA"
 		(at 393.7 228.6 180)
 		(effects
@@ -11376,9 +11398,20 @@
 			)
 		)
 	)
+	(hierarchical_label "FAN_CTRL"
+		(shape output)
+		(at 223.52 181.61 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1858c4ec-247e-49a0-b9a2-31491862d1fb")
+	)
 	(hierarchical_label "PGOOD_COMBINED"
 		(shape input)
-		(at 156.21 163.83 180)
+		(at 152.4 163.83 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11433,7 +11466,7 @@
 	)
 	(hierarchical_label "PDB_ADC"
 		(shape input)
-		(at 156.21 191.77 180)
+		(at 152.4 191.77 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11455,7 +11488,7 @@
 	)
 	(hierarchical_label "ADC_VREF_IN"
 		(shape input)
-		(at 156.21 176.53 180)
+		(at 152.4 176.53 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11510,7 +11543,7 @@
 	)
 	(hierarchical_label "ADC_CURR_IN"
 		(shape input)
-		(at 156.21 179.07 180)
+		(at 152.4 179.07 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11518,6 +11551,17 @@
 			(justify right)
 		)
 		(uuid "efb97604-487b-41fd-8bf1-fcc06966830e")
+	)
+	(hierarchical_label "ADC_24V"
+		(shape input)
+		(at 152.4 186.69 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f3520f84-8d4b-453d-803d-6ed57378443d")
 	)
 	(hierarchical_label "I2C_SCL"
 		(shape output)

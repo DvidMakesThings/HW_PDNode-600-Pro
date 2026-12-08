@@ -1028,6 +1028,16 @@
 	)
 	(wire
 		(pts
+			(xy 156.21 139.7) (xy 179.07 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0b16eca9-33a2-4e4d-a53d-99ec1c873e87")
+	)
+	(wire
+		(pts
 			(xy 233.68 190.5) (xy 254 190.5)
 		)
 		(stroke
@@ -1178,6 +1188,16 @@
 			(color 42 130 166 1)
 		)
 		(uuid "65951c9d-80c5-445d-a8ec-77b3c7c5efc9")
+	)
+	(wire
+		(pts
+			(xy 156.21 134.62) (xy 179.07 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "71403ceb-5c74-439e-a9b8-a0028a693703")
 	)
 	(wire
 		(pts
@@ -4575,6 +4595,26 @@
 				(justify left)
 			)
 		)
+		(pin "ADC_24V" input
+			(at 179.07 134.62 180)
+			(uuid "68249254-38ee-4429-a0c2-6c4ece11375a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "FAN_CTRL" output
+			(at 179.07 139.7 180)
+			(uuid "17c285f9-d5dc-4f1a-9d43-42c8c65f4be1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(instances
 			(project "PDNode-Mini_110"
 				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e"
@@ -4741,6 +4781,26 @@
 		(pin "PGOOD_COMBINED" output
 			(at 156.21 121.92 0)
 			(uuid "30e4fef9-f25a-4526-b3bb-2685d8e89823")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADC_24V" output
+			(at 156.21 134.62 0)
+			(uuid "521a427a-8e77-4ac8-88c9-0519241f139e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "FAN_CTRL" input
+			(at 156.21 139.7 0)
+			(uuid "4ed67da2-55f9-4034-b378-b36e4d770ce9")
 			(effects
 				(font
 					(size 1.27 1.27)

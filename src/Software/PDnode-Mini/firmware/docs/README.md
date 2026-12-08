@@ -26,6 +26,7 @@ Requirements: `PDNode_Mini-Firmware_Requirements_and_Functional_Specification.md
 | 16 | [Internal flash layout and bootloader](16-internal-flash-layout.md) | Partitions, image header, bootloader, installation, build outputs, SWD programming |
 | 17 | [RAM budget](17-ram-budget.md) | Static allocations, middleware buffers, FreeRTOS heap, task stacks |
 | 18 | [Hardware test firmware](18-test-firmware.md) | Test mode, console commands, tests, protection of production data |
+| 19 | [Persistent measurement logging](19-measurement-logging.md) | Flash rings, recovery, graphs, CSV export and validation |
 | - | [Parameter reference](parameter-reference.md) | Every parameter with its address on every interface; generated from the code |
 
 The function-level documentation is in the source files as Doxygen comments: every function has a block with `@brief`, `@param` (or `@param  None`) and `@return` (or `@return None`). `tools/check_style.py` checks this and the other source rules (ASCII only, layout).

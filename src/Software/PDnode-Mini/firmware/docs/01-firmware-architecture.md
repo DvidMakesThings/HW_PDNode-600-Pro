@@ -64,6 +64,7 @@ A layer only calls the layers below it:
 | `pd_ports` | USB-C PD ports: enable outputs, start-up state, MPQ4242 status and advertised objects, stored power profiles and protection settings and their upkeep, fault recovery, VBUS measurement |
 | `usba_ports` | Rear USB-A ports: enable, start-up state, fault and fault recovery, PAC1720 configuration, measurement and limits |
 | `power_mon` | Supply voltage and current, CAN supply current, management VBUS, analog multiplexer |
+| `measurement_log` | Once-per-second copies of central acquisition caches, queued background writes into seven independent flash rings, bounded history reads and CSV conversion |
 | `can_bus` | CAN connector supply, termination, device detection, connector indicator, bit rates, error state and bus-off recovery |
 | `net` | LwIP and Ethernet bring-up, address settings, mDNS, link state |
 | `usb` | USB role switching, CDC ACM transport, memory stick |
@@ -79,7 +80,7 @@ A value has one of two origins, and the parameter name says which: measured by t
 
 ## 4. FreeRTOS tasks
 
-All tasks, their stacks and all mutexes and queues of the application are allocated statically. Priorities and stack sizes are in `CONFIG.h`, section B1.
+The original application tasks, stacks, mutexes and queues remain statically allocated. The measurement logger's 640-word stack, task control block, mutex and 64-sample queue use the existing FreeRTOS heap because static SRAM is almost fully reserved. Priorities and stack sizes are in `CONFIG.h`, section B1. No existing heap, pool or stack was reduced.
 
 | Task | Priority | Stack (words) | Function |
 |---|---:|---:|---|
@@ -91,6 +92,7 @@ All tasks, their stacks and all mutexes and queues of the application are alloca
 | http | 6 | 1536 | Web page, JSON API, Prometheus endpoint |
 | snmp | 6 | 1024 | SNMP agent |
 | cli | 5 | 1024 | Command line on USB CDC |
+| measure-log | 4 | 640 | Recover flash sector headers, drain the acquisition queue, commit raw records; sleeps during flash busy time and between channels |
 
 The middleware packs create further tasks of their own (LwIP TCP/IP thread and Ethernet workers, USBX threads); their settings come from STM32CubeMX2.
 
@@ -105,6 +107,7 @@ The MCU flash holds three images built from this source tree: bootloader, applic
 | I2C1 bus | recursive mutex in `bsp_i2c`; held across "select multiplexer channel, then talk to the device" |
 | I2C2 / SMBus | mutex, transfer completion by semaphore from the interrupt |
 | External flash | mutex in the W25Q128JV driver |
+| Measurement ring state and history readers | Logger mutex; bounded pages are copied before any network send. Acquisition uses a zero-wait queue send and never takes this mutex |
 | EEPROM records | mutex in `nvm_store` |
 | Configuration, port state, measurements, update state, sessions | one mutex per service; readers get a copy |
 | CAN reception | queue from the interrupt to the CAN task |
@@ -120,6 +123,8 @@ The MCU flash holds three images built from this source tree: bootloader, applic
 5. CAN task: CAN supply and termination from the configuration, start of the controller. Network task: PHY reset and identification, LwIP, DHCP or static address, mDNS. USB task: clock recovery, USBX, role selection.
 
 The MCP23017 keeps its outputs while the MCU restarts, so PD ports that were on stay on across a firmware restart.
+
+The power task starts the measurement logger after the other application tasks. After each central acquisition pass, `measurement_log_capture()` copies the cached measured values when the one-second deadline has elapsed. It performs no flash operations and no independent hardware polling. The writer operates even with every management interface disconnected. See [Measurement logging](19-measurement-logging.md) for scheduling, power-loss recovery and memory accounting.
 
 Defaults of a new or factory-reset unit: PD ports enabled with the factory configuration of the controllers (45 W), USB-A outputs off, CAN supply off, CAN termination on, DHCP on.
 

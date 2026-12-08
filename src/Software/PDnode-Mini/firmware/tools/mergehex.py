@@ -70,6 +70,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Join Intel HEX files into one file.")
     parser.add_argument("-o", "--output", required=True, type=Path, help="output file")
     parser.add_argument("inputs", nargs="+", type=Path, help="input files")
+    parser.add_argument("-q", "--quiet", action="store_true", help="print nothing on success (used by the build)")
     args = parser.parse_args()
 
     used = {}
@@ -88,7 +89,8 @@ def main() -> int:
             lines.append(record(0x00, address & 0xFFFF, data))
     lines.append(record(0x01, 0, b""))
     args.output.write_text("\n".join(lines) + "\n", encoding="ascii", newline="\n")
-    print(f"{args.output}: {len(used)} bytes from {len(args.inputs)} files")
+    if not args.quiet:
+        print(f"{args.output}: {len(used)} bytes from {len(args.inputs)} files")
     return 0
 
 

@@ -68,6 +68,15 @@
  *  0 = off after every start, 1 = on after every start, 2 = the state the port
  *  had when it was last switched (initially the masks above). */
 #define CFG_PD_STARTUP_DEFAULT          2U
+/** Current shown in the graph of a USB-PD port that is on (web UI; reported as pd.current_source):
+ *  CFG_PD_CURRENT_TOTAL - the board cannot measure the current of each port (hardware 1.0.0): the graph shows
+ *                         the logged supply input current of the whole unit as an extra line, and the current
+ *                         value box of the port stays "--";
+ *  CFG_PD_CURRENT_PORT  - the measured current of the port itself (pd.measured_current, logged per port), for a
+ *                         board revision with a current measurement per port; no total current line. */
+#define CFG_PD_CURRENT_SOURCE           CFG_PD_CURRENT_TOTAL
+#define CFG_PD_CURRENT_TOTAL            0U                  /**< See CFG_PD_CURRENT_SOURCE. */
+#define CFG_PD_CURRENT_PORT             1U                  /**< See CFG_PD_CURRENT_SOURCE. */
 #define CFG_USBA_STARTUP_DEFAULT        2U
 /** Default fault recovery of every USB-PD port and every rear USB-A port.
  *  A fault switches the output of the port off. 0 = manual: the output stays
@@ -258,6 +267,8 @@
 #define CFG_TASK_SNMP_STACK             1024U
 #define CFG_TASK_CLI_PRIO               5U
 #define CFG_TASK_CLI_STACK              1024U
+#define CFG_TASK_MEAS_PRIO              4U                  /**< Background flash writer, below communication tasks. */
+#define CFG_TASK_MEAS_STACK             640U                /**< Words, allocated from the existing RTOS heap. */
 #define CFG_TASK_TEST_PRIO              5U                  /**< Console task of the test firmware. */
 #define CFG_TASK_TEST_STACK             1536U
 
@@ -388,6 +399,17 @@
 #define CFG_FWSTORE_SLOT_SPARE          3U                  /**< Unassigned slot. */
 #define CFG_XSPI_TEST_ADDR              0xFFF000UL          /**< Sector written by the test firmware (last sector). */
 #define CFG_XSPI_TEST_SIZE              0x1000UL            /**< One sector. */
+#define CFG_MEAS_BASE_ADDR              0x400000UL          /**< First byte after the unchanged 4 MiB update store. */
+#define CFG_MEAS_CHANNEL_BYTES          0x100000UL          /**< 1 MiB per measurement channel. */
+#define CFG_MEAS_QUEUE_DEPTH            64U                 /**< Seconds buffered; covers a 1 MiB update erase at maximum timings. */
+#define CFG_MEAS_MAX_AGE_MS              2000U               /**< Reject stale cached port measurements. */
+
+#if CFG_MEAS_BASE_ADDR < (CFG_FWSTORE_BASE_ADDR + CFG_FWSTORE_SIZE)
+#error "Measurement history overlaps firmware storage"
+#endif
+#if (CFG_MEAS_BASE_ADDR + 7UL * CFG_MEAS_CHANNEL_BYTES) > CFG_XSPI_TEST_ADDR
+#error "Measurement history overlaps the flash test sector"
+#endif
 
 /* ==========================================================================
  * B5. EEPROM memory map (AT24C256C, 32 KB)
@@ -562,6 +584,13 @@
 #define CFG_W25Q_BLOCK_ERASE_MS         2000U               /**< 64 KB block erase, maximum. */
 #define CFG_W25Q_PAGE_PROGRAM_MS        3U                  /**< Page program, maximum. */
 
+#if (CFG_MEAS_CHANNEL_BYTES % CFG_W25Q_SECTOR_BYTES) || (CFG_MEAS_BASE_ADDR % CFG_W25Q_SECTOR_BYTES)
+#error "Measurement regions must align to erase sectors"
+#endif
+#if CFG_W25Q_SECTOR_BYTES != 4096U
+#error "Measurement format requires 4 KiB sectors"
+#endif
+
 /* ==========================================================================
  * C9. Signal polarity of the MCU GPIOs
  *     1 = the function is active when the MCU pin is high.
@@ -602,6 +631,9 @@
 
 #if (CFG_PD_PORT_COUNT < 1U) || (CFG_PD_PORT_COUNT > CFG_PD_PORT_MAX)
 #error "CFG_PD_PORT_COUNT must be 1..8"
+#endif
+#if (CFG_PD_CURRENT_SOURCE != CFG_PD_CURRENT_TOTAL) && (CFG_PD_CURRENT_SOURCE != CFG_PD_CURRENT_PORT)
+#error "CFG_PD_CURRENT_SOURCE must be CFG_PD_CURRENT_TOTAL or CFG_PD_CURRENT_PORT"
 #endif
 #if (CFG_ADC_OVERSAMPLE < 1U) || (CFG_ADC_OVERSAMPLE > CFG_ADC_OVERSAMPLE_MAX) || \
     (CFG_SENSE_OVERSAMPLE < 1U) || (CFG_SENSE_OVERSAMPLE > CFG_ADC_OVERSAMPLE_MAX)

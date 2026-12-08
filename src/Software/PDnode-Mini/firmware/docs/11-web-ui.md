@@ -8,46 +8,46 @@ Open `http://<address>/` or, where mDNS is available and switched on, `http://<h
 
 | File | Content | Size | Compressed |
 |---|---|---:|---:|
-| `index.html` | Frame: side menu, top bar, login form | 1955 | 768 |
-| `app.css` | Style sheet | 14398 | 4180 |
-| `app.js` | Core: requests, formatting, input fields, login, navigation, refresh | 35916 | 10761 |
-| `dashboard.js` | Outputs page | 12315 | 3633 |
+| `index.html` | Frame: side menu with supply input and network, top bar, login form | 3066 | 1047 |
+| `app.css` | Style sheet | 15424 | 4419 |
+| `app.js` | Core: requests, formatting, input fields, login, navigation, refresh, side menu, history CSV download | 42810 | 12662 |
+| `dashboard.js` | Outputs page | 21963 | 6975 |
 | `ports.js` | Port setup page | 35475 | 9330 |
 | `system.js` | Settings page | 8185 | 2907 |
-| `maintenance.js` | Maintenance page | 7860 | 2819 |
-| `diagnostics.js` | Diagnostics page | 17361 | 5850 |
+| `maintenance.js` | Maintenance page | 7911 | 2834 |
+| `diagnostics.js` | Diagnostics page | 18017 | 6062 |
 | `advanced.js` | Advanced options page | 9030 | 2965 |
 
-Sizes in bytes; the script files include their documentation comments.
+Source sizes in bytes as of 2026-12-08; gzip sizes are indicative (the build substitutes its asset tag). The script files include their documentation comments.
 
 The browser loads the frame, the style sheet and the core. The script of a page is loaded when the page is opened for the first time; because the device serves one connection at a time, a failed load is repeated twice after a short pause, and a remaining failure is shown with its reason ("the file could not be read from the device" or "a script error"). The files are addressed with a tag in their address (`/app.js?v=<tag>`) that is calculated from the content of all files at build time; the server marks them as unchangeable, so a browser loads each file once per firmware version. The frame itself is checked at every load and answered with `304 Not Modified` while it is unchanged.
 
 ### Data acquisition
 
-Only the page that is shown reads data, and only the values it shows; a page requests whole groups (`pd.*`) only where it shows them, in the Ports and Interfaces views of the Diagnostics page. A page names the parameters it shows and its refresh period; the core requests exactly these parameters with `GET /api/params?p=<selection>` (section 9) and the descriptions of the same parameters once with `GET /api/meta?p=<selection>`. Five parameters for the header are added to every request. Nothing is requested while the browser tab is hidden. A request is started only after the previous one has been answered.
+Only the page that is shown reads data, and only the values it shows; a page requests whole groups (`pd.*`) only where it shows them, in the Ports and Interfaces views of the Diagnostics page. A page names the parameters it shows and its refresh period; the core requests exactly these parameters with `GET /api/params?p=<selection>` (section 9) and the descriptions of the same parameters once with `GET /api/meta?p=<selection>`. The parameters of the header and the side menu (unit label, faults, markers, supply input and network) are added to every request. Nothing is requested while the browser tab is hidden. A request is started only after the previous one has been answered.
 
 | Page | Refresh period | Parameters requested |
 |---|---|---|
-| Outputs | 0.5 s | State and values of the outputs, supply input, faults, network, CAN and USB: about 50 parameters |
+| Outputs | 1 s, after the preceding refresh completes | State and values of the outputs, CAN and USB: about 50 parameters |
 | Port setup | 3 s | Profiles tab: the profile library and the profile settings of the PD ports. Port tab: the settings and states the tab shows of the port kind that is shown (PD or USB-A), for PD with the names of the library profiles |
 | Settings | 5 s | Settings of unit, password protection, network, SNMP and CAN |
 | Maintenance | 2 s, 1 s while an update runs | Firmware update and calibration |
 | Diagnostics | 2 s | The parameters of the view that is shown; the views Registers, Event log and Parameters read their data on request only |
 | Advanced options | 3 s | Protection settings of the PD port or measurement settings of the USB-A port that is shown |
 
-The device measures the outputs every 250 ms (`CFG_POWER_POLL_PERIOD_MS`), so the Outputs page shows every second measurement.
+The device measures the outputs every 250 ms (`CFG_POWER_POLL_PERIOD_MS`), while persistent logging records one cached snapshot per second independently of the browser.
 
 With the values of the PC-side test (section 11) an Outputs page reply has about 1.4 KB; a reply with all parameters has about 9 KB.
 
 ## 2. Layout
 
-The side menu shows the label of the unit, the six pages, the state of the connection (online, offline, login required), the number of active faults, the marker "not saved" while configuration changes wait to be stored, the marker "restart required" while a changed setting waits for a restart (`sys.restart_required`) and the Log out button. A request that is not answered within 5 s is given up. The connection is shown as offline only after three failed refreshes in a row; a single refused or late request, which can happen because the device serves one connection at a time, keeps the values shown and is repeated with the next refresh. The top bar shows the page title and "All outputs OFF". On a narrow screen the side menu opens with the menu button.
+The side menu shows the label of the unit, the six pages, the state of the connection (online, offline, login required), the number of active faults, the marker "not saved" while configuration changes wait to be stored, the marker "restart required" while a changed setting waits for a restart (`sys.restart_required`), the Log out button and, in the same box on every page, the network (address in use, link), the supply input (state of the internal supply rails; voltage, current and power side by side) the **Download CSV** button of the supply history and the **Clear** button, which after a confirmation erases the measurement history of all ports and the supply input in the device (`sys.clear_meas_history`, see [Persistent measurement logging](19-measurement-logging.md)); while the device clears (`sys.meas_clearing`) the button shows "Clearing..." and the graphs stay empty. The names of the active faults are shown below the fault count. The side menu fits without scrolling in windows from about 710 px high; below 880 px the page buttons drop their second line. A request that is not answered within 5 s is given up. The connection is shown as offline only after three failed refreshes in a row; a single refused or late request, which can happen because the device serves one connection at a time, keeps the values shown and is repeated with the next refresh. The top bar shows the page title and "All outputs OFF". On a narrow screen the side menu opens with the menu button.
 
 Ports are named the same on every page: PD-Port1 to PD-Port4 and USBA-Port1, USBA-Port2. A name the user gives a port is shown next to it; a stored name that only repeats the port name (also "USB-C 1" of an earlier firmware) is not shown.
 
 | Page | Purpose |
 |---|---|
-| Outputs | One box with the supply input, the active faults and the network on top; the PD ports two by two and the USB-A ports side by side, each in a box with its switch, voltage, current, power and state; CAN and USB in two boxes at the bottom |
+| Outputs | The PD ports two by two and the USB-A ports side by side, each in a box with its switch, voltage, current, power and state; CAN and USB in two boxes at the bottom |
 | Port setup | Profiles tab: the profile library. One tab per port: name, behaviour at power-up and after a fault; PD: the voltages the port offers; USB-A: warning limits |
 | Settings | Two columns: unit (label, identification, password protection) and SNMP with the Prometheus endpoint on the left, network and CAN on the right; a bar at the bottom of the window with Save settings, Restart and Factory reset |
 | Maintenance | Firmware update and calibration |
@@ -64,21 +64,22 @@ Component part numbers, register contents, fault bits, memory figures and raw pa
 | Negotiated | Contract values the controller of a PD port reports | Separate row "Negotiated contract" with its own value boxes and the selected object ("PDO 2, fixed"); never in the place of a measurement |
 | Read back | Level of an output pin | Diagnostics |
 
-A value the device reports as not available (`null` in `/api/params`) is shown as "--", "-" or "not available". It is never shown as 0. The output current and power of a PD port (`pd.measured_current`, `pd.measured_power`) are always "--" on hardware 1.0.0, because the port outputs have no current measurement. Currents are magnitudes: the device reports them without sign, and the page shows the magnitude of any current.
+A value the device reports as not available (`null` in `/api/params`) is shown as "--", "-" or "not available". It is never shown as 0. A port whose output is off (switched off, or held off after a fault) reports 0 V, 0 A and 0 W; its values are not logged. The output current and power of a PD port (`pd.measured_current`, `pd.measured_power`) are not available on hardware 1.0.0 while the port is on, because the port outputs have no current measurement. Which current the graph of a PD port shows is selected at build time with `CFG_PD_CURRENT_SOURCE` in `CONFIG.h` and reported as `pd.current_source`: with `CFG_PD_CURRENT_TOTAL` (hardware 1.0.0) the graph has no port current (yellow) and a third, red line with the logged total supply input current of the unit, drawn only for the seconds in which the port itself was logged, that is while it was on; `CFG_PD_CURRENT_PORT` is meant for a revision with a current measurement per port and shows no total line. The current and power value boxes of a PD port stay "--" while it is on; the PD CSV holds no current. The existing numeric readouts show current magnitudes. History graphs and CSV preserve the sign of the centrally acquired current values.
 
 ## 3. Outputs
 
 | Element | Content | Parameters |
 |---|---|---|
-| PD port (one card per port) | Status dot, port name and given name, switch; row "Measured": voltage, current and power ("--" for current and power on hardware 1.0.0); row "Negotiated contract": number and type of the selected object, voltage, current and power of the contract ("--" and "none" without a contract; the voltage is "--" for a PPS contract); state (off, no device connected, device connected, port not responding, port not available); status labels: current limit, device wants more power, hot, profile not applied, fault, off after a fault, waiting for retry | `pd.name`, `pd.enable`, `pd.present`, `pd.comm_ok`, `pd.attached`, `pd.measured_*`, `pd.contract_*`, `pd.pdo`, `pd.pps`, `pd.current_limit`, `pd.mismatch`, `pd.temp_warning`, `pd.profile_state`, `pd.fault`, `pd.fault_state` |
-| USB-A port (one card per port) | Status dot, port name and given name, switch, measured voltage, current and power, state, status labels: fault, outside warning limits, off after a fault, waiting for retry | `usba.name`, `usba.enable`, `usba.voltage`, `usba.current`, `usba.power`, `usba.fault`, `usba.fault_state`, `usba.limit_status`, `usba.monitor_ok` |
-| Supply input | Voltage, current and power in one line; state of the internal supply rails | `in.voltage`, `in.current`, `in.power`, `in.pgood` |
-| Faults | Number and names of the active faults | `sys.health` |
-| Network | Address in use, link | `net.active_ip`, `net.link`, `net.speed` |
+| PD port (one card per port) | Status dot, port name and given name, switch; row "Measured": voltage, current and power ("--" for current and power on hardware 1.0.0 while the port is on); row "Negotiated contract": number and type of the selected object, voltage, current and power of the contract ("--" and "none" without a contract; the voltage is "--" for a PPS contract); state (off, no device connected, device connected, port not responding, port not available); status labels: current limit, device wants more power, hot, profile not applied, fault, off after a fault, waiting for retry | `pd.name`, `pd.enable`, `pd.state`, `pd.present`, `pd.comm_ok`, `pd.attached`, `pd.measured_*`, `pd.current_source`, `pd.contract_*`, `pd.pdo`, `pd.pps`, `pd.current_limit`, `pd.mismatch`, `pd.temp_warning`, `pd.profile_state`, `pd.fault`, `pd.fault_state` |
+| USB-A port (one card per port) | Status dot, port name and given name, switch, measured voltage, current and power, state, status labels: fault, outside warning limits, off after a fault, waiting for retry | `usba.name`, `usba.enable`, `usba.state`, `usba.voltage`, `usba.current`, `usba.power`, `usba.fault`, `usba.fault_state`, `usba.limit_status`, `usba.monitor_ok` |
 | CAN | Bus state, switches of the connector supply and the termination | `can.bus_off`, `can.error_*`, `can.peer`, `can.supply`, `can.termination` |
 | USB | Active port, memory stick, front port supply | `usb.role`, `usb.stick`, `usb.front_fault` |
 
 A switch writes the requested state; the state of the output itself is in the diagnostics. "All outputs OFF" switches all PD and USB-A outputs off with one request, after a confirmation.
+
+Each output card also shows a rolling five-minute graph, with voltage on the left axis and current on an independently scaled right axis. The graph of a PD port also shows the total current of the unit in red on the current axis (see `CFG_PD_CURRENT_SOURCE`); for it the page also reads the supply history. Only the graph uses a trailing five-second average. Missing samples break the line, and hardware 1.0.0 PD current/power remain unavailable. While a port is off nothing is logged for it; its graph is cleared and shows the status "Port off: nothing logged"; when the port is switched on again the graph starts empty and does not bring back the samples from before (they stay in the CSV). Graphs load persisted samples when opened, then request new samples; acquisition and logging continue with the page closed. If a history request fails (for example a dropped connection), the graphs keep the curves already shown and their read positions; the status reports "Connection interrupted; showing the last data, retrying", and the next refresh fetches the samples logged meanwhile so the graph catches up. Old boot sessions remain available in CSV, but are not joined across an unknown power-off interval in the live graph.
+
+Each output card has a **Download history CSV** button; the supply input's **Download CSV** button is in the side menu. The browser requests bounded chunks from the firmware, which converts raw binary records to CSV; it combines them into one chronological download. The button permits cancellation. Columns include an explicit boot-relative timestamp, boot ID, uptime seconds, voltage V, current A and power W. Missing measurements are empty fields. The device has no wall-clock service, so these timestamps are not calendar dates. See [Persistent measurement logging](19-measurement-logging.md) for retention, binary format, API cursors and error behavior.
 
 ## 4. Port setup
 
@@ -180,6 +181,8 @@ Limit: the connection is plain HTTP. The password is sent unencrypted at login a
 | `GET /api/params` | All readable parameters as JSON: `{"name": value, ...}`; per-port parameters are arrays; a value that is not available is `null` |
 | `GET /api/params?p=<selection>` | The selected parameters only. A selection holds lists separated by `;`; a list is a group name, a dot and item names separated by `,`; an item that ends with `*` selects every item that starts with the text in front of it. Example: `p=in.voltage,current;pd.name,contract_*` |
 | `GET /api/meta`, `GET /api/meta?p=<selection>` | Array describing every, or every selected, parameter: `name`, `id`, `unit`, `type`, `flags`, `count`, `min`, `max` |
+| `GET /api/history` | Authenticated bounded history JSON, with `channel`, `cursor`, `end`, `recent` query fields; see Measurement logging |
+| `GET /api/history.csv` | Authenticated CSV chunks with next/end cursor headers; composed into one file by the Outputs page |
 | `GET /api/log` | Array of log entries: `seq`, `t` (uptime in s), `level` (0 info, 1 warning, 2 error), `text` |
 | `POST /api/set` | Body `name=value&name=value` (URL-encoded): write parameters. The pairs are processed in the order given; processing stops at the first value that is rejected |
 | `GET /api/registers?dev=<device>` | Register read-out for the diagnostics; device `pd1`..`pd4`, `pac` or `phy`. Answer `{"dev":"..","regs":[[address,value],...]}`; the value of a register that could not be read is `null` |

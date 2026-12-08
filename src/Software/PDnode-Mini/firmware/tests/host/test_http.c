@@ -26,6 +26,66 @@
 #include "at24c256.h"
 #include "nvm_store.h"
 #include "bsp_system.h"
+#include "w25q128jv.h"
+
+static bool history_busy;
+
+/**
+ * @brief  Supply a deterministic history page to exercise HTTP encoding.
+ * @param  channel  Requested channel.
+ * @param  cursor   Requested cursor.
+ * @param  end      Snapshot end.
+ * @param  recent   Recent history request.
+ * @param  page     Output page.
+ * @return false when the simulated store is busy.
+ */
+bool measurement_log_page(uint8_t channel, uint64_t cursor, uint64_t end, bool recent, meas_page_t *page)
+{
+  if (history_busy) return false;
+  memset(page, 0, sizeof(*page));
+  page->boot = 2;
+  page->now_s = 42;
+  page->next = UINT64_C(549755813800);
+  page->end = page->next;
+  page->count = 1;
+  page->records[0] = (meas_record_t){2, 42, {5012, -1234, 6185, channel < 4 ? 1 : 7}};
+  return true;
+}
+
+/**
+ * @brief  Unused flash stand-in required by the real CSV formatter's module.
+ * @param  address  Unused.
+ * @param  data     Unused.
+ * @param  len      Unused.
+ * @return Bus error.
+ */
+w25q_status_t w25q_read(uint32_t address, uint8_t *data, size_t len)
+{
+  return W25Q_ERR_BUS;
+}
+
+/**
+ * @brief  Unused flash stand-in.
+ * @param  address  Unused.
+ * @param  data     Unused.
+ * @param  len      Unused.
+ * @return Bus error.
+ */
+w25q_status_t w25q_program(uint32_t address, const uint8_t *data, size_t len)
+{
+  return W25Q_ERR_BUS;
+}
+
+/**
+ * @brief  Unused flash stand-in.
+ * @param  address  Unused.
+ * @param  len      Unused.
+ * @return Bus error.
+ */
+w25q_status_t w25q_erase(uint32_t address, size_t len)
+{
+  return W25Q_ERR_BUS;
+}
 
 /** Configuration seen by the web server: only the metrics switch is used. */
 static settings_t g_set = { .metrics_enable = 1 };
@@ -680,6 +740,34 @@ int main(int argc, char **argv)
   auth_init();
   auth_load();
 
+  http("GET", "/api/history?channel=0&cursor=129&end=200&recent=1", NULL, NULL);
+  CHECK("history JSON preserves nulls and large cursors", status(200) && has("\"next\":549755813800") &&
+        has("[2,42,5012,null,null]"));
+  http("GET", "/api/history?channel=6", NULL, NULL);
+  CHECK("history JSON preserves signed measured current", status(200) && has("[2,42,5012,-1234,6185]"));
+  http("GET", "/api/history.csv?channel=0", NULL, NULL);
+  CHECK("CSV download has headers, timestamps and empty unavailable fields", status(200) && has("text/csv") &&
+        has("X-History-End: 549755813800") && has("timestamp,boot_id,uptime_s,voltage_V,current_A,power_W\r\n") &&
+        has("boot-2+42s,2,42,5.012,,\r\n"));
+  http("GET", "/api/history.csv?channel=6&cursor=129", NULL, NULL);
+  CHECK("CSV continuation omits duplicate header", status(200) && !has("timestamp,boot_id") &&
+        has("boot-2+42s,2,42,5.012,-1.234,6.185"));
+  const char *bad_history[] = {"channel=7", "channel=-1", "cursor=999999999999999999999999", "cursor=1x",
+                              "channel=1&channel=2", "recent=2", "cursor=4&end=3"};
+  bool malformed_ok = true;
+  for (unsigned i = 0; i < sizeof(bad_history) / sizeof(*bad_history); ++i)
+  {
+    char url[128];
+    snprintf(url, sizeof(url), "/api/history?%s", bad_history[i]);
+    http("GET", url, NULL, NULL);
+    malformed_ok &= status(400);
+  }
+  CHECK("invalid history cursors and channels are rejected", malformed_ok);
+  history_busy = true;
+  http("GET", "/api/history?channel=0", NULL, NULL);
+  CHECK("busy history returns retryable 503", status(503));
+  history_busy = false;
+
   /* Protection off. */
   http("GET", "/", "Accept-Encoding: gzip, deflate\r\n", NULL);
   CHECK("page", status(200) && has("<html>page</html>") && has("text/html") && has("Content-Encoding: gzip"));
@@ -781,6 +869,10 @@ int main(int argc, char **argv)
   CHECK("metrics refused, Basic challenge", status(401) && has("WWW-Authenticate: Basic realm=\"PDNode-Mini\""));
   http("GET", "/api/auth", NULL, NULL);
   CHECK("auth state: login needed", has("{\"enabled\":true,\"password_set\":true,\"authenticated\":false}"));
+  http("GET", "/api/history?channel=0", NULL, NULL);
+  CHECK("history JSON requires authentication", status(401));
+  http("GET", "/api/history.csv?channel=0", NULL, NULL);
+  CHECK("history CSV requires authentication", status(401));
 
   /* Login and session cookie. */
   http("POST", "/api/login", NULL, "password=wrong");

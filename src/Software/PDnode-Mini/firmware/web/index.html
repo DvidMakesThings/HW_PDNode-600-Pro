@@ -16,11 +16,22 @@
       <div><h1>PDNode-Mini</h1><div class="sub" id="sLabel"></div></div>
     </div>
     <div class="nav" id="nav" role="navigation" aria-label="Pages"></div>
-    <div class="card side">
+    <div class="card side" id="sUnit">
       <div class="row"><span>Connection</span><span class="pill" id="pConn">connecting</span></div>
       <div class="row"><span>Faults</span><span class="pill" id="pHealth" hidden></span></div>
+      <div class="hint side-detail" id="sHealthH" hidden></div>
       <div class="row" id="rSave" hidden><span>Settings</span><span class="pill warn" id="pSave">not saved</span></div>
       <div class="row" id="rRst" hidden><span>Restart</span><span class="pill warn" id="pRst">required</span></div>
+      <div class="row"><span>Address</span><span class="mono" id="sNetA">-</span></div>
+      <div class="row"><span>Link</span><span class="pill" id="sNetL">-</span></div>
+      <div class="side-head"><span class="label"><span class="dot" id="sInD"></span>Supply input</span><span class="pill" id="sInS">-</span></div>
+      <div class="side-vals">
+        <div><span class="cap">Voltage</span><span class="mono" id="sInV">-</span></div>
+        <div><span class="cap">Current</span><span class="mono" id="sInA">-</span></div>
+        <div><span class="cap">Power</span><span class="mono" id="sInW">-</span></div>
+      </div>
+      <div class="row"><span>Supply history</span><button class="btn link" type="button" data-history="6" data-label="Download CSV" title="Raw 1-second supply samples">Download CSV</button></div>
+      <div class="row"><span>All history</span><button class="btn link danger" type="button" id="sClear" title="Erase the measurement history of all ports and the supply input in the device">Clear</button></div>
     </div>
     <button class="btn" id="logout" hidden>Log out</button>
   </aside>

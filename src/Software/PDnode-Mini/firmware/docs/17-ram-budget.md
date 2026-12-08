@@ -1,5 +1,15 @@
 # PDNode-Mini - RAM budget
 
+## Measurement logging update, 2026-12-08
+
+The current release ELF has `.data` 520 bytes, `.bss` 259592 bytes, `.heap` 512 bytes and `.stack` 1024 bytes: **261648 bytes reserved**, ending at `0x2003FE10`. There are **480 unassigned bytes** before the boot request reservation at `0x2003FFF0`. The figures in the older sections below are historical and are not the current link budget.
+
+The measurement service adds approximately 92 static bytes. Its worker, 64-sample queue and mutex are allocated from the existing 98304-byte FreeRTOS heap: approximately 10.1 KiB including control structures and allocation overhead. One HTTP history page temporarily consumes 1576 bytes plus allocation overhead. Graph arrays and complete CSV downloads live in the browser. Allocation failure is reported and does not block acquisition or output control. No existing heap, pool or stack was reduced.
+
+The logger is registered as `measure-log` in the existing stack diagnostics. A combined-load board run must check its stack high-water mark and `sys.heap_min_free` with USB, networking, CAN, firmware uploads and history export. Link success does not establish runtime headroom. See [Measurement logging](19-measurement-logging.md) for the allocation breakdown and required hardware validation.
+
+## Historical budget, 2026-12-07
+
 State: 2026-12-07, release build of the application of firmware 1.0.0 (`release_GCC_STM32C5A3VGT6`), figures from the section table of the ELF file. Only the release configuration is built.
 
 All figures are what the linker reserved. **None of them is a measurement of what is used at run time.** How much of the FreeRTOS heap, the pools and the stacks is used is only known after a run on the hardware; the parameters for that are listed in section 4.

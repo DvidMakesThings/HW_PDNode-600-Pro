@@ -10,6 +10,7 @@
 #include "bsp_xspi.h"
 #include "FreeRTOS.h"
 #include "semphr.h"
+#include "task.h"
 
 /** @name Instructions
  *  @{ */
@@ -107,9 +108,9 @@ static w25q_status_t wait_ready(uint32_t timeout_ms)
     {
       return W25Q_ERR_TIMEOUT;
     }
-    if (timeout_ms > 10U)
+    if ((timeout_ms > 10U) || (xTaskGetSchedulerState() == taskSCHEDULER_RUNNING))
     {
-      bsp_delay_ms(1U); /* erase: let other tasks run */
+      bsp_delay_ms(1U); /* Let acquisition and communications run during flash busy time. */
     }
   }
 }
@@ -145,11 +146,18 @@ w25q_status_t w25q_probe(uint32_t *jedec_id)
 {
   const bsp_xspi_command_t command = { .instruction = CMD_READ_JEDEC_ID, .data_lines = 1U };
   uint8_t id[3] = { 0U, 0U, 0U };
+  uint8_t status = 0U;
   bool ok;
 
-  if (!lock())
+  /* The power task's presence check must never wait for a logger/update erase. */
+  if ((xTaskGetSchedulerState() == taskSCHEDULER_RUNNING) && (xSemaphoreTake(s_mutex, 0U) != pdTRUE))
   {
     return W25Q_ERR_LOCK;
+  }
+  if (!read_status(&status) || ((status & STATUS1_BUSY) != 0U))
+  {
+    unlock();
+    return (status & STATUS1_BUSY) ? W25Q_ERR_LOCK : W25Q_ERR_BUS;
   }
   ok = bsp_xspi_read(&command, id, sizeof(id));
   unlock();
@@ -189,6 +197,8 @@ w25q_status_t w25q_read(uint32_t address, uint8_t *data, size_t len)
   {
     return W25Q_ERR_LOCK;
   }
+  /* A reset or a timed-out caller may leave the device internally busy. */
+  result = wait_ready(CFG_W25Q_BLOCK_ERASE_MS);
   while ((len > 0U) && (result == W25Q_OK))
   {
     size_t chunk = (len > READ_CHUNK_BYTES) ? READ_CHUNK_BYTES : len;
@@ -232,6 +242,7 @@ w25q_status_t w25q_program(uint32_t address, const uint8_t *data, size_t len)
   {
     return W25Q_ERR_LOCK;
   }
+  result = wait_ready(CFG_W25Q_BLOCK_ERASE_MS);
   while ((len > 0U) && (result == W25Q_OK))
   {
     /* A page program must not cross a page boundary. */
@@ -296,6 +307,12 @@ w25q_status_t w25q_erase(uint32_t address, size_t len)
     if (!lock())
     {
       return W25Q_ERR_LOCK;
+    }
+    result = wait_ready(CFG_W25Q_BLOCK_ERASE_MS);
+    if (result != W25Q_OK)
+    {
+      unlock();
+      return result;
     }
     if (!write_enable() || !bsp_xspi_command(&command))
     {

@@ -12,6 +12,16 @@ This document separates what has been verified from what has not. State: 2026-12
 
 Nothing in this firmware has been run on a PDNode-Mini board. The hardware bring-up tests that preceded this firmware were made with separate test code and say nothing about this code.
 
+## Measurement logging verification, 2026-12-08
+
+The application, bootloader and hardware test firmware build successfully with GNU Arm 14.3.1. The application reserves 261648 bytes of SRAM including the existing main stack and C heap; [RAM budget](17-ram-budget.md) gives the current figures. The change was not flashed to hardware.
+
+`tests/host/run_tests.py` passes **409 checks**: measurement store 18, measurement service 14, shared flash driver 7, SHA 8, conversions 85, NVM 82, firmware update 67, CAN 16, CAN firmware transfer 18, SNMP 23, HTTP 71. New coverage includes byte-level interrupted header/record commits, partially erased sectors, complete ring wrap, reboot recovery, independent flash regions, raw values, missing fields, fixed export snapshots, queue overflow, stale measurements, large/malformed cursors and history authentication. Existing firmware update tests remain passing.
+
+`python firmware/tests/host/test_outputs.py` passes eight Chromium browser checks using simulated measurements: seven graphs, independent axes, smoothing/gaps without mutation, explicit unavailable PD measurements, unchanged output controls, chronological multi-page CSV assembly, cancellation without a partial download, and mobile layout without horizontal overflow or script errors. Optional argument: screenshot output directory. This needs the Python Playwright package and its Chromium runtime.
+
+These host results do not validate physical flash brownouts, scheduling latency, runtime stack/heap margin or long-duration operation on the board. The hardware procedure is in [Measurement logging](19-measurement-logging.md). The older figures and verification status below describe the preceding implementation.
+
 ## 1. Build
 
 Toolchain: GNU Arm toolchain 14.3.1 from the STM32Cube bundle, CMake presets of the STM32CubeMX2 export. Only the release configuration is built; it is compiled with `-Os -g`, so the ELF files hold the debug information.
@@ -27,7 +37,7 @@ cmake --build --preset release_GCC_STM32C5A3VGT6
 | Build | Result |
 |---|---|
 | Export as generated (HAL drivers and device pack 2.1.0, `USE_HAL_ETH_REGISTER_CALLBACKS` 0); kept for reference, no longer the state of the repository | All application files compile. One middleware file does not: `middleware/lwip/interfaces/ethernet/eth_interface_freertos.c` of the LwIP pack 2.5.1. It needs the register-callback functions of the Ethernet driver, which are compiled only with `USE_HAL_ETH_REGISTER_CALLBACKS` = 1, and the member `vlan_tag` of `hal_eth_tx_pkt_config_t` and `hal_eth_rx_cb_pkt_data_t`, which HAL 2.1.0 does not have (its members are `vlan_tag_id` and `vlan_tag_ids`). The project does not link in that state. |
-| Export in the repository: generated code of 2026-12-06 with the sources of HAL drivers and device pack 2.2.0 and the values of `PDnode-Mini.ioc2` copied in by hand (`USE_HAL_ETH_REGISTER_CALLBACKS` 1, `USE_HAL_HCD_USER_DATA` 1, `configUSE_TRACE_FACILITY` 1, `UX_MAX_DEVICES` 2, `UX_MAX_ED` 8, I2C2 timing `0xC021080D` for 400 kHz) | Builds and links without errors and without warnings in the application code (`-Wall -Wextra -Wshadow`). Every figure and every output file named in the documents comes from this build |
+| Export in the repository: generated code of 2026-12-06 with the sources of HAL drivers and device pack 2.2.0 and the values of `PDnode-Mini.ioc2` copied in by hand (`USE_HAL_ETH_REGISTER_CALLBACKS` 1, `USE_HAL_HCD_USER_DATA` 1, `configUSE_TRACE_FACILITY` 1, `UX_MAX_DEVICES` 2, `UX_MAX_ED` 8, I2C2 timing `0xC021080D` for 400 kHz) | Builds and links without errors and without warnings in the application code (`-Wall -Wextra -Wshadow`). Vendor packs and STM32CubeMX2 code are compiled with `-w`, and their `#pragma message` deprecation notes are removed through renamed-pragma copies in the build folder (`pdnm_quiet_vendor_sources()` in `cmake/firmware.cmake`); the compiled code is unchanged, so a build prints only its progress lines. Every figure and every output file named in the documents comes from this build |
 
 Sizes of this build:
 

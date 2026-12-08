@@ -16,12 +16,14 @@
  * | http       | web interface (interfaces/http)                             |
  * | snmp       | SNMP agent (interfaces/snmp)                                |
  * | cli        | command line on USB-CDC (interfaces/cli)                    |
+ * | measure-log | queued measurement persistence, independent of interfaces |
  *
  * Every task enters itself in the task list of the health service, which
  * reports the free stack of each task; the power, CAN, USB and network tasks
  * are supervised in addition.
  *
- * All tasks are allocated statically. The supervisor and power tasks are
+ * The existing tasks are allocated statically. The measurement writer and
+ * its bounded queue use the existing RTOS heap (see RAM budget). The supervisor and power tasks are
  * created before the scheduler starts; the power task creates the others
  * after the stored settings were loaded, because they depend on them.
  */
@@ -45,6 +47,7 @@
 #include "health.h"
 #include "http_server.h"
 #include "identity.h"
+#include "measurement_log.h"
 #include "net.h"
 #include "nvm_store.h"
 #include "param_table.h"
@@ -371,6 +374,7 @@ static void power_task(void *argument)
   APP_TASK_CREATE(http, http_task, CFG_TASK_HTTP_STACK, CFG_TASK_HTTP_PRIO);
   APP_TASK_CREATE(snmp, snmp_task, CFG_TASK_SNMP_STACK, CFG_TASK_SNMP_PRIO);
   APP_TASK_CREATE(cli, console_task, CFG_TASK_CLI_STACK, CFG_TASK_CLI_PRIO);
+  (void)measurement_log_start();
 
   wake = xTaskGetTickCount();
   for (;;)
@@ -379,6 +383,7 @@ static void power_task(void *argument)
     power_mon_poll();
     pd_ports_poll();
     usba_ports_poll();
+    measurement_log_capture();
     peripherals_check();
     settings_process();
     fw_update_process();

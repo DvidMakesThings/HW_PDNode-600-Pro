@@ -1,14 +1,23 @@
 # PDNode-Mini - XSPI flash memory map
 
-Device: W25Q128JVPIQ, 16 MB, on XSPI1. The flash is data storage for firmware images; no code is executed from it. Definitions: `firmware/CONFIG.h`, section B4; code: `firmware/services/fw_update/fw_store.c`.
+Device: W25Q128JVPIQ, 16 MiB, on XSPI1. The flash stores firmware images and measurement history; no code is executed from it. Definitions: `firmware/CONFIG.h`, section B4; code: `firmware/services/fw_update/fw_store.c` and `firmware/services/measurement_log/`.
 
 ## 1. Regions
 
 | Address | Size | Region |
 |---|---:|---|
 | 0x000000 - 0x3FFFFF | 4 MB | Firmware store, four slots of 1 MB |
-| 0x400000 - 0xFFEFFF | 12 MB - 4 KB | Reserved; never read, written or erased by the firmware |
+| 0x400000 - 0x4FFFFF | 1 MiB | USB-C PD port 1 measurement ring |
+| 0x500000 - 0x5FFFFF | 1 MiB | USB-C PD port 2 measurement ring |
+| 0x600000 - 0x6FFFFF | 1 MiB | USB-C PD port 3 measurement ring |
+| 0x700000 - 0x7FFFFF | 1 MiB | USB-C PD port 4 measurement ring |
+| 0x800000 - 0x8FFFFF | 1 MiB | USB-A port 1 measurement ring |
+| 0x900000 - 0x9FFFFF | 1 MiB | USB-A port 2 measurement ring |
+| 0xA00000 - 0xAFFFFF | 1 MiB | Supply input measurement ring |
+| 0xB00000 - 0xFFEFFF | 5 MiB - 4 KiB | Reserved for future use |
 | 0xFFF000 - 0xFFFFFF | 4 KB | Test sector: written only by the writing test `xspi-write` of the test firmware (specification 20.6) |
+
+The requested 5 MiB remainder includes the existing last-sector hardware test reservation. The 4 MiB firmware store and its installation marks are unchanged. Measurement rings use only 4 KiB sector erases. Their binary format, recovery and retention are specified in [Measurement logging](19-measurement-logging.md).
 
 ## 2. Firmware store
 

@@ -267,6 +267,7 @@ def main() -> int:
                         help="partition the binary is linked for (default: app)")
     parser.add_argument("--descriptor", type=Path,
                         help="also write the image header alone into this file (for the ELF section .pdnm_descriptor)")
+    parser.add_argument("-q", "--quiet", action="store_true", help="print nothing on success (used by the build)")
     args = parser.parse_args()
 
     # The check value of CRC-32/MPEG-2 guards against a broken implementation.
@@ -287,9 +288,10 @@ def main() -> int:
     output.write_bytes(image)
     if args.descriptor:
         args.descriptor.write_bytes(image[:HEADER_SIZE])
-    print(f"{output}: {product} {version[0]}.{version[1]}.{version[2]}, "
-          f"{len(image) - HEADER_SIZE} bytes + {HEADER_SIZE}-byte header, "
-          f"{100 * (len(image) - HEADER_SIZE) // config['max_size']} % of the {args.partition} partition")
+    if not args.quiet:
+        print(f"{output}: {product} {version[0]}.{version[1]}.{version[2]}, "
+              f"{len(image) - HEADER_SIZE} bytes + {HEADER_SIZE}-byte header, "
+              f"{100 * (len(image) - HEADER_SIZE) // config['max_size']} % of the {args.partition} partition")
     return 0
 
 

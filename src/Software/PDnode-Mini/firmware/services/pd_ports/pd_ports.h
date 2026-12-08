@@ -133,6 +133,18 @@ typedef struct
 } pd_port_info_t;
 
 /**
+ * @brief  Tell whether the output of a port is on: requested on and, once read
+ *         back, the enable pin is high. A port held off by fault recovery is off.
+ *         Measurements of a port that is off are reported as 0 and not logged.
+ * @param  port  Snapshot from pd_ports_get().
+ * @return true while the output is on.
+ */
+static inline bool pd_port_output_on(const pd_port_info_t *port)
+{
+  return port->enabled && (!port->output_valid || port->output_high);
+}
+
+/**
  * @brief  Create the data mutex. Must be called before the scheduler starts.
  * @param  None
  * @return None

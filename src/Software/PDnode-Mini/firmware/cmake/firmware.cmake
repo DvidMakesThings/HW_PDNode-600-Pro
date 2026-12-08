@@ -52,6 +52,8 @@ set(PDNM_FW_SOURCES
   ${PDNM_FW_DIR}/services/pd_ports/pd_ports.c
   ${PDNM_FW_DIR}/services/usba_ports/usba_ports.c
   ${PDNM_FW_DIR}/services/power_mon/power_mon.c
+  ${PDNM_FW_DIR}/services/measurement_log/measurement_log.c
+  ${PDNM_FW_DIR}/services/measurement_log/measurement_store.c
   ${PDNM_FW_DIR}/services/can_bus/can_bus.c
   ${PDNM_FW_DIR}/services/net/net.c
   ${PDNM_FW_DIR}/services/usb/usb_role.c
@@ -121,6 +123,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PUBLIC
   ${PDNM_FW_DIR}/services/pd_ports
   ${PDNM_FW_DIR}/services/usba_ports
   ${PDNM_FW_DIR}/services/power_mon
+  ${PDNM_FW_DIR}/services/measurement_log
   ${PDNM_FW_DIR}/services/can_bus
   ${PDNM_FW_DIR}/services/net
   ${PDNM_FW_DIR}/services/usb
@@ -239,12 +242,92 @@ function(pdnm_finish_image target partition raw image hex)
   add_custom_command(TARGET ${target} POST_BUILD
     COMMAND ${CMAKE_OBJCOPY} -O binary -R .pdnm_descriptor $<TARGET_FILE:${target}> ${_out}/${raw}
     COMMAND ${Python3_EXECUTABLE} ${PDNM_FW_DIR}/tools/mkimage.py ${_out}/${raw} -o ${_out}/${image}
-            --partition ${partition} --descriptor ${_out}/${_base}.descriptor
+            --partition ${partition} --descriptor ${_out}/${_base}.descriptor --quiet
     COMMAND ${CMAKE_OBJCOPY} --update-section .pdnm_descriptor=${_out}/${_base}.descriptor
             $<TARGET_FILE:${target}>
     COMMAND ${CMAKE_OBJCOPY} -O ihex $<TARGET_FILE:${target}> ${_out}/${hex}
     COMMENT "PDNode-Mini: image header, ${image} and ${hex}"
     VERBATIM)
+endfunction()
+
+# Vendor packs and STM32CubeMX2 code are compiled without diagnostics (-w):
+# their warnings and deprecation notes do not concern this firmware and would
+# hide the ones that do. The application keeps its stricter warning level (see
+# the end of this file). GCC has no option against "#pragma message" notes, so
+# a vendor file with such a note is compiled from a copy in the build folder in
+# which the pragma is renamed into an unknown one; GCC ignores it (its warning
+# is off with -w). Code and line numbers stay the same, so the output does not
+# change. The copies follow edits of the originals at the next configuration.
+function(pdnm_quiet_vendor_sources)
+  # Whole-list operations only: a vendor library lists thousands of files, and
+  # appending to a CMake list element by element takes quadratic time.
+  string(REGEX REPLACE "([][+.*()^$?|\\])" "\\\\\\1" _fw_regex "${PDNM_FW_DIR}/")
+  string(REGEX REPLACE "([][+.*()^$?|\\])" "\\\\\\1" _root_regex "${CMAKE_SOURCE_DIR}/")
+  get_target_property(_pending ${CMAKE_PROJECT_NAME} LINK_LIBRARIES)
+  get_target_property(_own_sources ${CMAKE_PROJECT_NAME} SOURCES)
+  pdnm_quiet_sources("${_own_sources}" "${_fw_regex}")
+  set(_visited)
+  while(_pending)
+    list(POP_FRONT _pending _lib)
+    if(NOT TARGET ${_lib} OR _lib IN_LIST _visited)
+      continue()
+    endif()
+    list(APPEND _visited ${_lib})
+    get_target_property(_links ${_lib} INTERFACE_LINK_LIBRARIES)
+    if(_links)
+      list(APPEND _pending ${_links})
+    endif()
+    get_target_property(_entries ${_lib} INTERFACE_SOURCES)
+    if(NOT _entries)
+      continue()
+    endif()
+    # Entries are plain paths or "$<condition:path>". A condition can be a nested expression holding a ";"-list,
+    # so the path is taken from the last fragment of such an entry; the other fragments are no source files.
+    set(_paths ${_entries})
+    list(TRANSFORM _paths REPLACE "^.*:(${_root_regex}[^>]*)>$" "\\1")
+    list(FILTER _paths INCLUDE REGEX "\\.c$")
+    set(_changed FALSE)
+    foreach(_src IN LISTS _paths)
+      if(NOT EXISTS "${_src}")
+        continue()
+      endif()
+      file(READ "${_src}" _text)
+      string(FIND "${_text}" "pragma message" _pragma)
+      if(_pragma EQUAL -1)
+        continue()
+      endif()
+      file(RELATIVE_PATH _rel "${CMAKE_SOURCE_DIR}" "${_src}")
+      set(_copy "${CMAKE_BINARY_DIR}/pdnm_quiet/${_rel}")
+      string(REGEX REPLACE "#([ \t]*)pragma([ \t]+)message" "#\\1pragma\\2pdnm_vendor_message" _text "${_text}")
+      set(_old "")
+      if(EXISTS "${_copy}")
+        file(READ "${_copy}" _old)
+      endif()
+      if(NOT _old STREQUAL _text)
+        file(WRITE "${_copy}" "${_text}")
+      endif()
+      get_filename_component(_dir "${_src}" DIRECTORY)
+      set_property(SOURCE "${_copy}" PROPERTY INCLUDE_DIRECTORIES "${_dir}")
+      set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_src}")
+      string(REPLACE "${_src}" "${_copy}" _entries "${_entries}")
+      string(REPLACE "${_src}" "${_copy}" _paths "${_paths}")
+      set(_changed TRUE)
+    endforeach()
+    if(_changed)
+      set_property(TARGET ${_lib} PROPERTY INTERFACE_SOURCES "${_entries}")
+    endif()
+    pdnm_quiet_sources("${_paths}" "${_fw_regex}")
+  endwhile()
+endfunction()
+
+# Add -w to the given source files that are not part of firmware/.
+function(pdnm_quiet_sources sources fw_regex)
+  set(_list ${sources})
+  list(FILTER _list EXCLUDE REGEX "^\\$<")
+  list(FILTER _list EXCLUDE REGEX "^${fw_regex}")
+  if(_list)
+    set_property(SOURCE ${_list} APPEND PROPERTY COMPILE_OPTIONS -w)
+  endif()
 endfunction()
 
 # The targets are completed once the generated files have added their sources
@@ -253,6 +336,7 @@ function(pdnm_add_partition_images)
   if(NOT CMAKE_OBJCOPY OR NOT Python3_Interpreter_FOUND)
     message(FATAL_ERROR "PDNode-Mini: objcopy and Python 3 are needed to write the image header into the images")
   endif()
+  pdnm_quiet_vendor_sources()
 
   # Replace the generated map filename after flags.cmake has supplied it.
   get_target_property(_options ${CMAKE_PROJECT_NAME} LINK_OPTIONS)
@@ -311,7 +395,7 @@ function(pdnm_add_partition_images)
 
   # One file with the three partitions for the first programming through SWD.
   add_custom_target(${CMAKE_PROJECT_NAME}-images ALL
-    COMMAND ${Python3_EXECUTABLE} ${PDNM_FW_DIR}/tools/mergehex.py
+    COMMAND ${Python3_EXECUTABLE} ${PDNM_FW_DIR}/tools/mergehex.py --quiet
             -o ${CMAKE_BINARY_DIR}/PDNMINI_Production_v${PDNM_FW_VERSION_DIGITS}.hex
             ${CMAKE_BINARY_DIR}/${PDNM_BOOT_FILE_BASE}.hex ${CMAKE_BINARY_DIR}/${PDNM_FW_FILE_BASE}.hex
             ${CMAKE_BINARY_DIR}/${PDNM_TEST_FILE_BASE}.hex

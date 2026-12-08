@@ -10564,6 +10564,16 @@
 	)
 	(wire
 		(pts
+			(xy 43.18 173.99) (xy 52.07 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "759e57fc-d63c-4d9c-9362-f688b77f6ae0")
+	)
+	(wire
+		(pts
 			(xy 251.46 229.87) (xy 285.75 229.87)
 		)
 		(stroke
@@ -14243,7 +14253,7 @@
 		(uuid "0401e787-3c70-4a4c-b155-dc488cc8fbe4")
 	)
 	(hierarchical_label "ENABLE"
-		(shape input)
+		(shape output)
 		(at 128.27 160.02 180)
 		(effects
 			(font
@@ -14274,6 +14284,17 @@
 			(justify right)
 		)
 		(uuid "82b4e4f6-331c-40e5-93cc-893f04f77c26")
+	)
+	(hierarchical_label "NTC1"
+		(shape output)
+		(at 43.18 173.99 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d4bfcd89-2dcf-44ab-a64c-cbf7601a96f9")
 	)
 	(hierarchical_label "VBUS_VMON"
 		(shape output)
@@ -21882,7 +21903,7 @@
 					(unit 1)
 				)
 				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/b68362de-aa65-4d24-8475-ced3bfd02bad/630705d1-f9dd-48b9-9895-2ce15f82a646"
-					(reference "TP1319")
+					(reference "TP899")
 					(unit 1)
 				)
 				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/b68362de-aa65-4d24-8475-ced3bfd02bad/f3c18741-c500-44c8-9984-7971a1bf2f5a"

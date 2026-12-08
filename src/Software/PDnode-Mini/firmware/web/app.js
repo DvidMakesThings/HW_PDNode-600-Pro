@@ -21,8 +21,9 @@ const PAGE_HINTS = { dashboard: 'Live values, on and off', ports: 'Profiles, PD 
   diagnostics: 'Faults and event log', advanced: 'Protection, measurement' };
 /** Arguments handed to a page when another page opens it, indexed by the page name. */
 const pageArgs = {};
-/** Parameters requested with every refresh, for the header: lists of a group and its items. */
-const COMMON = ['sys.label,health,unsaved,restart_required', 'fw.state', 'auth.enabled', 'pd.count', 'usba.count'];
+/** Parameters requested with every refresh, for the header and the side menu: lists of a group and its items. */
+const COMMON = ['sys.label,health,unsaved,restart_required,meas_clearing', 'fw.state', 'auth.enabled', 'pd.count',
+  'usba.count', 'in.voltage,current,power,pgood', 'net.link,active_ip,speed'];
 /** Texts of the health flags in sys.health; the index is the bit number. */
 const HEALTH = ['Internal supply rail low', 'Input voltage too low', 'Input voltage too high',
   'PD port not responding', 'PD port fault', 'USB-A port fault', 'Front USB port fault', 'Port expander',
@@ -714,8 +715,9 @@ function setConnection(text, style) {
 }
 
 /**
- * @brief  Show the header: label of the unit, number of active faults, the markers of settings that are not stored
- *         and of a pending restart, and the log-out button while the password protection is on.
+ * @brief  Show the header and the side menu: label of the unit, number and names of active faults, the markers of
+ *         settings that are not stored and of a pending restart, the log-out button while the password protection
+ *         is on, the supply input and the network.
  * @param  None
  * @return None
  */
@@ -727,9 +729,60 @@ function renderShell() {
   health.title = faults.join(', ');
   setPill(health, faults.length ? faults.length + (faults.length > 1 ? ' faults' : ' fault') : 'no faults',
     faults.length ? 'bad' : 'good');
+  byId('sHealthH').hidden = !faults.length;
+  byId('sHealthH').textContent = faults.length ? faults.join(', ') + '. Details: Diagnostics, Fault history.' : '';
   byId('rSave').hidden = !params['sys.unsaved'];
   byId('rRst').hidden = !params['sys.restart_required'];
   byId('logout').hidden = !params['auth.enabled'];
+  renderSupply();
+}
+
+/**
+ * @brief  Show the supply input and the network in the side menu.
+ * @param  None
+ * @return None
+ */
+function renderSupply() {
+  const measured = !(params['sys.health'] & HEALTH_ADC);
+  let state = ['normal', 'good'];
+  if (!measured) {
+    state = ['measurement failed', 'bad'];
+  } else if (!params['in.pgood']) {
+    state = ['internal rail low', 'bad'];
+  }
+  setDot(byId('sInD'), state[1]);
+  byId('sInV').textContent = formatOrDash(params['in.voltage'], formatVolt);
+  byId('sInA').textContent = formatOrDash(params['in.current'], formatAmp);
+  byId('sInW').textContent = formatOrDash(params['in.power'], formatWatt);
+  setPill(byId('sInS'), state[0], state[1]);
+  byId('sNetA').textContent = params['net.active_ip'] || '-';
+  setPill(byId('sNetL'), params['net.link'] ? params['net.speed'] + ' Mbit/s' : 'no link',
+    params['net.link'] ? 'good' : 'warn');
+  const clearing = Boolean(params['sys.meas_clearing']);
+  byId('sClear').disabled = clearing;
+  byId('sClear').textContent = clearing ? 'Clearing...' : 'Clear';
+  if (!historyDownloading) {
+    byId('sidebar').querySelector('[data-history]').disabled = clearing;
+  }
+}
+
+/**
+ * @brief  Click handler of the Clear button in the side menu: after a confirmation, erase the measurement history of
+ *         all ports and the supply input in the device (sys.clear_meas_history) and empty the graphs.
+ * @param  None
+ * @return Promise without a value.
+ */
+async function clearHistory() {
+  if (!confirm('Erase the measurement history of all ports and the supply input in the device? Downloads of it ' +
+    'are no longer possible afterwards.')) {
+    return;
+  }
+  if (await setParams({ 'sys.clear_meas_history': 1 })) {
+    if (typeof historyReset === 'function') {
+      historyReset();
+    }
+    showToast('Clearing the measurement history');
+  }
 }
 
 /**
@@ -769,7 +822,7 @@ async function update() {
     bindFields(page.root);
     page.built = true;
   }
-  page.render();
+  await page.render();
   renderFields(page.root);
 }
 
@@ -831,6 +884,111 @@ function onVisibilityChange() {
  */
 function registerPage(name, page) {
   PAGES[name] = page;
+}
+
+/** True while a history CSV download runs; graph refreshes pause meanwhile. */
+let historyDownloading = false;
+
+/** Network failures in a row after which a history request is given up. The device serves one connection at a time,
+ *  so a request can be refused or cut while it serves another one, for example the parameter refresh. */
+const HISTORY_NETWORK_RETRIES = 6;
+
+/**
+ * @brief  Fetch a history page, retrying brief flash contention (503) and refused or cut connections, and honoring
+ *         login. Every history request names its cursor and snapshot end, so repeating it is safe.
+ * @param  url  JSON or CSV history URL.
+ * @return Response after its complete body was read, with text in historyText.
+ */
+async function historyFetch(url) {
+  let networkFailures = 0;
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    let response;
+    try {
+      response = await fetch(url, { cache: 'no-store', credentials: 'same-origin', signal: controller.signal });
+      response.historyText = await response.text();
+    } catch (error) {
+      if (++networkFailures >= HISTORY_NETWORK_RETRIES) {
+        throw new Error('the device did not answer');
+      }
+      await new Promise(resolve => setTimeout(resolve, 200 * networkFailures));
+      continue;
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (response.status == 401) {
+      byId('login').classList.add('show');
+      throw new Error('Login required');
+    }
+    if (response.status != 503) {
+      if (!response.ok) {
+        throw new Error('History request failed (' + response.status + ')');
+      }
+      return response;
+    }
+    await new Promise(resolve => setTimeout(resolve, 150 + attempt * 50));
+  }
+  throw new Error('History busy or unavailable');
+}
+
+/**
+ * @brief  Download a fixed chronological snapshot in short firmware-converted CSV chunks.
+ * @param  channel  Channel to export.
+ * @param  button   Button showing progress and cancellation.
+ * @return Promise without a value.
+ */
+async function historyDownload(channel, button) {
+  if (historyDownloading) {
+    return;
+  }
+  historyDownloading = true;
+  const buttons = document.querySelectorAll('[data-history]');
+  buttons.forEach(item => { item.disabled = true; });
+  let cancelled = false;
+  button.disabled = false;
+  button.onclick = () => { cancelled = true; };
+  const chunks = [];
+  let cursor = 0, end = 0, start = 0, gaps = 0;
+  try {
+    do {
+      button.textContent = 'Cancel download' + (end > start ? ' (' + Math.round((cursor - start) / (end - start) * 100) + '%)' : '');
+      const response = await historyFetch('/api/history.csv?channel=' + channel + '&cursor=' + cursor + '&end=' + end);
+      const next = Number(response.headers.get('X-History-Next'));
+      const snapshotEnd = Number(response.headers.get('X-History-End'));
+      if (!Number.isSafeInteger(next) || !Number.isSafeInteger(snapshotEnd) || next < cursor || (end && snapshotEnd != end)) {
+        throw new Error('Invalid history response');
+      }
+      if (!cursor) {
+        start = next - 64;
+      }
+      chunks.push(response.historyText);
+      gaps += Number(response.headers.get('X-History-Gaps'));
+      if (next == cursor && next < snapshotEnd) {
+        throw new Error('History download made no progress');
+      }
+      cursor = next;
+      end = snapshotEnd;
+      /* Yield between connections so normal control/status requests can run. */
+      await new Promise(resolve => setTimeout(resolve, 30));
+    } while (cursor < end && !cancelled);
+    if (!cancelled) {
+      const name = channel < 4 ? 'usb-c-' + (channel + 1) : channel < 6 ? 'usb-a-' + (channel - 3) : 'supply';
+      const url = URL.createObjectURL(new Blob(chunks, { type: 'text/csv;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url; link.download = 'pdnode-' + name + '-history.csv';
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      showToast(gaps ? 'Downloaded; empty, incomplete or expired history slots were skipped.' : 'History downloaded');
+    }
+  } catch (error) {
+    showToast('Download failed: ' + error.message, true);
+  } finally {
+    historyDownloading = false;
+    buttons.forEach(item => { item.disabled = false; });
+    button.textContent = button.dataset.label || 'Download history CSV';
+    button.onclick = () => historyDownload(channel, button);
+  }
 }
 
 /**
@@ -951,5 +1109,8 @@ byId('lPw').onkeydown = onLoginKey;
 byId('logout').onclick = logout;
 byId('allOff').onclick = allOutputsOff;
 byId('hamb').onclick = toggleMenu;
+byId('sClear').onclick = clearHistory;
+document.querySelectorAll('#sidebar [data-history]')
+  .forEach(button => { button.onclick = () => historyDownload(Number(button.dataset.history), button); });
 document.addEventListener('visibilitychange', onVisibilityChange);
 showPage(location.hash.slice(1));

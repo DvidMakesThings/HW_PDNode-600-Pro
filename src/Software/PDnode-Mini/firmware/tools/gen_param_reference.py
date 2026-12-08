@@ -58,6 +58,11 @@ DESCRIPTIONS = {
     "sys.fault_detail": "Cause recorded the last time the health flag was set, for example which port and what "
                         "happened (\"PD-Port2 over-current\"); kept after the flag is cleared; empty while no "
                         "cause was recorded. Since the start; the instance is the bit number + 1.",
+    "sys.clear_meas_history": "Write 1: erase the measurement history of all ports and the supply input in the "
+                              "external flash (seven rings, block by block, in the background; see "
+                              "sys.meas_clearing). History reads answer busy meanwhile; logging continues "
+                              "afterwards in the running boot session.",
+    "sys.meas_clearing": "1 = the measurement history is being cleared (sys.clear_meas_history).",
     "sys.clear_fault_history": "Write 1: clear the fault history (sys.health_history, sys.fault_count, "
                                "sys.fault_set_time, sys.fault_clear_time, sys.fault_detail) of every flag that is "
                                "not set; a flag that is set keeps its cause and setting time and counts once.",
@@ -88,7 +93,7 @@ DESCRIPTIONS = {
     "pd.present": "1 = the controller of the port has been identified since the start.",
     "pd.attached": "1 = the controller reports an attached sink.",
     "pd.measured_voltage": "Measured: VBUS voltage of the port, taken by the ADC through the analog multiplexer. "
-                           "Not available before the first measurement.",
+                           "Not available before the first measurement. 0 while the output of the port is off (pd.enable 0 or held off after a fault).",
     "pd.contract_power": "Reported by the controller: power of the negotiated contract. Not a measurement.",
     "pd.pdo": "Number of the selected power data object as reported by the controller, 0 = no contract.",
     "pd.pps": "1 = the selected object is a programmable supply (PPS).",
@@ -180,8 +185,14 @@ DESCRIPTIONS = {
     "pd.profile_modified": "1 = the stored mode or profile was changed and pd.profile_apply has not been written "
                            "since.",
     "pd.measured_current": "Measured output current of the port. Always not available on hardware 1.0.0: there is "
-                           "no current sensor in the port outputs and the controller has no such register.",
-    "pd.measured_power": "Measured output power of the port. Always not available on hardware 1.0.0.",
+                           "no current sensor in the port outputs and the controller has no such register. 0 while the output of the "
+                           "port is off.",
+    "pd.measured_power": "Measured output power of the port. Always not available on hardware 1.0.0. 0 while the "
+                         "output of the port is off.",
+    "pd.current_source": "Current the web interface shows in the graph of a port that is on, set at build time "
+                         "with CFG_PD_CURRENT_SOURCE: 0 the logged total supply input current of the unit as an "
+                         "extra line (no current measurement per port, hardware 1.0.0), 1 the measured current "
+                         "of the port (pd.measured_current).",
     "pd.short_to_supply": "1 = the controller reports a connector pin shorted to the supply.",
     "pd.pdo1_current": "Current of object 1 (fixed 5 V) in the stored profile. Stored.",
     "pd.ntc_event": "1 = the controller reports an NTC event.",
@@ -189,10 +200,11 @@ DESCRIPTIONS = {
     "usba.count": "Number of rear USB-A power ports.",
     "usba.enable": "Output enable of the port. Stored.",
     "usba.fault": "1 = the power switch of the port signals a fault.",
-    "usba.voltage": "Measured port voltage, calibrated. Not available while the power monitor does not answer.",
+    "usba.voltage": "Measured port voltage, calibrated. Not available while the power monitor does not answer."
+                    " 0 while the output of the port is off (usba.enable 0 or held off after a fault).",
     "usba.current": "Measured port current, calibrated, as a magnitude (never negative). Not available while the "
-                    "power monitor does not answer.",
-    "usba.power": "Port power, measured voltage x measured current.",
+                    "power monitor does not answer. 0 while the output of the port is off.",
+    "usba.power": "Port power, measured voltage x measured current. 0 while the output of the port is off.",
     "usba.name": "Name of the port. Stored.",
     "usba.state": "Level of the enable output of the port read back from the pin, 1 = on.",
     "usba.startup": "State of the port after a start: 0 off, 1 on, 2 the state it had when it was last switched. "

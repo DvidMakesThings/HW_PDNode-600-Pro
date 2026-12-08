@@ -2,7 +2,7 @@
  * @file    w25q128jv.h
  * @brief   Driver for the Winbond W25Q128JV 128 Mbit serial NOR flash on XSPI1.
  *
- * The flash is used as data storage for firmware images; no code is executed
+ * The flash is used as data storage for firmware images and measurement history; no code is executed
  * from it. The ST part driver for this device requires the HAL SPI driver,
  * while the board connects the flash to the XSPI peripheral, hence this
  * driver on top of bsp_xspi.
@@ -14,7 +14,8 @@
  * Reading uses "fast read" (0Bh): the XSPI clock is 72 MHz and "read data"
  * (03h) is limited to 50 MHz.
  *
- * All functions take a mutex and may be called from any task.
+ * All functions take a mutex and may be called from any task. The presence
+ * probe never waits for the mutex or a busy flash, so acquisition can use it.
  */
 
 #ifndef W25Q128JV_H

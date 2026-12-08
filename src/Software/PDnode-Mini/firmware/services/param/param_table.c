@@ -29,6 +29,7 @@
 #include "fw_update.h"
 #include "health.h"
 #include "identity.h"
+#include "measurement_log.h"
 #include "mpq4242.h"
 #include "net.h"
 #include "pac1720.h"
@@ -141,6 +142,8 @@ const param_desc_t g_param_table[] = {
   { PARAM_ID(PG_SYS, 29U), "sys.heap_size",       "B",   T_U,  R,   0U,   0, 0 },
   { PARAM_ID(PG_SYS, 30U), "sys.fault_detail",    "",    T_S,  R | NS, HF_N, 0, 0 },
   { PARAM_ID(PG_SYS, 31U), "sys.clear_fault_history", "", T_B, ACT, 0U,   0, 1 },
+  { PARAM_ID(PG_SYS, 32U), "sys.clear_meas_history", "", T_B,  ACT, 0U,   0, 1 },
+  { PARAM_ID(PG_SYS, 33U), "sys.meas_clearing",   "",    T_B,  R,   0U,   0, 0 },
   /* -- Group 2: supply input ------------------------------------------------ */
   { PARAM_ID(PG_IN, 1U),   "in.voltage",          "mV",  T_U,  R,   0U,   0, 0 },
   { PARAM_ID(PG_IN, 2U),   "in.current",          "mA",  T_I,  R,   0U,   0, 0 },
@@ -219,6 +222,7 @@ const param_desc_t g_param_table[] = {
   { PARAM_ID(PG_PD, 92U),  "pd.prot_copy",        "",    T_B,  ACT, PD_N, 0, 1 },
   { PARAM_ID(PG_PD, 93U),  "pd.fault_setpoint",   "",    T_S,  R,   PD_N, 0, 0 },
   { PARAM_ID(PG_PD, 94U),  "pd.hard_reset",       "",    T_B,  ACT, PD_N, 0, 1 },
+  { PARAM_ID(PG_PD, 95U),  "pd.current_source",   "",    T_U,  R,   0U,   0, 0 },
   { PARAM_ID(PG_PD, 100U), "pd.prot_otp_threshold", "", T_U, RW, PD_N, 0, 3 },
   { PARAM_ID(PG_PD, 101U), "pd.prot_otw1_threshold", "", T_U, RW, PD_N, 0, 7 },
   { PARAM_ID(PG_PD, 102U), "pd.prot_otw2_threshold", "", T_U, RW, PD_N, 0, 7 },
@@ -495,6 +499,7 @@ static param_status_t read_sys(uint8_t item, uint8_t instance, param_value_t *va
     case 27U: value->u32 = bsp_smbus_error_count(); break;
     case 28U: value->u32 = (CFG_WATCHDOG_ENABLE != 0U) ? 1U : 0U; break;
     case 29U: value->u32 = (uint32_t)configTOTAL_HEAP_SIZE; break;
+    case 33U: value->u32 = measurement_log_clearing() ? 1U : 0U; break;
     default:  return PARAM_ERR_FAILED;
   }
   return PARAM_OK;
@@ -714,6 +719,11 @@ static param_status_t read_pd(uint8_t item, uint8_t instance, param_value_t *val
     value->u32 = pd_ports_count();
     return PARAM_OK;
   }
+  if (item == 95U)
+  {
+    value->u32 = CFG_PD_CURRENT_SOURCE;
+    return PARAM_OK;
+  }
   if ((item == 15U) || (item == 17U) || (item == 27U) || (item == 35U) || (item == 40U) ||
       (item == PD_ITEM_SOURCE) || ((item >= 80U) && (item <= 82U)) || (item == 90U) ||
       ((item >= PD_ITEM_PROT) && (item < (PD_ITEM_PROT + MPQ4242_PROTECTION_COUNT))) ||
@@ -732,6 +742,11 @@ static param_status_t read_pd(uint8_t item, uint8_t instance, param_value_t *val
     case 2U:  value->u32 = port.enabled ? 1U : 0U; return PARAM_OK;
     case 3U:  value->u32 = port.present ? 1U : 0U; return PARAM_OK;
     case 5U:
+      if (!pd_port_output_on(&port))
+      {
+        value->u32 = 0U;
+        return PARAM_OK;
+      }
       if (!port.vbus_valid)
       {
         return PARAM_ERR_UNAVAILABLE;
@@ -778,6 +793,11 @@ static param_status_t read_pd(uint8_t item, uint8_t instance, param_value_t *val
     case 36U: value->u32 = port.profile_modified ? 1U : 0U; return PARAM_OK;
     case 37U:
     case 38U:
+      if (!pd_port_output_on(&port))
+      {
+        value->u32 = 0U;
+        return PARAM_OK;
+      }
       /* No current sensor in the port outputs, no telemetry register in the
          controller. */
       return PARAM_ERR_UNAVAILABLE;
@@ -931,6 +951,15 @@ static param_status_t read_usba(uint8_t item, uint8_t instance, param_value_t *v
     case 18U: value->u32 = port.fault_state; return PARAM_OK;
     case 19U: value->u32 = port.fault_retries; return PARAM_OK;
     case 17U: value->u32 = port.config_applied ? 1U : 0U; return PARAM_OK;
+    case 4U:
+    case 5U:
+    case 6U:
+      if (!usba_port_output_on(&port))
+      {
+        value->u32 = 0U;
+        return PARAM_OK;
+      }
+      break;
     default:  break;
   }
 
@@ -1912,6 +1941,12 @@ param_status_t param_table_write(const param_desc_t *desc, uint8_t instance, con
       if (on)
       {
         health_history_clear();
+      }
+      return PARAM_OK;
+    case PARAM_ID(PG_SYS, 32U):
+      if (on && !measurement_log_request_clear())
+      {
+        return PARAM_ERR_FAILED;
       }
       return PARAM_OK;
 

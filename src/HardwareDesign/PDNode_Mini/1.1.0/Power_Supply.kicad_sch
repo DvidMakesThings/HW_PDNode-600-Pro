@@ -436,6 +436,227 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "DS_Capacitor_0402:1uF 25V 0402 Basic"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 3.81 2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "1uF 25V"
+				(at 3.81 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "DS_Capacitor:C_0402_1005Metric"
+				(at 3.81 -4.064 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/41/CL05A105KA5NQNC.pdf"
+				(at 3.81 -8.128 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "1 µF ±10% 25V Ceramic Capacitor X5R 0402 (1005 Metric)"
+				(at 3.81 -12.192 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "FOOTPRINT_SHORT" "0402"
+				(at 3.81 -2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "ROHS" "YES"
+				(at 3.81 -14.224 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "LCSC_PART" "C52923"
+				(at 3.81 -6.096 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "MFR" "Samsung Electro-Mechanics"
+				(at 3.81 -10.16 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "MPN" "CL05A105KA5NQNC"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "DIST1" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "DIST2" "https://www.digikey.at/en/products/detail/samsung-electro-mechanics/cl05a105ka5nqnc/3887103"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "AEC" "NO"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "1uF 25V 0402 Basic_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "1uF 25V 0402 Basic_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "DS_Capacitor_0402:4.7uF 10V 0402 Basic"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -1677,6 +1898,783 @@
 						(effects
 							(font
 								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DS_Connector:826629-2"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at -6.35 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "826629-2"
+				(at -7.112 -9.144 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "DS_Connector:PinHeader_1x02_P2.54mm_Vertical"
+				(at -6.35 -15.24 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.te.com/usa-en/product-826629-2.datasheet.pdf"
+				(at -6.35 -19.812 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "Connector Header Through Hole 2 position 0.100\" (2.54mm)"
+				(at -6.35 -12.954 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "LCSC_PART" "C86471"
+				(at -6.35 -22.098 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "MPN" "826629-2"
+				(at -6.35 -26.924 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "MFR" "TE Connectivity AMP Connectors"
+				(at -6.35 -24.384 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "ROHS" "YES"
+				(at -6.35 -17.526 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "DIST1" "https://www.digikey.de/en/products/detail/te-connectivity-amp-connectors/826629-2/1130753"
+				(at -6.096 -29.718 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(symbol "826629-2_0_0"
+				(pin passive line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "826629-2_0_1"
+				(rectangle
+					(start -7.62 2.54)
+					(end 7.62 -4.445)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DS_Diode:VS-3EYH02HM3/I"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 2.286 0.254 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "VS-3EYH02-M3/H"
+				(at 2.032 -1.778 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "DS_Diode:DO-221AD"
+				(at 0 -11.176 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.vishay.com/docs/96384/vs-3eyh02hm3.pdf"
+				(at 0 -9.398 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "Diode 200 V 3A Surface Mount SlimSMAW (DO-221AD)"
+				(at 0 -7.366 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "MPN" "VS-3EYH02-M3/H "
+				(at 0 -13.208 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "MFR" "Vishay"
+				(at 0 -15.24 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "ROHS" "YES"
+				(at 0 -17.272 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "LCSC_PART" "C3014150 "
+				(at 0 -27.94 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "LCSC_PRICE" "EUR 0.4216"
+				(at 0 -30.226 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "DIST1" "https://www.digikey.de/en/products/detail/vishay-general-semiconductor-diodes-division/vs-3eyh02hm3-i/10444849"
+				(at 0 -19.558 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "PPU1" "EUR 0.7 DIGI"
+				(at 0 -21.844 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "DIST2" ""
+				(at 0 -23.876 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "PPU2" ""
+				(at 0 -25.908 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(symbol "VS-3EYH02HM3/I_0_1"
+				(polyline
+					(pts
+						(xy -1.27 1.27) (xy 1.27 1.27) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -1.27) (xy 1.27 -1.27) (xy 0 1.27) (xy -1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -1.27) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "VS-3EYH02HM3/I_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DS_FET:BSS138LT1G"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "T"
+				(at 2.794 3.048 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "BSS138LT1G"
+				(at 2.794 0.762 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "DS_FET:SOT-23"
+				(at 1.778 -15.24 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.farnell.com/datasheets/4660968.pdf"
+				(at 1.778 -12.954 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "N-Channel 50 V 200mA (Ta) 225mW (Ta) Surface Mount SOT-23-3 (TO-236)"
+				(at 1.778 -8.89 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "ROHS" "YES"
+				(at 1.778 -10.922 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "LCSC_PART" "C82045"
+				(at 1.778 -6.858 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "MPN" "BSS138LT1G"
+				(at 1.778 -17.526 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "MFR" "onsemi"
+				(at 1.778 -19.812 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "DIST1" "https://www.digikey.at/en/products/detail/onsemi/bss138lt1g/918376"
+				(at 1.778 -22.098 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "DIST2" "https://de.farnell.com/on-semiconductor/bss138lt1g/mosfet-n-kanal-50v-0-2a-sot-23/dp/1431319"
+				(at 1.778 -24.384 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(symbol "BSS138LT1G_0_1"
+				(polyline
+					(pts
+						(xy -2.286 1.905) (xy -2.286 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.286 0) (xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 2.286) (xy -1.778 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 0.508) (xy -1.778 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 -1.27) (xy -1.778 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 -1.778) (xy 0.762 -1.778) (xy 0.762 1.778) (xy -1.778 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 0) (xy -0.508 0.381) (xy -0.508 -0.381) (xy -1.524 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 0 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54) (xy 0 0) (xy -1.778 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0.508) (xy 0.381 0.381) (xy 1.143 0.381) (xy 1.27 0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.381) (xy 0.381 -0.254) (xy 1.143 -0.254) (xy 0.762 0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "BSS138LT1G_1_1"
+				(pin input line
+					(at -3.81 0 0)
+					(length 1.27)
+					(name "G"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "S"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "D"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
 							)
 						)
 					)
@@ -7043,7 +8041,7 @@
 	)
 	(text "VFB      = 0.6V\nR_TOP    = 100kOhm\nR_BOTTOM = 22kOhm\n\nVOUT = 0.6 * (1 + 100/22)\nVOUT = 3.327V"
 		(exclude_from_sim no)
-		(at 163.83 222.25 0)
+		(at 165.1 144.78 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7100,6 +8098,19 @@
 		)
 		(uuid "40ac1524-f2e1-46f5-82f2-815e6ce59265")
 	)
+	(text "INPUT SUPPLY AND FAN"
+		(exclude_from_sim no)
+		(at 21.59 227.33 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 5.08 5.08)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "5cf0d4e9-8b6d-4f52-9213-87a96421fe91")
+	)
 	(text "TON  = 3.3 / (24 * 500kHz)\nTON  = 275ns\n\nRTON = ~275kOhm\nSelected RTON = 273kOhm\nExpected fSW = ~503.7kHz"
 		(exclude_from_sim no)
 		(at 76.2 148.59 0)
@@ -7144,9 +8155,20 @@
 		)
 		(uuid "8dfd5ff6-7b5e-431d-8ce8-eb41afea0529")
 	)
+	(text "100K/10K @24V\n-> 2.182V"
+		(exclude_from_sim no)
+		(at 40.64 254 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b12c182a-78a9-4591-990e-76727086cf11")
+	)
 	(text "PGOOD LED"
 		(exclude_from_sim no)
-		(at 110.49 234.95 0)
+		(at 156.21 226.06 0)
 		(effects
 			(font
 				(face "Times New Roman")
@@ -7159,7 +8181,7 @@
 	)
 	(text "Datasheet:\nConnect PFM pin to ground \nfor PFM operation to \nimprove light load efficiency."
 		(exclude_from_sim no)
-		(at 105.41 219.71 0)
+		(at 113.03 219.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7522,6 +8544,12 @@
 		(uuid "8448e3ac-a0e1-4fd9-a0d9-39d22485fded")
 	)
 	(junction
+		(at 91.44 259.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "851e9d20-b15c-4a72-80da-046b3b63ac6d")
+	)
+	(junction
 		(at 138.43 165.1)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7574,6 +8602,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "95197bf8-d93c-45b8-929f-4d7689ea657a")
+	)
+	(junction
+		(at 45.72 256.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "95e3d1bd-6f2c-467f-a5fd-bdad1d74b6d9")
 	)
 	(junction
 		(at 328.93 167.64)
@@ -7636,6 +8670,12 @@
 		(uuid "b6b7563e-f460-4e46-9721-9dd5cdf16a7d")
 	)
 	(junction
+		(at 54.61 256.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bbbbcda4-9306-416e-81f7-456efd576f4b")
+	)
+	(junction
 		(at 73.66 154.94)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7646,6 +8686,18 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c38e9640-66d6-4a73-8f9c-de29b5accb03")
+	)
+	(junction
+		(at 100.33 238.76)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d430078e-17e1-41cd-b8ee-7e6e2dd3700f")
+	)
+	(junction
+		(at 100.33 251.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d48c306a-30a6-442a-beb2-083ce5179244")
 	)
 	(junction
 		(at 295.91 195.58)
@@ -7837,6 +8889,16 @@
 	)
 	(wire
 		(pts
+			(xy 78.74 259.08) (xy 91.44 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "073ccc14-2db8-4607-a1a9-d7c0c481ef11")
+	)
+	(wire
+		(pts
 			(xy 295.91 198.12) (xy 295.91 200.66)
 		)
 		(stroke
@@ -7894,6 +8956,26 @@
 			(type default)
 		)
 		(uuid "0beb5e61-4ecf-4ccb-958d-3bee2b337c6c")
+	)
+	(wire
+		(pts
+			(xy 100.33 246.38) (xy 100.33 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d7aabbf-b635-46d8-9a38-72533b748cec")
+	)
+	(wire
+		(pts
+			(xy 105.41 243.84) (xy 100.33 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0dbfdc55-95df-41f4-b639-9f7c897d6845")
 	)
 	(wire
 		(pts
@@ -8107,6 +9189,16 @@
 	)
 	(wire
 		(pts
+			(xy 95.25 248.92) (xy 95.25 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "23278b50-0528-474b-97c0-af4c4afe2df8")
+	)
+	(wire
+		(pts
 			(xy 110.49 177.8) (xy 105.41 177.8)
 		)
 		(stroke
@@ -8224,6 +9316,26 @@
 			(type default)
 		)
 		(uuid "27682600-9807-4b37-b401-60cdc9e996fe")
+	)
+	(wire
+		(pts
+			(xy 95.25 241.3) (xy 95.25 238.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28076e5b-2d46-4cfa-b3f6-c7de92c8f547")
+	)
+	(wire
+		(pts
+			(xy 91.44 254) (xy 91.44 259.08)
+		)
+		(stroke
+			(width 0.1249)
+			(type default)
+		)
+		(uuid "28dd6689-236d-4bc1-a5b5-ec855c1c6caa")
 	)
 	(wire
 		(pts
@@ -8484,6 +9596,16 @@
 			(type default)
 		)
 		(uuid "3f84d482-779f-46f2-bf0d-c03d6224bb71")
+	)
+	(wire
+		(pts
+			(xy 45.72 259.08) (xy 45.72 256.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "428e5429-a8e3-4fdb-b8d3-b1ca7054310f")
 	)
 	(wire
 		(pts
@@ -8847,6 +9969,16 @@
 	)
 	(wire
 		(pts
+			(xy 100.33 251.46) (xy 100.33 255.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "597a8634-af72-4eb3-8b9d-6917a9982511")
+	)
+	(wire
+		(pts
 			(xy 96.52 199.39) (xy 96.52 207.01)
 		)
 		(stroke
@@ -8974,6 +10106,26 @@
 			(type default)
 		)
 		(uuid "6188ae32-c424-4128-afcd-39a2c370d3b9")
+	)
+	(wire
+		(pts
+			(xy 54.61 273.05) (xy 54.61 266.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61b7c11b-e0b7-4f87-8f52-f77739c5a124")
+	)
+	(wire
+		(pts
+			(xy 95.25 238.76) (xy 100.33 238.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6255cd07-f459-4b80-a797-1c04a563e4ac")
 	)
 	(wire
 		(pts
@@ -9107,6 +10259,16 @@
 	)
 	(wire
 		(pts
+			(xy 105.41 246.38) (xy 100.33 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6ed4f367-a53e-45b1-b9ce-b1ed65d9fc30")
+	)
+	(wire
+		(pts
 			(xy 229.87 252.73) (xy 226.06 252.73)
 		)
 		(stroke
@@ -9137,6 +10299,16 @@
 	)
 	(wire
 		(pts
+			(xy 25.4 240.03) (xy 45.72 240.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "715e86ec-0950-4b73-b952-fcb92159cc67")
+	)
+	(wire
+		(pts
 			(xy 243.84 97.79) (xy 243.84 95.25)
 		)
 		(stroke
@@ -9144,6 +10316,16 @@
 			(type default)
 		)
 		(uuid "71c6cb21-6c7a-4b14-98bb-36231bf1aff5")
+	)
+	(wire
+		(pts
+			(xy 100.33 238.76) (xy 100.33 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72412dc5-f589-4a3a-a17a-3c4909696816")
 	)
 	(wire
 		(pts
@@ -9174,6 +10356,16 @@
 			(type default)
 		)
 		(uuid "7623b905-f023-48b6-9c79-9a15ca4d8343")
+	)
+	(wire
+		(pts
+			(xy 91.44 273.05) (xy 91.44 270.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7884491e-3714-42a7-a6c3-655777e56ceb")
 	)
 	(wire
 		(pts
@@ -9224,6 +10416,16 @@
 			(type default)
 		)
 		(uuid "7ce8f6cd-08fb-4c2a-a499-28fe0e3c9876")
+	)
+	(wire
+		(pts
+			(xy 54.61 237.49) (xy 54.61 245.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d206a6a-6f59-45d7-a8b8-c4b917b44d2f")
 	)
 	(wire
 		(pts
@@ -9417,6 +10619,16 @@
 	)
 	(wire
 		(pts
+			(xy 91.44 259.08) (xy 91.44 262.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f6411e5-deaa-4f74-be86-064dcb280f28")
+	)
+	(wire
+		(pts
 			(xy 36.83 186.69) (xy 36.83 207.01)
 		)
 		(stroke
@@ -9464,6 +10676,16 @@
 			(type default)
 		)
 		(uuid "95404c4c-c35b-4aa7-b3c1-d26d4e28a876")
+	)
+	(wire
+		(pts
+			(xy 95.25 251.46) (xy 100.33 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "95a612e2-1369-4bb5-b93c-47eec0912dde")
 	)
 	(wire
 		(pts
@@ -9797,6 +11019,16 @@
 	)
 	(wire
 		(pts
+			(xy 100.33 237.49) (xy 100.33 238.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0eb48eb-0f7a-451e-966d-ef98df67240b")
+	)
+	(wire
+		(pts
 			(xy 146.05 154.94) (xy 148.59 154.94)
 		)
 		(stroke
@@ -9877,6 +11109,16 @@
 	)
 	(wire
 		(pts
+			(xy 45.72 273.05) (xy 45.72 266.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5cf0c5d-4009-4450-99a1-ce5b25a8a4f3")
+	)
+	(wire
+		(pts
 			(xy 326.39 167.64) (xy 328.93 167.64)
 		)
 		(stroke
@@ -9894,6 +11136,16 @@
 			(type default)
 		)
 		(uuid "c70869bb-e438-4297-9a8d-a518708ff7df")
+	)
+	(wire
+		(pts
+			(xy 91.44 259.08) (xy 96.52 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7637396-e1ba-4cd4-8ede-f5abc5b6cf4f")
 	)
 	(wire
 		(pts
@@ -10027,6 +11279,16 @@
 	)
 	(wire
 		(pts
+			(xy 100.33 273.05) (xy 100.33 262.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3555c90-72a8-4b71-b663-0b35d16199e7")
+	)
+	(wire
+		(pts
 			(xy 295.91 195.58) (xy 300.99 195.58)
 		)
 		(stroke
@@ -10064,6 +11326,16 @@
 			(type default)
 		)
 		(uuid "d6a696f2-0778-4321-9d5f-f0a35d8c94dc")
+	)
+	(wire
+		(pts
+			(xy 45.72 256.54) (xy 54.61 256.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d9a06dcd-ee04-439f-806e-91a541983b6f")
 	)
 	(wire
 		(pts
@@ -10257,6 +11529,16 @@
 	)
 	(wire
 		(pts
+			(xy 54.61 256.54) (xy 54.61 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f0a224dd-bdb5-4bae-bbe1-bdb11735fb0d")
+	)
+	(wire
+		(pts
 			(xy 105.41 154.94) (xy 110.49 154.94)
 		)
 		(stroke
@@ -10337,6 +11619,16 @@
 	)
 	(wire
 		(pts
+			(xy 82.55 254) (xy 91.44 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9e7c1d3-0ab9-45f0-a87a-9aa5e72b4571")
+	)
+	(wire
+		(pts
 			(xy 55.88 72.39) (xy 55.88 76.2)
 		)
 		(stroke
@@ -10367,6 +11659,16 @@
 	)
 	(wire
 		(pts
+			(xy 54.61 252.73) (xy 54.61 256.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "faec04fb-b1f2-4d65-9b9e-d7e2cd86c235")
+	)
+	(wire
+		(pts
 			(xy 254 68.58) (xy 246.38 68.58)
 		)
 		(stroke
@@ -10384,6 +11686,16 @@
 			(type default)
 		)
 		(uuid "fbde328e-e069-4b6c-93d3-504c80bd3c26")
+	)
+	(wire
+		(pts
+			(xy 45.72 240.03) (xy 45.72 256.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc99632c-b166-44ba-8e54-3a6a6e9ef1e3")
 	)
 	(wire
 		(pts
@@ -10454,6 +11766,16 @@
 			(justify left bottom)
 		)
 		(uuid "36d93c08-ed16-4b3a-8690-e01abb8ec884")
+	)
+	(label "ADC_24V"
+		(at 45.72 240.03 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "47585e20-d0d7-4f6b-a1ed-8ed6661eb74e")
 	)
 	(label "24VIN_N"
 		(at 222.25 62.23 180)
@@ -10672,6 +11994,17 @@
 		)
 		(uuid "099a4c33-52e6-4b0b-a5b9-d37eccb4b23e")
 	)
+	(hierarchical_label "FAN_CTRL"
+		(shape input)
+		(at 82.55 254 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6f83d1b1-e74f-4868-9e5c-b0e1fa5fcedb")
+	)
 	(hierarchical_label "ADC_CURR_IN"
 		(shape output)
 		(at 344.17 63.5 0)
@@ -10682,6 +12015,17 @@
 			(justify left)
 		)
 		(uuid "810cadef-9166-4073-a663-dc0aa970bf30")
+	)
+	(hierarchical_label "ADC_24V"
+		(shape output)
+		(at 25.4 240.03 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "957848be-7ddb-4aa2-b626-4761c5954490")
 	)
 	(hierarchical_label "ADC_VREF_IN"
 		(shape output)
@@ -10866,6 +12210,162 @@
 			(project "PDNode-Mini_110"
 				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
 					(reference "R210")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DS_Resistor_0402:100K 1% 0402 Basic")
+		(at 91.44 266.7 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "02073643-c103-42fb-b30a-60c39d963cb1")
+		(property "Reference" "R251"
+			(at 88.9 264.1599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100K 1%"
+			(at 88.9 266.6999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DS_Resistor:R_0402_1005Metric"
+			(at 89.408 270.764 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://4donline.ihs.com/images/VipMasterIC/IC/VISH/VISH-S-A0025774705/VISH-S-A0025774688-1.pdf?hkey=6D3A4C79FDBF58556ACFDE234799DDF0"
+			(at 89.408 281.686 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "SMD Chip Resistor, 100 kohm, ± 1%, 100 mW, 0402 [1005 Metric], Thick Film, General Purpose"
+			(at 89.408 275.082 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "LCSC_PART" "C25741"
+			(at 89.408 279.654 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "ROHS" "YES"
+			(at 89.408 273.05 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "FOOTPRINT_SHORT" "0402"
+			(at 88.9 269.2399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MFR" "UNI-ROYAL"
+			(at 89.408 277.368 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 89.408 285.75 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DIST1" ""
+			(at 89.408 283.718 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "251c3fe5-916e-40d3-be08-fef7430c2e15")
+		)
+		(pin "2"
+			(uuid "42b53ae3-b449-4262-9dee-4023287e7ef9")
+		)
+		(instances
+			(project "PDNode-Mini_110"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
+					(reference "R251")
 					(unit 1)
 				)
 			)
@@ -11710,6 +13210,86 @@
 			(project "PDNode-Mini_110"
 				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
 					(reference "#PWR0320")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DS_Test:Test_Point_0.8mm")
+		(at 55.88 256.54 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "108b80bb-f3df-4bf0-8613-5b0eb148310e")
+		(property "Reference" "TP1319"
+			(at 62.23 256.54 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "T"
+			(at 59.944 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.889 0.889)
+				)
+			)
+		)
+		(property "Footprint" "DS_Test:TestPoint_0.8mm"
+			(at 33.02 257.81 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 48.26 257.81 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 30.48 257.81 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "7bcaa74f-1a0a-454b-a15c-8aab55410f2f")
+		)
+		(instances
+			(project "PDNode-Mini_110"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
+					(reference "TP1319")
 					(unit 1)
 				)
 			)
@@ -12742,6 +14322,183 @@
 		)
 	)
 	(symbol
+		(lib_id "DS_Resistor_0402:10K 1% 0402 Basic")
+		(at 54.61 262.89 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1d4fb336-e3e7-4f2f-92ed-ca0de863944f")
+		(property "Reference" "R80"
+			(at 57.15 260.3499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10K 1%"
+			(at 57.15 262.8899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DS_Resistor:R_0402_1005Metric"
+			(at 56.642 266.954 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+			(at 56.642 277.876 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "10 kOhms ±1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric)"
+			(at 56.642 271.272 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "LCSC_PART" "C25744"
+			(at 56.642 275.844 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "ROHS" "YES"
+			(at 56.642 269.24 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "FOOTPRINT_SHORT" "0402"
+			(at 57.15 265.4299 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MFR" " UNI-ROYAL"
+			(at 56.642 273.558 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DIST1" ""
+			(at 54.61 262.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 57.15 280.67 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DIST2" ""
+			(at 54.61 262.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AEC" "NO"
+			(at 57.15 283.21 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "7a9f757d-3213-4e59-8904-06e2608835c7")
+		)
+		(pin "2"
+			(uuid "3f0faedb-266e-46eb-8138-5794bd5e2dc1")
+		)
+		(instances
+			(project "PDNode-Mini_110"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
+					(reference "R80")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "DS_Capacitor_0402:100nF 50V 0402 Basic")
 		(at 243.84 101.6 0)
 		(unit 1)
@@ -13396,6 +15153,85 @@
 			(project "PDNode-Mini_110"
 				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
 					(reference "#PWR0310")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DS_Supply:GND")
+		(at 45.72 273.05 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2ac6bc29-b357-4eb8-9f16-8bd65cee910e")
+		(property "Reference" "#PWR0133"
+			(at 45.72 279.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 45.72 278.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 45.72 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 45.72 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9ffeb4bd-9d52-49d5-b5bf-e4130dbeb2c4")
+		)
+		(instances
+			(project "PDNode-Mini_110"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
+					(reference "#PWR0133")
 					(unit 1)
 				)
 			)
@@ -14074,6 +15910,182 @@
 			(project "PDNode-Mini_110"
 				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
 					(reference "R207")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DS_Capacitor_0402:1uF 25V 0402 Basic")
+		(at 45.72 262.89 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "345543ae-9775-4f4f-8e0e-7a1729bbed21")
+		(property "Reference" "C45"
+			(at 41.91 260.3499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1uF 25V"
+			(at 41.91 262.8899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DS_Capacitor:C_0402_1005Metric"
+			(at 41.91 266.954 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/41/CL05A105KA5NQNC.pdf"
+			(at 41.91 271.018 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "1 µF ±10% 25V Ceramic Capacitor X5R 0402 (1005 Metric)"
+			(at 41.91 275.082 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "FOOTPRINT_SHORT" "0402"
+			(at 41.91 265.4299 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "ROHS" "YES"
+			(at 41.91 277.114 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "LCSC_PART" "C52923"
+			(at 41.91 268.986 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MFR" "Samsung Electro-Mechanics"
+			(at 41.91 273.05 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL05A105KA5NQNC"
+			(at 45.72 262.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DIST1" ""
+			(at 45.72 262.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DIST2" "https://www.digikey.at/en/products/detail/samsung-electro-mechanics/cl05a105ka5nqnc/3887103"
+			(at 45.72 262.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AEC" "NO"
+			(at 45.72 262.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "29c0628c-f7e9-458a-9167-5dc42177b9b9")
+		)
+		(pin "1"
+			(uuid "3bf25585-97af-4c85-a104-995e95ccd0ba")
+		)
+		(instances
+			(project "PDNode-Mini_110"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
+					(reference "C45")
 					(unit 1)
 				)
 			)
@@ -15577,6 +17589,86 @@
 		)
 	)
 	(symbol
+		(lib_id "DS_Test:Test_Point_0.8mm")
+		(at 77.47 259.08 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "52acc5dc-8153-4709-8de6-9d9af0149f5a")
+		(property "Reference" "TP1318"
+			(at 71.12 259.08 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "T"
+			(at 73.406 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.889 0.889)
+				)
+			)
+		)
+		(property "Footprint" "DS_Test:TestPoint_0.8mm"
+			(at 100.33 257.81 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 85.09 257.81 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 102.87 257.81 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "5e17d155-ea62-48a2-bc88-fd6e135643b8")
+		)
+		(instances
+			(project "PDNode-Mini_110"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
+					(reference "TP1318")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "DS_Capacitor_1206:10uF 50V 1206 Basic")
 		(at 194.31 184.15 0)
 		(unit 1)
@@ -15738,6 +17830,84 @@
 			(project "PDNode-Mini_110"
 				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
 					(reference "C177")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DS_Supply:GND")
+		(at 100.33 273.05 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5477c528-6742-4902-aefa-4dd67371a295")
+		(property "Reference" "#PWR0163"
+			(at 100.33 279.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 100.33 278.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 100.33 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 100.33 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 100.33 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "30c87eda-7944-4af8-8c60-310e60f85602")
+		)
+		(instances
+			(project "PDNode-Mini_110"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
+					(reference "#PWR0163")
 					(unit 1)
 				)
 			)
@@ -16785,6 +18955,161 @@
 		)
 	)
 	(symbol
+		(lib_id "DS_Resistor_0402:100K 1% 0402 Basic")
+		(at 54.61 248.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6b5d8aa8-1b6e-4e3c-a9a4-4b29a41d3c1f")
+		(property "Reference" "R79"
+			(at 57.15 246.3799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100K 1%"
+			(at 57.15 248.9199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DS_Resistor:R_0402_1005Metric"
+			(at 56.642 252.984 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://4donline.ihs.com/images/VipMasterIC/IC/VISH/VISH-S-A0025774705/VISH-S-A0025774688-1.pdf?hkey=6D3A4C79FDBF58556ACFDE234799DDF0"
+			(at 56.642 263.906 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "SMD Chip Resistor, 100 kohm, ± 1%, 100 mW, 0402 [1005 Metric], Thick Film, General Purpose"
+			(at 56.642 257.302 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "LCSC_PART" "C25741"
+			(at 56.642 261.874 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "ROHS" "YES"
+			(at 56.642 255.27 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "FOOTPRINT_SHORT" "0402"
+			(at 57.15 251.4599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MFR" "UNI-ROYAL"
+			(at 56.642 259.588 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 56.642 267.97 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DIST1" ""
+			(at 56.642 265.938 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "ffb3d747-e35b-4cc9-a0df-ae2c3dc73677")
+		)
+		(pin "2"
+			(uuid "907f1c77-39ec-4da5-b345-988c6733f40d")
+		)
+		(instances
+			(project "PDNode-Mini_110"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
+					(reference "R79")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "DS_Capacitor_0402:4.7uF 10V 0402 Basic")
 		(at 80.01 195.58 0)
 		(unit 1)
@@ -17505,6 +19830,198 @@
 			(project "PDNode-Mini_110"
 				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
 					(reference "#PWR0350")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DS_Diode:VS-3EYH02HM3/I")
+		(at 95.25 245.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7d21e40b-3a97-4a8a-a0b9-a6b3de506173")
+		(property "Reference" "D16"
+			(at 92.71 243.8399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "VS-3EYH02-M3/H"
+			(at 92.71 246.3799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "DS_Diode:DO-221AD"
+			(at 95.25 256.286 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/96384/vs-3eyh02hm3.pdf"
+			(at 95.25 254.508 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "Diode 200 V 3A Surface Mount SlimSMAW (DO-221AD)"
+			(at 95.25 252.476 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "VS-3EYH02-M3/H "
+			(at 95.25 258.318 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MFR" "Vishay"
+			(at 95.25 260.35 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "ROHS" "YES"
+			(at 95.25 262.382 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "LCSC_PART" "C3014150 "
+			(at 95.25 273.05 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "LCSC_PRICE" "EUR 0.4216"
+			(at 95.25 275.336 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DIST1" "https://www.digikey.de/en/products/detail/vishay-general-semiconductor-diodes-division/vs-3eyh02hm3-i/10444849"
+			(at 95.25 264.668 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "PPU1" "EUR 0.7 DIGI"
+			(at 95.25 266.954 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DIST2" ""
+			(at 95.25 268.986 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "PPU2" ""
+			(at 95.25 271.018 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "fd31cf68-6116-4f44-ad2b-afff396bbd71")
+		)
+		(pin "2"
+			(uuid "bd37e094-a7f9-4aa1-8ffe-5a62c947be78")
+		)
+		(instances
+			(project "PDNode-Mini_110"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
+					(reference "D16")
 					(unit 1)
 				)
 			)
@@ -18629,6 +21146,166 @@
 			(project "PDNode-Mini_110"
 				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
 					(reference "R195")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DS_FET:BSS138LT1G")
+		(at 100.33 259.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "87944de2-13cd-41d3-a4bc-e70c92928ac0")
+		(property "Reference" "T13"
+			(at 102.87 257.8099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BSS138LT1G"
+			(at 102.87 260.3499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DS_FET:SOT-23"
+			(at 102.108 274.32 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://www.farnell.com/datasheets/4660968.pdf"
+			(at 102.108 272.034 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "N-Channel 50 V 200mA (Ta) 225mW (Ta) Surface Mount SOT-23-3 (TO-236)"
+			(at 102.108 267.97 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "ROHS" "YES"
+			(at 102.108 270.002 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "LCSC_PART" "C82045"
+			(at 102.108 265.938 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "BSS138LT1G"
+			(at 102.108 276.606 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MFR" "onsemi"
+			(at 102.108 278.892 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DIST1" "https://www.digikey.at/en/products/detail/onsemi/bss138lt1g/918376"
+			(at 102.108 281.178 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DIST2" "https://de.farnell.com/on-semiconductor/bss138lt1g/mosfet-n-kanal-50v-0-2a-sot-23/dp/1431319"
+			(at 102.108 283.464 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "2"
+			(uuid "adb873dd-079d-4a1e-b7d2-8e42b882e160")
+		)
+		(pin "1"
+			(uuid "796836dd-15a6-412a-b54f-8c3da51b8c88")
+		)
+		(pin "3"
+			(uuid "95264f51-fad1-4084-b6b9-e159bc92a7a9")
+		)
+		(instances
+			(project "PDNode-Mini_110"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
+					(reference "T13")
 					(unit 1)
 				)
 			)
@@ -22786,6 +25463,85 @@
 	)
 	(symbol
 		(lib_id "DS_Supply:GND")
+		(at 54.61 273.05 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bec5e6a7-7432-4410-88fd-2ce0126032ca")
+		(property "Reference" "#PWR0135"
+			(at 54.61 279.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 54.61 278.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 54.61 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 54.61 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 54.61 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6adb0a6c-59d8-4161-b4ce-b710dff929f6")
+		)
+		(instances
+			(project "PDNode-Mini_110"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
+					(reference "#PWR0135")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DS_Supply:GND")
 		(at 96.52 207.01 0)
 		(mirror y)
 		(unit 1)
@@ -24221,6 +26977,84 @@
 			(project "PDNode-Mini_110"
 				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
 					(reference "R214")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DS_Supply:GND")
+		(at 91.44 273.05 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d4f95d80-04e4-405e-9b9b-6385d87edaa8")
+		(property "Reference" "#PWR042"
+			(at 91.44 279.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 91.44 278.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 91.44 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 91.44 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 91.44 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e890f1e5-3510-4025-ae05-b9a8354eaa14")
+		)
+		(instances
+			(project "PDNode-Mini_110"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -26082,6 +28916,85 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+24V")
+		(at 100.33 237.49 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ecf8ba54-84d2-4d97-ad48-f941c7b7efea")
+		(property "Reference" "#PWR0164"
+			(at 100.33 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+24V"
+			(at 100.33 232.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 100.33 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 100.33 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+24V\""
+			(at 100.33 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0b25df70-666d-4bc0-86c4-f9ba8392ed26")
+		)
+		(instances
+			(project "PDNode-Mini_110"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
+					(reference "#PWR0164")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "DS_Supply:GND")
 		(at 163.83 262.89 0)
 		(unit 1)
@@ -26153,6 +29066,231 @@
 			(project "PDNode-Mini_110"
 				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
 					(reference "#PWR0323")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+24V")
+		(at 54.61 237.49 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ee509a94-6527-4d72-9cdc-df2caa324980")
+		(property "Reference" "#PWR0134"
+			(at 54.61 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+24V"
+			(at 54.61 232.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 54.61 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 54.61 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+24V\""
+			(at 54.61 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5705c8fa-9d9d-4d05-81f9-ea6f7fcfbe8d")
+		)
+		(instances
+			(project "PDNode-Mini_110"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
+					(reference "#PWR0134")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DS_Connector:826629-2")
+		(at 115.57 243.84 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ee74b6cc-8c0e-4cdc-a35c-2da26519e9c1")
+		(property "Reference" "J4"
+			(at 124.46 243.5224 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "826629-2"
+			(at 124.46 246.0624 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "DS_Connector:PinHeader_1x02_P2.54mm_Vertical"
+			(at 121.92 259.08 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://www.te.com/usa-en/product-826629-2.datasheet.pdf"
+			(at 121.92 263.652 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "Connector Header Through Hole 2 position 0.100\" (2.54mm)"
+			(at 121.92 256.794 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "LCSC_PART" "C86471"
+			(at 121.92 265.938 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "826629-2"
+			(at 121.92 270.764 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MFR" "TE Connectivity AMP Connectors"
+			(at 121.92 268.224 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "ROHS" "YES"
+			(at 121.92 261.366 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DIST1" "https://www.digikey.de/en/products/detail/te-connectivity-amp-connectors/826629-2/1130753"
+			(at 121.666 273.558 0)
+			(hide yes)
+			(show_name yes)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "8c51daa1-4c04-419b-956c-938d916052de")
+		)
+		(pin "2"
+			(uuid "2cad007a-dc67-4b89-82e9-52ba27ea28fd")
+		)
+		(instances
+			(project "PDNode-Mini_110"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/c9beb4a8-082f-4387-92a5-588c04813eb9"
+					(reference "J4")
 					(unit 1)
 				)
 			)

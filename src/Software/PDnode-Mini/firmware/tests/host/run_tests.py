@@ -40,6 +40,9 @@ MKIMAGE = FIRMWARE / "tools" / "mkimage.py"
 # A test program that includes a firmware .c file directly (to reach its
 # static functions) does not list that file here.
 TESTS = {
+    "measurement": ("test_measurement.c", [], []),
+    "measurement_service": ("test_measurement_service.c", ["services/measurement_log/measurement_store.c"], []),
+    "log_flash": ("test_log_flash.c", [], []),
     "sha":   ("test_sha.c",   ["services/auth/sha256.c"], []),
     "conv":  ("test_conv.c",  ["drivers/mpq4242/mpq4242_pdo.c", "drivers/pac1720/pac1720_conv.c",
                                "bsp/bsp_can_timing.c", "services/fault_recovery/fault_recovery.c"], []),
@@ -52,7 +55,7 @@ TESTS = {
     "canfw": ("test_canfw.c", ["services/param/param.c"], []),
     "snmp":  ("test_snmp.c",  ["services/param/param.c"], []),
     "http":  ("test_http.c",  ["services/param/param.c", "services/auth/auth.c", "services/auth/sha256.c",
-                               "services/settings/nvm_store.c"], []),
+                               "services/settings/nvm_store.c", "services/measurement_log/measurement_store.c"], []),
 }
 
 
